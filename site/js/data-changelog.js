@@ -7,6 +7,2927 @@ window.CCF_CHANGELOG = {
   "source": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md",
   "versions": [
     {
+      "version": "2.1.331",
+      "items": [
+        {
+          "kind": "追加",
+          "text": "Added Code Mode support in terminal sessions on Amazon Bedrock, Google Cloud's Agent Platform, Microsoft Foundry and Claude Platform on AWS"
+        },
+        {
+          "kind": "追加",
+          "text": "Added oidc.groups_jsonpath to the Claude apps gateway, to read groups from the matching entries of a list of objects with a small subset of JSONPath (RFC 9535)"
+        },
+        {
+          "kind": "追加",
+          "text": "Added an API connectivity section to claude doctor that reports whether the API can be reached, with the HTTP status or the error, or says why it wasn't tested"
+        },
+        {
+          "kind": "追加",
+          "text": "Added a notice when tap-mode voice dictation stops by itself, after 15 seconds without recognized speech or at its 2-minute limit"
+        },
+        {
+          "kind": "追加",
+          "text": "Added CLAUDE_CODE_DISABLE_RESPONSE_COMPRESSION to ask for uncompressed model responses behind a proxy that cuts compressed ones off; not advised yet for self-hosted runners or Remote Control"
+        },
+        {
+          "kind": "追加",
+          "text": "Added CLAUDE_GATEWAY_IDP_CONNECT_BY_HOSTNAME=1 for Claude apps gateways: with oidc.use_proxy: true, sign-in requests hand the proxy an https IdP's hostname even with NO_PROXY set"
+        },
+        {
+          "kind": "追加",
+          "text": "Added gen_ai.usage.*, gen_ai.response.model and gen_ai.operation.name to claude_code.llm_request trace spans; gen_ai.usage.input_tokens includes prompt cache tokens"
+        },
+        {
+          "kind": "追加",
+          "text": "Added optionalDependencies to plugin manifests: plugins that install with the plugin listing them and can be disabled or uninstalled on their own"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed MCP tool calls hanging for up to 30 minutes on some malformed replies from a local or WebSocket server"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed PushNotification telling a headless run, such as a scheduled one, that the terminal was active in its first minute, instead of saying whether a mobile push was requested"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed /install-github-app skipping the repository step after setup warnings when no repository was found, and Esc not going back from its workflow list and sign-in steps"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed one-line tool results cut with no ellipsis in narrow windows, Markdown stars in the Auto mode tab of /permissions, and a hook's reason to stop a forked skill showing twice"
+        },
+        {
+          "kind": "追加",
+          "text": "Fixed /diff hiding its key hints and not selecting files in windows of 24 to 26 rows, and leaving out files added with git add -N in a repository with no commits"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed the first-run theme list showing too few themes in short windows, and /usage and other tall screens coming out garbled there"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed /bug in fullscreen hiding its Yes and No answers behind a long report, and Yes staying out of view in very short windows"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed /compact and auto-compact sometimes losing part of the conversation summary when the summary quoted certain XML tags"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed Claude not being told when permission rules on the Agent tool dropped its queued message to a subagent that had already ended"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed a Remote Control message sometimes showing above the reply that was finishing when it was sent"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed Stop hooks that read the transcript missing the last reply in Claude Desktop; SubagentStop hooks now wait for it too"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed turns and subagents failing in cloud sessions, or timing out on long replies elsewhere, when a reply went silent while Claude was still thinking; Claude Code now tries the request once more"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed Esc and Stop waiting about a minute or more when the contents of a cloud or network file that Claude is reading stall"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed Code Mode sessions resumed with --resume or --continue in another permission mode losing thinking and the prompt cache; one begun in a mode that asks keeps that mode's limits on scripts"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed Code Mode sending a request about every second when a ! or slash command was typed while a script was running"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed an interrupted or failed plugin update leaving a partial plugin folder that later loaded with skills or other components missing (anthropics/claude-code#102186)"
+        },
+        {
+          "kind": "修正",
+          "text": "Windows: Fixed file writes on FAT32 and exFAT drives asking for permission every time in some plugin sessions"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed Claude failing to read a notebook that has a null output or an error output with no traceback"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed a rewind deleting files after a restore had failed"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed auto mode sometimes refusing Claude's call to stop a /loop, which left the next wake-up to fire"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed a Workflow agent's background shells and MCP servers sometimes being left running after it handed back its report"
+        },
+        {
+          "kind": "修正",
+          "text": "Windows: Fixed /desktop downloading the older Claude Desktop installer, and asking for an update when an older install's folder was left behind"
+        },
+        {
+          "kind": "追加",
+          "text": "Fixed claude plugin install, marketplace add and similar commands hanging with no output when managed settings needed an approval that could not be asked for"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed a permission rule on a subagent's model, such as Agent(model:*), blocking Claude's follow-up message to a subagent started on this version with no model named"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed PermissionRequest hooks not saving Skill(name:*) allow rules outside local settings"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed \"Ask your admin\" asking to raise your own limit when your team's pooled group budget blocked you, and saying \"Request sent\" when an admin had approved your request in the last few minutes"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed Code Mode losing the middle of a long script output; Claude now gets a path to the uncut text (anthropics/claude-code#111373)"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed hold-to-talk dictation stopping early and losing words when Claude Code was busy"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed Code Mode with --bare not telling Claude what its scripts can call"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed a crash when a custom API endpoint returned a tool call with no tool name; the call now fails with an error and the session continues"
+        },
+        {
+          "kind": "修正",
+          "text": "Windows: Fixed a possible crash when the machine is almost out of memory"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed the CLI freezing on some replies, and quoted text sometimes going missing or showing twice"
+        },
+        {
+          "kind": "修正",
+          "text": "Windows: Fixed Claude Code refusing to start when managed settings in the registry contain non-ASCII characters such as Japanese (anthropics/claude-code#93280)"
+        },
+        {
+          "kind": "追加",
+          "text": "Windows: Fixed Remote Control clients showing no steps for a new subagent"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed @-mentions written as @file#10-12 attaching the whole file instead of those lines"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed Claude misreading a pasted artifact invitation link; it now asks you to accept the invitation and paste the artifact's own link"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed sandboxed Bash commands sometimes failing to start on a full temp disk, for sandboxes whose file rules keep commands out of the temp directory"
+        },
+        {
+          "kind": "改善",
+          "text": "Improved typing speed in screen reader mode, most of all in long sessions"
+        },
+        {
+          "kind": "改善",
+          "text": "Improved start-up time: a session started soon after another no longer waits for the model list, and one outside a git repository without .claude/settings.local.json no longer waits on git"
+        },
+        {
+          "kind": "改善",
+          "text": "Windows: Improved the speed of the first Bash command in a session on machines with no custom shell start-up files"
+        },
+        {
+          "kind": "改善",
+          "text": "Improved the plugin auto-update notice to name plugins it newly installs as dependencies, separately from updated plugins"
+        },
+        {
+          "kind": "改善",
+          "text": "Improved Code Mode tool search to show more of an MCP tool's description, with its limits, formats and defaults"
+        },
+        {
+          "kind": "改善",
+          "text": "Improved the Console sign-in link shown by /login and claude auth login --console: it is now much shorter"
+        },
+        {
+          "kind": "改善",
+          "text": "Improved Claude's list of your artifacts: it now marks web pages, so Claude is less likely to try opening one with the Claude Docs connector"
+        },
+        {
+          "kind": "改善",
+          "text": "Improved the folder trust prompts in short terminals: fullscreen /cd and /add-dir show their choices in fewer rows, and the prompt at launch keeps the folder path in view when it has many warnings"
+        },
+        {
+          "kind": "変更",
+          "text": "Changed the questions for stopping auto-connect in /ide and for /clear, /compact or /rewind in a subagent's view to list Yes first; they still start on No, so Down then Enter now answers No"
+        },
+        {
+          "kind": "変更",
+          "text": "Changed what a PermissionDenied hook's retry: true tells Claude: make the refused call again only if you asked for that call"
+        },
+        {
+          "kind": "変更",
+          "text": "Changed in a future release, on or after November 30, 2026: plugin marketplaces in managed extraKnownMarketplaces will auto-update by default. To opt one out, set \"autoUpdate\": false on its entry"
+        },
+        {
+          "kind": "変更",
+          "text": "Windows: Changed start-up with managed settings in the registry: check them before upgrading, as an HKLM policy outranks managed-settings.json and a broken value can stop the start"
+        },
+        {
+          "kind": "追加",
+          "text": "[VSCode] Added a warning and a link to the revoke page when you log out and the request to revoke your claude.ai login isn't confirmed"
+        },
+        {
+          "kind": "追加",
+          "text": "[VSCode] Added a notice before sending a very large selection or attached text file, and advice under \"Prompt is too long\" that names the large part and what to do next"
+        },
+        {
+          "kind": "追加",
+          "text": "[VSCode] Added \"Add Cell to Chat\" to the notebook cell menu, which attaches a cell with its outputs or error"
+        },
+        {
+          "kind": "追加",
+          "text": "[VSCode] Added \"Fix with Claude Code\" as a quick fix for errors and warnings and to failed tests in the test peek and the Test Results view, which puts the problem into the chat box"
+        },
+        {
+          "kind": "追加",
+          "text": "[VSCode] Added \"Add to Chat\" to the right-click menu of changed files in the Source Control view"
+        },
+        {
+          "kind": "追加",
+          "text": "[VSCode] Added \"Resolve Merge Conflicts\" to the editor title of a file with merge conflicts and to the Merge Changes group in Source Control"
+        },
+        {
+          "kind": "修正",
+          "text": "[VSCode] Fixed raw tags for selected code under a reworded prompt, the mode button flashing Manual, the slash menu hiding its highlighted row, a broken sign-in image, and a blinking Accept/Reject bar"
+        },
+        {
+          "kind": "修正",
+          "text": "[VSCode] Fixed a forked conversation overwriting the original conversation's plan file; a fork or rewind that can't copy the plan now shows a warning"
+        },
+        {
+          "kind": "修正",
+          "text": "[VSCode] Fixed voice dictation saying no speech was recognized when its connection closed or never opened; it now says the connection was lost or couldn't connect"
+        },
+        {
+          "kind": "修正",
+          "text": "[VSCode] Fixed an unsent side question being lost when its panel closes"
+        },
+        {
+          "kind": "修正",
+          "text": "[VSCode] Fixed Escape stopping Claude after renaming a session, and typing going nowhere after closing the session history with Escape"
+        },
+        {
+          "kind": "追加",
+          "text": "[VSCode] Fixed Rename, Mark as Unread and Add to Group saying \"still connecting\" on a tab that resumed a session from its history"
+        },
+        {
+          "kind": "追加",
+          "text": "[VSCode] Fixed wide tables and long paths cut off, long errors hiding their close button, errors out of view in the Add MCP server form and Chrome dialog, and plugin pictures ignoring the editor theme"
+        },
+        {
+          "kind": "修正",
+          "text": "[VSCode] Fixed later prompts and the message box covering the Rewind code dialog, and focus jumping from \"Never mind\" to \"Rewind\" when it finishes checking files"
+        },
+        {
+          "kind": "修正",
+          "text": "[VSCode] Fixed the command menu keeping an earlier match highlighted while you type more in its filter, so Enter could run the wrong row"
+        },
+        {
+          "kind": "修正",
+          "text": "[VSCode] Fixed the @ menu showing \"No files found\" before its first search results arrived, or when it couldn't search all files of a very large workspace, which it now says"
+        },
+        {
+          "kind": "修正",
+          "text": "[VSCode] Fixed Escape stopping Claude at a Remove or Delete confirmation in MCP, Hooks and Memory dialogs, on a side question panel's button or link, and on the Bookmarks button with its panel open"
+        },
+        {
+          "kind": "修正",
+          "text": "[VSCode] Fixed empty boxes showing instead of the + and − signs in diffs (anthropics/claude-code#73069)"
+        },
+        {
+          "kind": "修正",
+          "text": "[VSCode] Fixed the chat no longer following Claude's reply after the panel was resized, or hidden and shown again"
+        },
+        {
+          "kind": "修正",
+          "text": "[VSCode] Fixed a chat left in bypass permissions mode reopening in Auto mode instead of your initial permission mode when settings disable bypass"
+        },
+        {
+          "kind": "修正",
+          "text": "[VSCode] Fixed the chat panel freezing on some CSS code blocks and diffs"
+        },
+        {
+          "kind": "修正",
+          "text": "[VSCode] Fixed the context usage indicator disappearing after an API error, \"Prompt is too long\", or a slash command"
+        },
+        {
+          "kind": "修正",
+          "text": "[VSCode] Fixed a message queued behind a queued /clear being lost"
+        },
+        {
+          "kind": "修正",
+          "text": "[VSCode] Fixed Manage Plugins losing its search box or showing no message when a search has no match, and not saying that the list of available plugins failed to load"
+        },
+        {
+          "kind": "修正",
+          "text": "[VSCode] Fixed proposed changes to notebooks and files with a custom editor opening in a tab with no Accept or Reject that stayed open after the answer"
+        },
+        {
+          "kind": "修正",
+          "text": "[VSCode] Fixed the spend limit message telling Team and Enterprise members to run /usage-credits, which can't send a request to their admin from the panel"
+        },
+        {
+          "kind": "修正",
+          "text": "[VSCode] Fixed a written message being wiped by Tab on a command in the \"/\" button's menu or by a click on an onboarding suggestion"
+        },
+        {
+          "kind": "修正",
+          "text": "[VSCode] Fixed Claude continuing to edit files after you rewind code while it is working"
+        },
+        {
+          "kind": "修正",
+          "text": "[VSCode] Fixed typed text being lost after /tasks, /copy, /export, a skipped /feedback, or /plan while already in plan mode"
+        },
+        {
+          "kind": "修正",
+          "text": "[VSCode] Fixed the question card dropping a typed \"Other\" answer on Ctrl/Cmd+Enter, and sending the word \"Other\" when nothing was typed"
+        },
+        {
+          "kind": "修正",
+          "text": "[VSCode] Fixed the panel showing \"Something went wrong\" for a conversation in which a gateway sent a tool call with no name"
+        },
+        {
+          "kind": "修正",
+          "text": "[VSCode] Fixed unsaved changes being missed, and Claude's edit being overwritten by the next save, in a folder opened through a symlink"
+        },
+        {
+          "kind": "修正",
+          "text": "[VSCode] Fixed @-mentions attaching nothing, or another file of the same name, after Claude changed folders with cd"
+        },
+        {
+          "kind": "修正",
+          "text": "[VSCode] Fixed the arrow keys replacing typed text with an old prompt while selecting, and dropping edits to a recalled prompt"
+        },
+        {
+          "kind": "追加",
+          "text": "[VSCode] Fixed an @-mention added while a permission prompt was open being lost"
+        },
+        {
+          "kind": "修正",
+          "text": "[VSCode] Fixed shortcuts such as Ctrl+1, Alt+1 or Ctrl+Space answering an open dialog, which could restore files in the rewind confirmation or switch the git branch"
+        },
+        {
+          "kind": "修正",
+          "text": "[VSCode] Fixed prompts that start with a file path or code comment being sent without the selected code and having no fork or rewind menu"
+        },
+        {
+          "kind": "修正",
+          "text": "[VSCode] Fixed file links in the chat ignoring your editor associations for files in the workspace, except notebooks (anthropics/claude-code#81482)"
+        },
+        {
+          "kind": "修正",
+          "text": "[VSCode] Fixed selected lines staying attached to your next message after their file's tab was closed"
+        },
+        {
+          "kind": "追加",
+          "text": "[VSCode] Fixed new sessions starting in Edit automatically after pressing Shift+Tab through it to reach Plan mode"
+        },
+        {
+          "kind": "修正",
+          "text": "[VSCode] Fixed an edited command on the permission prompt running without the line breaks that were typed or pasted into it"
+        },
+        {
+          "kind": "修正",
+          "text": "[VSCode] Fixed a newly opened Claude tab not focusing its message box, or taking the keyboard late from the terminal or command palette and sending the typed text as a prompt"
+        },
+        {
+          "kind": "修正",
+          "text": "[VSCode] Fixed Alt+K line ranges such as @app.ts#5-10 sending the whole file, or its first 2,000 lines, instead of the selected lines"
+        },
+        {
+          "kind": "修正",
+          "text": "[VSCode] Fixed diff tabs opening out of order when several subagents wait for approval, and a later edit to the same file cancelling an earlier one"
+        },
+        {
+          "kind": "修正",
+          "text": "[VSCode] Fixed Enter rewriting a message or running a menu action when a /word such as the path /api stands beside other text, and running a typed slash command without its arguments"
+        },
+        {
+          "kind": "修正",
+          "text": "[VSCode] Fixed Electron apps and extension tests failing to start from Claude, a hook or an MCP server; a wrapper, hook or server that runs VS Code as Node must now set ELECTRON_RUN_AS_NODE=1"
+        },
+        {
+          "kind": "修正",
+          "text": "[VSCode] Fixed Claude not being told when you reject part of a proposed edit or change it in the diff view before accepting"
+        },
+        {
+          "kind": "修正",
+          "text": "[VSCode] Fixed Escape on a permission prompt sending a half-typed instruction to Claude instead of cancelling"
+        },
+        {
+          "kind": "修正",
+          "text": "[VSCode] Fixed Ctrl+J and Ctrl+O in the chat also opening VS Code's terminal or Open File dialog on Windows and Linux"
+        },
+        {
+          "kind": "修正",
+          "text": "[VSCode] Fixed the @ menu inserting the wrong file on a quick Tab or Enter, and Enter not sending a prompt that ends in an @word with no matching file"
+        },
+        {
+          "kind": "追加",
+          "text": "[VSCode] Fixed new Claude tabs staying blank and the side bar failing to load after closing a tab while Claude was still starting"
+        },
+        {
+          "kind": "修正",
+          "text": "[VSCode] Fixed a quick double click in the panel pressing a button or row that appeared after the first click, or starting a second compaction from the context usage circle"
+        },
+        {
+          "kind": "修正",
+          "text": "[VSCode] Fixed switching models failing with \"Settings file is not valid JSON\" when settings.json is empty or starts with a byte order mark"
+        },
+        {
+          "kind": "修正",
+          "text": "[VSCode] Fixed memory growing with each fork or rewind of a long conversation until the window was reloaded"
+        },
+        {
+          "kind": "修正",
+          "text": "[VSCode] Fixed plan comments not showing on the plan approval card in Focus view"
+        },
+        {
+          "kind": "修正",
+          "text": "[VSCode] Fixed file links without a line number moving the cursor of an open file to line 1"
+        },
+        {
+          "kind": "修正",
+          "text": "[VSCode] Fixed a missing notification when a conversation running behind another one in the same panel needs a permission or an answer"
+        },
+        {
+          "kind": "修正",
+          "text": "[VSCode] Fixed Manage Plugins not loading when Claude Code is slow to start or fails to start, so a plugin that blocks startup can be turned off"
+        },
+        {
+          "kind": "修正",
+          "text": "[VSCode] Fixed proposed diffs showing and saving garbled non-ASCII text when files.encoding is not UTF-8"
+        },
+        {
+          "kind": "修正",
+          "text": "[VSCode] Fixed approved edits and writes saving right-to-left marks as literal \\u200F escapes on lines with Hebrew, Arabic or Persian text"
+        },
+        {
+          "kind": "修正",
+          "text": "[VSCode] Fixed a model pick being ignored for the next message when Claude's process had ended or was still starting"
+        },
+        {
+          "kind": "修正",
+          "text": "[VSCode] Fixed Rewind showing \"No active session\" after Claude's process had ended"
+        },
+        {
+          "kind": "修正",
+          "text": "[VSCode] Fixed typing @ leaving a helper process running per tab when no browser is connected, except when Claude in Chrome's service can't be reached"
+        },
+        {
+          "kind": "修正",
+          "text": "[VSCode] Fixed the session list opening every transcript at once, which stalled the editor's extensions and could leave sessions out in projects with many sessions"
+        },
+        {
+          "kind": "追加",
+          "text": "[VSCode] Improved the time to the first reply in a new folder when the Python extension is installed and the folder has no Python"
+        },
+        {
+          "kind": "改善",
+          "text": "[VSCode] Improved the sign-in screen to say when it opened because a request was refused"
+        },
+        {
+          "kind": "改善",
+          "text": "[VSCode] Improved the speed of opening, restoring and switching back to long conversations, most of all with many file edits or where git is slow"
+        },
+        {
+          "kind": "改善",
+          "text": "[VSCode] Improved responsiveness in long chats: smooth typing and large file writes while a reply streams, faster permission prompts, and far less freezing on send with accessibility support on"
+        },
+        {
+          "kind": "追加",
+          "text": "[VSCode] Improved startup and memory use: the panel and new chat tabs open faster, a first message in a new tab is answered sooner, and on Pro and Max plans the folder trust dialog comes up sooner"
+        },
+        {
+          "kind": "改善",
+          "text": "[VSCode] Improved speed in remote windows (SSH, WSL, containers): the panel starts, replies appear and sessions reopen faster"
+        },
+        {
+          "kind": "改善",
+          "text": "[VSCode] Improved the time to a response for the first message after a chat has been idle for a few minutes on a machine that is low on memory"
+        },
+        {
+          "kind": "改善",
+          "text": "[VSCode] Improved how fast chats start, open from history and come back after a restart on slow or antivirus-scanned disks"
+        },
+        {
+          "kind": "変更",
+          "text": "[VSCode] Improved how fast diffs appear in reopened conversations, and removed diff menu entries that did not work"
+        },
+        {
+          "kind": "改善",
+          "text": "[VSCode] Improved the @ file menu to list the files of open editor tabs first, the most recently used on top"
+        },
+        {
+          "kind": "変更",
+          "text": "[VSCode] Changed saving a proposed diff to accept it only after you click or type in its proposed (right) side; a notification says when a save is refused or a close with Save applies nothing"
+        },
+        {
+          "kind": "変更",
+          "text": "[VSCode] Changed diffs from a terminal session to open without moving keyboard focus, and beside a file with unsaved changes; to answer, click Accept or use the terminal"
+        },
+        {
+          "kind": "変更",
+          "text": "[VSCode] Changed permission cards to show only Yes and No when allowManagedPermissionRulesOnly is set and the card would offer an allow rule; key 2 on those cards now answers No"
+        },
+        {
+          "kind": "変更",
+          "text": "[VSCode] Changed a Claude tab to ignore Enter and show a notice when its Find box has lost the keyboard"
+        }
+      ]
+    },
+    {
+      "version": "2.1.330",
+      "items": [
+        {
+          "kind": "追加",
+          "text": "Added sign-in to organizations managed in Anthropic's Enterprise Admin Console: after claude auth login, Claude Code applies the organization's settings and uses its cloud provider or gateway"
+        },
+        {
+          "kind": "追加",
+          "text": "Added easel, a built-in mod that draws charts when asked and under MCP metrics results, on Pro, Max and, where available, Team and Enterprise on macOS and Linux; turn automatic charts off in /config"
+        },
+        {
+          "kind": "追加",
+          "text": "Added CLAUDE_CODE_FULL_SIGN_IN_LINK=1 to print the full sign-in link, if the short one shows an error or a script reads values from it"
+        },
+        {
+          "kind": "追加",
+          "text": "Self-hosted runner: Added --start-dir / SELF_HOSTED_RUNNER_START_DIR to have Claude start its work in a folder of a repository, while settings and hooks load as without it"
+        },
+        {
+          "kind": "追加",
+          "text": "Added a notice in cloud and self-hosted runner sessions when a plugin marketplace can't be fetched because its repository isn't one of the session's"
+        },
+        {
+          "kind": "追加",
+          "text": "Self-hosted runner: Added a notice when Anthropic-managed git refuses a plugin's own repository, naming the plugin and what to do"
+        },
+        {
+          "kind": "追加",
+          "text": "Added commandPrinted to claude plugin install --json results, true when the plugin's install command wrote to stderr, and commandFailed when it exited with an error, was killed or timed out"
+        },
+        {
+          "kind": "追加",
+          "text": "Added claude_code_self_hosted_runner_order_to_registered_seconds to the self-hosted runner's /metrics: seconds from work order issued to registration accepted, on orchestrator-spawned runners"
+        },
+        {
+          "kind": "追加",
+          "text": "Added claude_code_self_hosted_runner_order_to_first_session_seconds to the self-hosted runner's /metrics: seconds from work order to first session handed over, on runners started for a session"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed Claude Code freezing for up to several minutes right after compacting a very long conversation"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed WebFetch freezing the session for minutes on some pages, and returning an empty result for some others"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed ExitWorktree and the worktree exit dialog deleting a worktree that another running Claude Code session was working in"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed changes to user settings being lost when several Claude Code processes saved them at the same time"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed --continue and --resume opening an empty session or failing when the last saved message had a missing or invalid timestamp"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed the first prompt after a sleep of two minutes or more waiting three minutes on a connection that had died, on Linux and WSL"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed turns failing with \"JSON schema is invalid\", and session files growing by many megabytes, when many MCP tools have an input schema that the API refuses"
+        },
+        {
+          "kind": "修正",
+          "text": "Linux: Fixed Bash commands waiting seconds and showing no file diff for the rest of a session in slow repositories with large ignored folders such as node_modules"
+        },
+        {
+          "kind": "修正",
+          "text": "Windows: Fixed Bash commands running slower for the rest of a session after Git Bash took 10 to 60 seconds to start, on machines with no custom start-up files"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed /rewind sometimes restoring an older version of a file when two queued prompts, or stacked skills, ran together right after a turn that changed it"
+        },
+        {
+          "kind": "追加",
+          "text": "Fixed text and images added when approving a permission prompt being dropped when the approved command or tool then failed"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed MCP resources from claude.ai connectors and plugin servers not being attached when @-mentioned in the terminal's prompt box"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed an MCP server that subagents declare being shut down when one of them finished, while other subagents or the session were still using it"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed Claude in Chrome staying \"not connected\" after a brief connection problem, even though Chrome was open and signed in"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed terminal sessions on Amazon Bedrock (Mantle) started with no model selected ignoring a pinned Opus model, and still calling an unavailable default model after announcing a fallback"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed the rest of what you were typing being lost when a plan arrived in fullscreen mode"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed claude.ai connectors with different names being dropped when they share a server URL (anthropics/claude-code#101856)"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed plugins going missing from the installed list when several claude plugin commands ran at the same time"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed task dependencies and metadata being lost when several task updates ran at the same time"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed incomplete backups of ~/.claude.json being kept, and displacing good ones, when the disk was full"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed a long pause in Code Mode after code that read hundreds of files in projects with path-scoped rules or Read deny rules"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed the built-in chart tool failing when Claude called it in Code Mode"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed Code Mode ignoring an MCP tool's request to end the turn from a script in auto and bypass permissions modes"
+        },
+        {
+          "kind": "追加",
+          "text": "Fixed Code Mode in auto mode dropping earlier thinking and rewriting the prompt cache when a mod added a note after a script loaded a skill"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed Code Mode not restoring a file that a script had read after Esc and /compact"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed /context undercounting system tools in Code Mode before Claude's first reply"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed a stopped background subagent sometimes not staying stopped"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed Claude still waiting for a background agent that was stopped just as it finished, in sessions run by an app or the SDK"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed background sessions sometimes waking in their previous permission mode after approving a plan"
+        },
+        {
+          "kind": "修正",
+          "text": "Remote Control: Fixed the note about background agents ended by a Stop from a phone or the web showing in the terminal as if you had typed it"
+        },
+        {
+          "kind": "修正",
+          "text": "Remote Control: Fixed the mobile apps hiding the Diff and pull request buttons, or showing a stopped session as working, after turning it on mid-conversation"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed environment variables written by a SessionStart hook being lost with claude -p --continue"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed claude -p exiting 0 with no message when its output went to a file on a full disk: it now prints an error and exits 1, though a full NFS export may go unnoticed"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed the system prompt keeping the earlier model's instructions when the model was changed after /context but before the first message"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed Claude sometimes replying to its commit attribution reminder and ending the turn early after the model changed mid-turn; it can still happen where managed settings set the PR attribution line"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed Esc not ending an LSP tool call that was waiting for a slow or stuck language server"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed LSP tool calls and diagnostics failing when several calls or edits arrived while a language server was still starting"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed /mcp listing plugin servers as built-in: they now stand under \"Plugin MCPs\", --mcp-config and built-in servers under \"Other MCPs\", and a server's page names its plugin"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed an \"MCP server blocked by enterprise policy: easel\" warning showing at every start when an MCP allowlist or denylist excludes the built-in chart tool, which stays blocked"
+        },
+        {
+          "kind": "追加",
+          "text": "Fixed /stats counting new activity in UTC days instead of your local time zone"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed /ultrareview failing or reviewing the wrong code after the shell moved into another repository: it now stops and names both folders"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed Grep reporting no matches when the pattern held a line break without multiline mode; it now reports the rejected pattern"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed Jupyter notebooks saved with a byte order mark being reported as invalid JSON by the Read and NotebookEdit tools"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed link reference definitions being dropped from CLAUDE.md and memory files that contain an HTML comment"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed running Monitors keeping the earlier conversation in memory until they end"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed some Claude Desktop sessions on third-party providers, other than scheduled tasks, ending a turn with \"Prompt is too long\" when a PDF larger than the context window followed a long conversation"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed the choice between two user or project agent files declaring the same name depending on the order the file search listed them"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed claude daemon logs never exiting inside a git repository when there is no log file"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed markdown hiding a character or two after bold or italic text when a backslash came before an emoji later in the paragraph"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed Edit refusing some valid hook commands in Claude settings files"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed Read with a page range showing both halves of a scanned two-page spread on each of its pages"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed line breaks and class stereotypes missing from Mermaid diagrams in HTML artifacts"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed the Project instructions picker in /config showing only one of its four choices in a 24-row fullscreen window"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed a subagent's own subagents and forks running on the plan-mode model in plan mode under opusplan or haiku"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed WebFetch page summaries ignoring the /effort level when a gateway refuses the small fast model"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed claude -p on Google Cloud's Agent Platform ignoring --settings '{\"fastMode\":true}' when the model comes from ANTHROPIC_MODEL or a settings file; such runs now bill at the fast mode price"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed startup under forceLoginOrgUUID being refused after one temporary server error or dropped connection"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed claude mcp remove giving no way forward for a claude.ai connector: it now says to turn it off in /mcp or remove it on claude.ai"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed the /mcp \"Connect on claude.ai\" check saying \"not connected\" when claude.ai has a connector at the server's URL without its query"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed /install-github-app and /design-login showing a generic failure for an account on hold instead of the on-hold notice and appeal link"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed a running MCP task being reported as stopped when you move a session to the background; the background session can now follow the task, but not if its server uses stdio or sets headers"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed self-hosted runners ignoring a session until they exited, after its failure report was lost or the session was given back to the same runner"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed self-hosted sessions losing the prompt cache and earlier thinking when the list of repositories a restart couldn't prepare changed"
+        },
+        {
+          "kind": "追加",
+          "text": "Self-hosted runner: Fixed tool calls behind a permission prompt vanishing with no result when a new runner took over the prompt, in sessions with telemetry off"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed resumed self-hosted runner sessions starting without their pushed work in large repositories when --push-outcome-on-release is set"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed self-hosted runner sessions being shown as working when Claude Code hangs at every start and --startup-timeout-min is from 2 to about 6"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed pkill -f in self-hosted runner sessions on Linux ending its own shell with exit code 144, or the runner (needs a pkill with --ignore-ancestors)"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed scheduled tasks on self-hosted runners having no tool to notify their owner when telemetry is off or a third-party provider is used"
+        },
+        {
+          "kind": "修正",
+          "text": "Self-hosted runner: Fixed one slow spawn-runner hook keeping the orchestrator from claiming sessions for its free slots; it now polls every 4 to 6 seconds while a slot is free"
+        },
+        {
+          "kind": "修正",
+          "text": "Self-hosted runner: Fixed a 403, such as an IP allowlist's, logged as a bad secret or token: most such lines now lead with the server's reason, so update log alerts that match the old words"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed self-hosted runners' warn mode for repository settings stopping at the first finding of most kinds: it now goes on, up to 50 for a session, and says if it stops early"
+        },
+        {
+          "kind": "修正",
+          "text": "Self-hosted runner: Fixed runners that start on a full disk taking sessions and failing them; they now wait for room and exit 1 after a minute with no session, unless started from a work order"
+        },
+        {
+          "kind": "修正",
+          "text": "Self-hosted runner: Fixed a failed start suggesting a retry when the runner's machine had no git credentials; the error now says whom to ask and what to do if the repository is wrong"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed the self-hosted runner's last_poll_age_seconds reading 0 while the runner had never polled successfully"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed the notice about a skipped scheduled task that names no organization: it now says to start Claude Code with --resume, because /resume inside a running session doesn't run the task"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed claude plugin validate wrongly warning that a mod's AbovePrompt or AbovePromptList hook never runs in VS Code"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed /design-sync deleting a file it had just uploaded when Claude Design stored that file under a changed name"
+        },
+        {
+          "kind": "その他",
+          "text": "Reverted 2.1.329's removal of the automatic retry when max_tokens exceeds a model's or gateway's limit"
+        },
+        {
+          "kind": "改善",
+          "text": "Improved the claude.ai sign-in link shown by /login, claude auth login and claude setup-token: it is now much shorter"
+        },
+        {
+          "kind": "改善",
+          "text": "Windows: Improved Grep and Glob speed by no longer starting a console host for each built-in ripgrep search on a local path"
+        },
+        {
+          "kind": "改善",
+          "text": "Improved the speed of file diffs"
+        },
+        {
+          "kind": "改善",
+          "text": "Improved /config search: most settings whose name starts with what you type come first, \"effort\" finds Model, and \"dark\" or \"light\" finds Theme"
+        },
+        {
+          "kind": "改善",
+          "text": "Improved /resume: sessions where you only opened a screen such as /model and left are no longer listed"
+        },
+        {
+          "kind": "改善",
+          "text": "Improved Reconnect in /mcp and /plugin: a server's page now stays open, with the cause in view, when the server still fails or needs sign-in"
+        },
+        {
+          "kind": "改善",
+          "text": "Improved the error on macOS when sandbox deny lists are too long: it now names the long lists and how to shorten them"
+        },
+        {
+          "kind": "改善",
+          "text": "Improved /plugin in fullscreen mode: the page of a plugin with errors now starts with those errors"
+        },
+        {
+          "kind": "改善",
+          "text": "Improved /ultrareview's cost confirmation on Team and Enterprise plans: it now says how much of your monthly spend limit is left when that is less than a review usually costs"
+        },
+        {
+          "kind": "改善",
+          "text": "Improved self-hosted runner sessions on Amazon Bedrock or Google Cloud's Agent Platform to say so when they start on another default model because your account refused the first"
+        },
+        {
+          "kind": "改善",
+          "text": "Windows: Improved the error when a session's folder is on a drive Claude Code can't verify: it says why, and whether retrying can help"
+        },
+        {
+          "kind": "改善",
+          "text": "Improved Code Mode: Claude is now told how to look at images and PDFs"
+        },
+        {
+          "kind": "改善",
+          "text": "Improved Code Mode: after Esc, \"Interrupted\" now shows under the stopped command in place of a red error"
+        },
+        {
+          "kind": "改善",
+          "text": "Improved Code Mode: the terminal freezes for far less time after a subagent's script makes thousands of tool calls"
+        },
+        {
+          "kind": "変更",
+          "text": "Changed recurring scheduled tasks and /loop to run up to 30 days instead of 7 while their session keeps running, and say when they end; tasks made before this release still end at 7 days"
+        },
+        {
+          "kind": "変更",
+          "text": "Changed more rm commands aimed at the root, home, a top-level folder or the working folder to ask for approval; where nobody can answer, they're refused"
+        },
+        {
+          "kind": "変更",
+          "text": "Changed deniedMcpServers name entries to hide only the named claude.ai connector, not others at its URL; to block them all, deny its exact URL"
+        },
+        {
+          "kind": "変更",
+          "text": "Changed claude --teleport in some setups to print the git commands for switching branch instead of running them; with -p it exits 1 until you switch"
+        },
+        {
+          "kind": "変更",
+          "text": "Changed unrecognized model names containing \"sonnet\" or \"haiku\" to use the shorter system prompt, like other unrecognized names; CLAUDE_CODE_SIMPLE_SYSTEM_PROMPT=0 gives every model the full one"
+        },
+        {
+          "kind": "変更",
+          "text": "Changed skills that Claude runs with a model setting, other than context: fork skills, to leave subagents, forks, compaction and /recap on the session's model"
+        },
+        {
+          "kind": "変更",
+          "text": "Changed a subagent's model fallback to carry over: agents with no model and forks it then starts run on the fallback, and the agents they start use its Bedrock region"
+        },
+        {
+          "kind": "変更",
+          "text": "Self-hosted runner: Changed spawn-runner hooks to start while earlier ones still run, up to --hook-concurrency per orchestrator (4 by default); set it to 1 if yours can't run beside another"
+        },
+        {
+          "kind": "変更",
+          "text": "Self-hosted runner: Changed Bash commands to skip the file diff when nothing needs it, so transcripts can lack it; set bashEditDiffEnabled to true in managed settings to get every diff"
+        },
+        {
+          "kind": "変更",
+          "text": "Changed self-hosted runners to stop a session's start at once, without trying other runners, when a checkout hook exits with status 108"
+        },
+        {
+          "kind": "変更",
+          "text": "Changed prompt hooks to accept model aliases such as haiku or sonnet in their model field"
+        },
+        {
+          "kind": "変更",
+          "text": "Changed /design-sync's fallback build of the reference Storybook to use only a Storybook installed in the project"
+        },
+        {
+          "kind": "変更",
+          "text": "Changed subagent progress summaries in terminal sessions signed in to a Claude apps gateway to be written from short notes instead of the whole conversation, using far fewer tokens"
+        },
+        {
+          "kind": "追加",
+          "text": "[VSCode] Added /fork to fork a conversation after its last reply (anthropics/claude-code#69272)"
+        },
+        {
+          "kind": "追加",
+          "text": "[VSCode] Added /workflows, which opens the agent map with running workflows"
+        },
+        {
+          "kind": "追加",
+          "text": "[VSCode] Added the claudeCode.escapeStopsClaude setting; turn it off so Escape does not stop Claude (anthropics/claude-code#91536)"
+        },
+        {
+          "kind": "追加",
+          "text": "[VSCode] Added the claudeCode.pinPrompt setting to let your message scroll away instead of staying pinned"
+        },
+        {
+          "kind": "追加",
+          "text": "[VSCode] Added the claudeCode.contextUsageThreshold setting for when the context indicator shows (anthropics/claude-code#93036)"
+        },
+        {
+          "kind": "追加",
+          "text": "[VSCode] Added a prompt argument to the \"Open in Side Bar\" command for keybindings and extensions"
+        },
+        {
+          "kind": "追加",
+          "text": "[VSCode] Added Move up and Move down to a session group's menu (anthropics/claude-code#98654)"
+        },
+        {
+          "kind": "修正",
+          "text": "[VSCode] Fixed VS Code opening and focusing its terminal on every prompt of a connected terminal session"
+        },
+        {
+          "kind": "修正",
+          "text": "[VSCode] Fixed copying a code block adding a trailing newline that ran the command on paste (anthropics/claude-code#96976)"
+        },
+        {
+          "kind": "修正",
+          "text": "[VSCode] Fixed holding Enter on /rewind restoring files, and a double click on Remove or Delete removing a memory, MCP server or plugin marketplace, without confirmation"
+        },
+        {
+          "kind": "修正",
+          "text": "[VSCode] Fixed Enter on a question card sending your earlier answer instead of picking the focused one, and arrow keys not working after an \"Other\" answer; answered questions reopen on your pick"
+        },
+        {
+          "kind": "修正",
+          "text": "[VSCode] Fixed a held-down Enter key sending a half-written message or running a typed slash command"
+        },
+        {
+          "kind": "修正",
+          "text": "[VSCode] Fixed Cmd+A, C, V, X and Z not working in the rename box and dialogs on macOS"
+        },
+        {
+          "kind": "修正",
+          "text": "[VSCode] Fixed Ctrl+F and Ctrl+P not moving the caret in the message box on macOS"
+        },
+        {
+          "kind": "追加",
+          "text": "[VSCode] Fixed the Accept and Reject buttons doing nothing on a proposed diff moved to a new window"
+        },
+        {
+          "kind": "修正",
+          "text": "[VSCode] Fixed Accept and Reject Proposed Changes showing over the chat, the terminal tab and other files; they now show only on the proposed diff"
+        },
+        {
+          "kind": "修正",
+          "text": "[VSCode] Fixed a slow-starting Claude tab taking the keyboard away from the file you had gone on typing in"
+        },
+        {
+          "kind": "追加",
+          "text": "[VSCode] Fixed unsaved changes and new problems being missed on macOS and Linux for files whose path contains #, ? or %20, such as a C# folder"
+        },
+        {
+          "kind": "修正",
+          "text": "[VSCode] Fixed whole-line selections counting one line too many in the selection chip, in @-mentions and in what Claude is told, and file links leaving out the last line of a range"
+        },
+        {
+          "kind": "修正",
+          "text": "[VSCode] Fixed a conversation forked in the panel re-running an old, unanswered prompt by itself after a window reload"
+        },
+        {
+          "kind": "修正",
+          "text": "[VSCode] Fixed a forked conversation running the original conversation's /loop schedules a second time"
+        },
+        {
+          "kind": "修正",
+          "text": "[VSCode] Fixed /clear giving no sign that the session still runs without a newly trusted folder's CLAUDE.md and settings"
+        },
+        {
+          "kind": "修正",
+          "text": "[VSCode] Fixed dialogs closing, and losing typed text, when a text selection was dragged past their edge"
+        },
+        {
+          "kind": "修正",
+          "text": "[VSCode] Fixed advisor calls showing as \"Unsupported content type\" (anthropics/claude-code#73499, anthropics/claude-code#64158, anthropics/claude-code#90471, anthropics/claude-code#73637)"
+        },
+        {
+          "kind": "修正",
+          "text": "[VSCode] Fixed the session list showing no status for the sidebar chat's session (anthropics/claude-code#93898)"
+        },
+        {
+          "kind": "追加",
+          "text": "[VSCode] Fixed the plan preview's Add Comment button vanishing after a fast double click on a word"
+        },
+        {
+          "kind": "修正",
+          "text": "[VSCode] Fixed long lines cut off in the Edit Notebook Cell row, permission rules squeezed in a narrow panel, hard-to-see question card marks, and menus moving the chat after a declined trust prompt"
+        },
+        {
+          "kind": "修正",
+          "text": "[VSCode] Fixed signing in to an account on hold showing a generic failure instead of the on-hold notice and appeal link"
+        }
+      ]
+    },
+    {
+      "version": "2.1.329",
+      "items": [
+        {
+          "kind": "追加",
+          "text": "Added a trust dialog warning that says where a folder's hooks are declared"
+        },
+        {
+          "kind": "追加",
+          "text": "Added a warning in the conversation, in Claude Desktop and other non-interactive hosts, when hooks in managed settings fail to load"
+        },
+        {
+          "kind": "追加",
+          "text": "Added this session's scheduled tasks, /loop wakeups, the goal and this conversation's forks to /tasks; x stops one after asking"
+        },
+        {
+          "kind": "追加",
+          "text": "Added a \"Server message\" row to a server's page in /mcp that shows the JSON-RPC error message of a remote HTTP MCP server that refuses the connection"
+        },
+        {
+          "kind": "追加",
+          "text": "Added a \"Marketplace auto-update\" row to /status that names managed marketplaces that get no automatic updates, and why"
+        },
+        {
+          "kind": "追加",
+          "text": "Added support for turning on Code Mode while OpenTelemetry events and metrics are enabled; each tool call the code makes sends its events; tracing still keeps it off"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed ~/.claude.json sometimes being reset to defaults when a network stall or file lock made it unreadable and cleared during a save"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed repeated sign-outs on macOS when Claude Code could read the Keychain but not save to it. That session now stops at expiry and says why, and other sessions stay signed in"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed /terminal-setup corrupting VS Code settings or keybindings files around block comments, and reporting success while losing the Shift+Enter binding where keybindings.json has an unclosed string"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed files accepted through the IDE diff being saved without their last newline, and losing their byte order mark (BOM) when an edit was accepted by saving the diff in VS Code"
+        },
+        {
+          "kind": "追加",
+          "text": "Fixed picking a cloud session in /teleport replacing your open conversation: the pick now starts a new session, as /clear does, and /resume brings the old one back"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed /usage-credits asking Pro and Max users to log in again after opening the browser, and the link disappearing after 8 seconds if the browser doesn't open and a task stops for usage credits"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed /usage saying usage credits are off when they had run out or reached the monthly limit, and /model not telling Pro and Max users when that limit blocks a model that runs on usage credits"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed the spend limit menu showing your spend as your monthly limit and wrapping its rows under the pointer in narrow windows"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed a status line script that prints without end freezing the prompt and using gigabytes of memory"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed an empty, frozen screen after approving managed settings while the --resume picker, the trust dialog or another set-up screen was waiting"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed choosing Default in /model replacing your saved model with your organization's default when the Default row already showed your saved model"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed an MCP server being signed in again after you cleared its authentication while a token refresh was running"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed background MCP tasks that stalled after a slow reconnect: Claude Code now reconnects most HTTP MCP servers by itself when one is left on an older protocol version"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed PDFs, images and .docx, .xlsx or .pptx files that MCP servers or websites send as application/octet-stream being saved as .bin, which kept Claude from reading the PDFs and images"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed /code-review <pr number> sometimes reviewing the checked-out branch instead of the pull request without saying so: it now reads the pull request with gh pr diff, or says when it can't"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed /code-review stopping at a permission prompt, on most models, to look for a ~/.claude/CLAUDE.md that doesn't exist"
+        },
+        {
+          "kind": "修正",
+          "text": "Self-hosted runner: Fixed --push-outcome-on-release sometimes deleting a session's branch on the git host"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed Code Mode hiding a script's finished edits and the stopped command after Esc, and losing them on exit"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed a runaway loop in Code Mode filling the machine's memory; it is now stopped at a limit"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed a background agent running on when it was stopped while it was being resumed"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed background shell commands using memory for the earlier conversation until they exit"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed Remote Control using memory for the earlier conversation after a compaction or /clear in sessions run by Claude Desktop, IDEs or the SDK"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed Stop not ending a request in Claude Desktop sessions on Bedrock while it waits on a hung AWS credential_process or sign-in call"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed Claude sometimes failing to send you a file on its first try on Opus 4.8 and Opus 5"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed Claude not being told that a connected MCP server's tools could not be loaded, and taking it for a server with no tools, in sessions with tool search"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed claude mcp login and /mcp saying a service doesn't accept sign-ins from Claude Code when the service's client registration had been retired (HTTP 410 Gone)"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed another case of claude.ai-synced plugin hooks failing with \"Plugin directory does not exist\" while a session was still running on macOS"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed auto mode asking for manual approval to rm a symlink that points outside the working directory or at itself"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed /sandbox on Linux listing allowUnixSockets entries as allowed: they don't open those sockets there, and /sandbox now says so"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed pressing Esc twice to clear a mistyped code ending the sign-in in /install-github-app"
+        },
+        {
+          "kind": "修正",
+          "text": "Remote Control: Fixed sessions going back to their first effort level after a restart while the app still showed the level you picked (not yet for sessions that start in Ultracode)"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed a removed plugin's MCP server staying connected in headless sessions after reload_plugins or when the account's plugin list drops it"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed the Claude Docs connector's tools going missing when a plugin or MCP server at the same address failed to connect, and its error wrongly suggesting /login"
+        },
+        {
+          "kind": "追加",
+          "text": "Fixed a new skills, commands or agents folder being missed when --add-dir names the working directory or Claude Code starts in the home folder"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed sessions started from a pre-warmed process ignoring the autoCompactWindow setting in the project's .claude/settings.json"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed CLAUDE_AUTOCOMPACT_PCT_OVERRIDE staying in effect in a running session after it is removed from settings.json"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed the Agent tool's effort parameter being ignored for named teammates in agent teams"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed /auto-mode-setup ignoring recent auto mode denials when it scans a project for rules to suggest; it may now offer allow rules from them, and you review each before it's saved"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed a false \"Couldn't save this change\" warning after adding a permission rule or directory in a subfolder or worktree whose own .claude/settings.local.json is unreadable or malformed"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed cloud sessions telling Claude to run a network proxy check after a failed request, which auto mode then blocked"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed headless rewind and fork going ahead while a message sent right after a model change still waited on it"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed Claude not being told when a background task was stopped while a cloud session was restarting"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed /team-onboarding reporting a guide as shared on Team and Enterprise plans when the server refused the upload"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed panels and questions being cut off at the prompt in fullscreen, /help, history search and the background tasks list losing rows or titles in short windows, and tables wrapping in dialogs"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed resumed sessions showing \"Rejected\" or \"Declined\" for edits, questions and plans that were cut off when the session ended"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed /passes showing the wrong number of passes after a server error, and offering usage credits for sharing when no guest passes are left"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed claude --help output being cut short when piped to another program"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed /terminal-setup turning on \"Use Option as Meta key\" in Terminal.app on macOS 27, and tips there suggesting Option+Enter instead of Shift+Enter"
+        },
+        {
+          "kind": "修正",
+          "text": "Self-hosted runner: Fixed setup failing on Git LFS repositories cloned through Anthropic-managed git; sessions now start on pointer files, and git lfs pull fetches the content"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed sessions on self-hosted environments not starting from a git remote with an SSH host alias, GitHub SSH certificates or a GHE.com SSH user; an unresolved alias's error gives two git commands"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed remote MCP servers in self-hosted runner sessions staying without tools, or (over https) disconnected, after a timeout or network error"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed self-hosted runner sessions being shown as having stopped responding while Claude Code was still starting"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed Code Mode keeping in memory every large text file that code read, and memory growing each time a background subagent was woken"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed Code Mode stopping a script at its ten-minute limit while an MCP form, an MCP link prompt or a prompt that always asks was waiting for an answer"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed Code Mode scripts receiving a \"moved to the background\" message as data from most MCP calls over two minutes: the script now waits up to ten minutes, then gets an error"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed mods that list only some tools silently turning Code Mode off; such a mod no longer keeps it off, so use managed settings for that"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed Code Mode ignoring an MCP tool's request to end the turn when the tool was called from a script that Claude waits for"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed a Code Mode script's let x; keeping the value that an earlier script gave x"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed a Code Mode script's call with no argument failing with a missing-parameter error on tools that need none"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed Code Mode scripts losing access to tools through tools in sessions with more than 4,096 tools"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed the /code-review findings card often showing \"high\" for a review that ran at medium, on most models"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed key hints in permission prompts, questions, /model and /rewind ignoring keybindings.json"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed auto-scroll, the PR status badge, the auto-compact warning and the ultracode tag not following the /config switches that control them in a running session"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed a custom cancel key not working in /add-dir, /tui feedback and the save-workflow form"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed arrow keys in the save-workflow form moving the selection in the workflow view behind it"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed /config saying nothing, or \"dismissed\", after changing many settings"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed Read and @-mentions showing one line too many for files that end in a newline"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed /status not naming the model that opusplan and haiku use in plan mode"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed claude doctor advising a Keychain unlock inside a macOS sandbox, where unlocking can't help"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed the \"Jump to bottom\" pill staying hidden after copying text and scrolling away, the row under it going blank when its label changed, and quick PageUp presses scrolling too far in fullscreen"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed a screen update sometimes being skipped when memory is low"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed long code blocks losing a blank line and repeating another in scrollback"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed prompt suggestions sometimes showing placeholder text such as _(no suggestion)_"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed the line about earlier messages on resume blaming a damaged file when the file was intact"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed characters disappearing from the prompt when its text held a color code that sets several styles and a keyword or command was highlighted"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed /rename and UserPromptSubmit hook titles in claude remote-control sessions not showing on claude.ai and mobile"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed the Remote Control diff listing a file twice when the branch renamed it and it was then edited"
+        },
+        {
+          "kind": "改善",
+          "text": "Improved the automatic clean-up of old sessions on computers with managed settings"
+        },
+        {
+          "kind": "改善",
+          "text": "Improved /tui and other in-place restarts to wait briefly for a login refresh, so they are less likely to sign you out"
+        },
+        {
+          "kind": "改善",
+          "text": "Improved memory use in long sessions that edit many files, and in long Claude Desktop sessions on macOS and Linux with many large MCP tool results"
+        },
+        {
+          "kind": "改善",
+          "text": "Windows: Improved start-up and the first search on PCs where Claude Code's search program starts slowly"
+        },
+        {
+          "kind": "改善",
+          "text": "Improved auto mode's handling of a short reply such as \"yes\" to Claude's question when telemetry is off, behind a gateway to the Anthropic API, or on Microsoft Foundry"
+        },
+        {
+          "kind": "改善",
+          "text": "Improved memory use of idle Claude Desktop and SDK sessions after a long turn, and after --resume or --continue of a session that holds screenshots or large tool results"
+        },
+        {
+          "kind": "改善",
+          "text": "Improved how fast a Claude Desktop Code session with Remote Control on is ready for the next message after an answer"
+        },
+        {
+          "kind": "改善",
+          "text": "Improved cloud sessions to retry plugins that failed to download at startup"
+        },
+        {
+          "kind": "改善",
+          "text": "Improved Code Mode: the terminal freezes for far less time after a script makes thousands of tool calls"
+        },
+        {
+          "kind": "改善",
+          "text": "Improved Code Mode: after starting a subagent, Claude now gets the same guidance on waiting as outside Code Mode"
+        },
+        {
+          "kind": "その他",
+          "text": "Updated computer use on macOS to newer safety rules, so some actions are refused and some apps have less access"
+        },
+        {
+          "kind": "追加",
+          "text": "Changed saved scheduled tasks: in new signed-in sessions, most saved by earlier versions need scheduling again, though --resume of their own session still runs them"
+        },
+        {
+          "kind": "修正",
+          "text": "Changed /code-review with no target on most models to review the whole branch against the default branch, and fixed it losing the diff on multi-commit branches"
+        },
+        {
+          "kind": "変更",
+          "text": "Changed auto mode to run git status less often so most requests wait less in large repositories; a git command that discards changes may be blocked until the working tree is checked"
+        },
+        {
+          "kind": "変更",
+          "text": "Changed /code-review <pr number> --fix, and /code-review given a pull request URL, to stop without reviewing when gh pr diff is refused or fails"
+        },
+        {
+          "kind": "変更",
+          "text": "Changed 'Exit and stop tasks' to end this session's scheduled tasks so they don't run again on resume, unless you exit while Claude is responding"
+        },
+        {
+          "kind": "変更",
+          "text": "Changed some teammate panes to start through /bin/sh, so they may not read shell start-up files"
+        },
+        {
+          "kind": "変更",
+          "text": "Changed computer use on macOS to give up on an app launch that has not finished after 30 seconds"
+        },
+        {
+          "kind": "変更",
+          "text": "Gateway: Changed the start-up warning shown while access_control.allow_cidrs is empty to a notice at every start, boxed in text logs: never expose the gateway to the public internet"
+        },
+        {
+          "kind": "変更",
+          "text": "Self-hosted runner: Changed a second host name's clone of the same owner/name to go under _repos/clones/<host>/ in the base folder; no clone moves"
+        },
+        {
+          "kind": "追加",
+          "text": "Self-hosted runner: Changed repositories with unusual characters in their address path to clone anew in a new folder; rules and volumes naming the old one stop applying, and the old clone stays put"
+        },
+        {
+          "kind": "変更",
+          "text": "Self-hosted runner: Changed --repository-folder to take most folders in the base folder at --capacity 1 (above 1, one there stops start-up); another repository's session overlapping one is refused"
+        },
+        {
+          "kind": "変更",
+          "text": "Changed Code Mode so a PreToolUse hook that errors no longer refuses a script's tool call, as outside Code Mode; set \"onFailure\": \"block\" on a command, HTTP or MCP tool hook that must refuse"
+        },
+        {
+          "kind": "修正",
+          "text": "Changed Code Mode to refuse a script's read of a line range over 256 MiB, which could use gigabytes of memory, and fixed reads of very long lines timing out"
+        },
+        {
+          "kind": "変更",
+          "text": "Changed Code Mode to also start when telemetry, nonessential traffic or feature flags are turned off; an administrator can keep it off in managed settings"
+        },
+        {
+          "kind": "変更",
+          "text": "Changed Code Mode to run a script that declares its own log, preview or sleep, which it used to refuse"
+        },
+        {
+          "kind": "変更",
+          "text": "Changed macOS login renewal to test the Keychain with a Claude Code-write-check item"
+        },
+        {
+          "kind": "変更",
+          "text": "Changed the /tasks header and the footer's background count to one number covering shells, monitors, MCP calls, agents, workflows and scheduled tasks"
+        },
+        {
+          "kind": "変更",
+          "text": "Changed Stop and SubagentStop hooks to list a Monitor's script as monitor, not shell, in background_tasks"
+        },
+        {
+          "kind": "変更",
+          "text": "Removed 2.1.326's automatic retry at the limit named in a max_tokens error; behind a gateway whose model takes fewer output tokens, set CLAUDE_CODE_MAX_OUTPUT_TOKENS to that limit"
+        },
+        {
+          "kind": "追加",
+          "text": "[VSCode] Added a line above the message box after you decline the trust prompt, with Review trust to bring the prompt back without reloading the window"
+        },
+        {
+          "kind": "修正",
+          "text": "[VSCode] Fixed being signed out of Claude Code in every window and terminal when the sign-in server took 10 to 30 seconds to answer the extension's token refresh"
+        },
+        {
+          "kind": "修正",
+          "text": "[VSCode] Fixed keys pressed while an input method (IME) is composing moving focus on or declining a permission prompt, running menu rows and closing dialogs (anthropics/claude-code#106358)"
+        },
+        {
+          "kind": "修正",
+          "text": "[VSCode] Fixed the permission prompt for Bash, Edit, Write and other built-in tools not showing why a safety check asks"
+        },
+        {
+          "kind": "修正",
+          "text": "[VSCode] Fixed a half-written plan comment being lost or moved to another passage, and an input method's Enter sending the comment, ending a session rename or picking an @-mentioned file"
+        },
+        {
+          "kind": "修正",
+          "text": "[VSCode] Fixed the limit banner not saying when usage credits are in use, and the session survey covering that banner and the usage credits card"
+        },
+        {
+          "kind": "修正",
+          "text": "[VSCode] Fixed screen readers not announcing a permission request that arrived while the Account & Usage dialog was open until that dialog was closed"
+        },
+        {
+          "kind": "修正",
+          "text": "[VSCode] Fixed a proposed-edit diff tab staying open, with an Accept button that did nothing, after its terminal Claude Code session disconnected"
+        },
+        {
+          "kind": "修正",
+          "text": "[VSCode] Fixed short tool inputs and outputs cut off at the panel's edge with no way to read the rest (they now open in an editor tab), and dragging to select text also opening one"
+        },
+        {
+          "kind": "修正",
+          "text": "[VSCode] Fixed the Up key putting an earlier message over text that an input method (IME) is composing in the message box (anthropics/claude-code#101294)"
+        },
+        {
+          "kind": "修正",
+          "text": "[VSCode] Fixed dropping an Explorer folder onto the chat inserting nothing on VS Code 1.103 to 1.139 or in a floating chat window, and the drop highlight vanishing with a false \"Hold Shift\" hint"
+        },
+        {
+          "kind": "修正",
+          "text": "[VSCode] Fixed a permission prompt moving keyboard focus away from the details you were scrolling as its buttons switched on"
+        },
+        {
+          "kind": "修正",
+          "text": "[VSCode] Fixed file links in a Claude tab opening in another editor group when claudeCode.lockEditorGroups is off (anthropics/claude-code#108884)"
+        },
+        {
+          "kind": "修正",
+          "text": "[VSCode] Fixed ranges written with a single tilde (3~5 … 7~10) losing their tildes and showing struck-through text between them; only ~~text~~ is struck through now"
+        },
+        {
+          "kind": "修正",
+          "text": "[VSCode] Fixed dictation errors wrapping into a narrow column, the spinner turning while a question card waits, and a NUL symbol after each letter in the output of a failed UTF-16 command"
+        },
+        {
+          "kind": "変更",
+          "text": "[VSCode] Changed Down to stop at the last item of a permission prompt instead of wrapping to Yes"
+        },
+        {
+          "kind": "変更",
+          "text": "[VSCode] Changed command output to show hidden characters and control sequences other than plain colors as symbols, so Persian, Khmer, Lao, Sinhala and Malayalam text can look broken or out of order"
+        }
+      ]
+    },
+    {
+      "version": "2.1.328",
+      "items": [
+        {
+          "kind": "追加",
+          "text": "Added auto mode for Claude Opus 4.6 and Sonnet 4.6 on Amazon Bedrock, Google Cloud's Agent Platform, Microsoft Foundry and Claude apps gateway; interactive sessions with no permission mode start in it"
+        },
+        {
+          "kind": "追加",
+          "text": "Added \"onFailure\": \"block\" for mcp_tool hooks, as for command and HTTP hooks: a hook whose call fails blocks the action"
+        },
+        {
+          "kind": "追加",
+          "text": "Added a warning when a message from a session that skips permission prompts may be held and dropped by a cloud session"
+        },
+        {
+          "kind": "追加",
+          "text": "Added a notice in /status and claude doctor when an OpenTelemetry exporter has no endpoint and its data would likely be lost"
+        },
+        {
+          "kind": "追加",
+          "text": "Added CLAUDE_CODE_DISABLE_DEFERRED_TOOL_RESUME, which lets a host stop claude -p --resume and --continue from running a tool call that a hook deferred"
+        },
+        {
+          "kind": "追加",
+          "text": "Added support for apps that embed Claude Code to switch on the policy plugin's allowManagedModsOnly option; an admin's managed settings still win"
+        },
+        {
+          "kind": "追加",
+          "text": "Added a startup warning to the Claude apps gateway when a policy's maxEffortLevel is not a valid effort level"
+        },
+        {
+          "kind": "追加",
+          "text": "Self-hosted runner: Added --repository-folder to name the folder that sessions use for a repository at --capacity 1, in place of its path under the base folder, which can't be a symbolic link"
+        },
+        {
+          "kind": "追加",
+          "text": "Self-hosted runner: Added a start-up warning when the host's settings.json sets a default permission mode that sessions ignore"
+        },
+        {
+          "kind": "追加",
+          "text": "Self-hosted runner: Added --hook-label to claude self-hosted-runner orchestrator, to hand chosen session labels to the spawn-runner hook"
+        },
+        {
+          "kind": "追加",
+          "text": "Self-hosted runner: Added --metadata key=value to claude --environment, to label a session for the spawn-runner hook"
+        },
+        {
+          "kind": "追加",
+          "text": "Self-hosted runner: Added claude_code_self_hosted_orchestrator_session_queue_wait_by_reason_seconds to the orchestrator's /metrics, so a re-opened session's wait can be told from a new one's"
+        },
+        {
+          "kind": "追加",
+          "text": "Self-hosted runner: Added an orchestrator metric, claude_code_self_hosted_orchestrator_sessions_given_up_total, that counts by cause how often Anthropic gave up starting a runner for a session"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed Bash commands in zsh stopping with a \"not found\" error at a word that starts with =, such as echo ==== or [ a == b ]; =cmd no longer expands to a command's path"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed automatic compaction reusing the session's earlier system prompt instead of rebuilding it the way /compact does"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed markdown rendering freezing on some very long or malformed input"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed rare screen freezes"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed Esc often being lost at a permission prompt or question when you typed straight after it; in terminals that send Alt as Esc and a key, an unused Alt or Option key now declines there"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed a paste or a terminal's reply being typed into the prompt when a slow connection cut it in two"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed saving a scheduled task erasing the project's other saved tasks when the scheduled tasks file can't be read, on third-party providers or with telemetry or feature flags turned off"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed a scheduled task with a typo in the project's scheduled tasks file being deleted the next time that file was saved"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed a case where a resumed cloud session could lose its compaction summary or recent messages when a message was saved late"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed the token counts on the spinner and for subagents counting a retried reply twice, missing replies that were not streamed, and standing still while Claude thinks"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed the error shown when usage credits run out mid-response, which named a rate limit"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed auto mode failing every turn outside Claude Desktop with CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS set behind a gateway rejecting betas, on Bedrock, Agent Platform, Foundry or Claude apps gateway"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed CLAUDE_STREAM_IDLE_TIMEOUT_MS not lengthening the 5-minute connection limit on gateways, custom base URLs and cloud providers"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed some Claude Desktop sessions on third-party providers, other than scheduled tasks, ending for good with \"Prompt is too long\" after large tool results; the largest are now left out"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed MCP tools whose input schema starts with anyOf, oneOf or allOf going missing on third-party providers or with telemetry or feature flags turned off"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed an MCP tool with an invalid input schema failing requests on third-party providers or with telemetry or feature flags turned off; the tool is now left out and Claude is told why"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed effort being turned off for a subagent's model for the session if Bedrock, Google Cloud's Agent Platform or Foundry refused its progress summary's effort setting (regression in 2.1.327)"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed Code Mode stopping a script when a permission prompt outside auto or bypass mode, a plan approval or a question stayed open for ten minutes"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed Code Mode scripts in auto and bypass-permissions modes failing to call an MCP server that had connected while the previous script was running"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed Code Mode scripts not running in the background in auto or bypass permissions mode in a session chosen in the claude --resume picker"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed Code Mode losing a loaded skill, hook context or a note typed with a permission approval when resuming a session in which one reply ran several scripts"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed Claude not being told that a Code Mode script was cut off when the session was resumed from the picker or in a mode that asks for permission"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed Code Mode silently using undefined for top-level variables that an earlier failed script never set"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed Code Mode scripts not being told when a failing command's long output was cut"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed Code Mode refusing valid scripts that start with a { block"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed Code Mode refusing scripts that use both a top-level await and a top-level return"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed an @-mentioned small file not being attached in Code Mode after a script had read or written it"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed Code Mode offering write() and edit() to read-only subagents that can't call them"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed Claude starting a turn by itself in Code Mode when Esc was followed by a command such as /model"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed Claude in Code Mode not being told to run workflows only when you ask, or the workflow size you set in /config"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed Remote Control repeating the same disconnect message, and telling you to retry a session that can't reconnect"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed a waiting permission prompt being lost, and its answer ignored, when a remote session restarted while the service was slow"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed cloud sessions resuming a cleared conversation after a rewind followed by /clear"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed a remote session losing a turn's tool calls and results when its runner or worker was lost after a dropped model stream had been retried"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed cloud and Remote Control sessions that just started, or have an @ in their title, being unreachable in cross-session messaging from a session with Remote Control on"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed Claude being told that cloud sessions can never reply; it now learns when a reply can come and how else to get the result"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed /diff, the Changes pane of Remote Control sessions and the diff beside an edit leaving out committed work after a command moved into another repository"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed Remote Control not showing a running workflow's agents when a session run by an IDE extension or other SDK app is opened over an hour after the workflow last made progress"
+        },
+        {
+          "kind": "修正",
+          "text": "Remote Control: Fixed an idle Desktop or VS Code session showing as running after Remote Control is turned on"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed the model saying background agents were still running after an SDK interrupt had stopped them"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed Send now in the desktop app and SDK hosts telling Claude that a stopped web search found no results"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed Cmd+letter being typed into the prompt in terminals that report Cmd"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed Ctrl+click opening a link twice in GNOME Terminal, side mouse buttons acting as clicks, and the first wheel notch in the other direction being ignored after a pause, in fullscreen mode"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed Shift+Enter in Konsole outside tmux and ssh, and Alt shortcuts on non-Latin keyboard layouts in terminals that speak the kitty keyboard protocol"
+        },
+        {
+          "kind": "修正",
+          "text": "Linux: Fixed pasting in other apps freezing while Claude Code is suspended with Ctrl+Z, when xclip or wl-copy is installed"
+        },
+        {
+          "kind": "修正",
+          "text": "Linux: Fixed Ctrl+V missing the clipboard image, pasting an old one or hanging"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed text copied in fullscreen mode including the quote bar, losing spaces at line wraps when a drag scrolled upward, or missing words under the \"Jump to bottom\" pill"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed an image path pasted into a ! command becoming an attachment"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed Ctrl+C showing no exit warning while the ? shortcuts list is open"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed Ctrl+R search in fullscreen mode and the /theme color editor picking the wrong row when keys arrive together, and keys being dropped there and in the search of /config and /plugin"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed wrong or missing colors inside GNU screen"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed many background notifications cutting into the top border of open dialogs in fullscreen mode"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed a message to a background agent showing a long file path in place of a pasted image"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed /goal removing a skill's Stop hook, or ending early on another hook's result, when both had the same wording"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed /bug saying cancelled after the report was sent"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed Esc not dismissing the transcript share question for Pro and Max users"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed /hooks losing your place when going back"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed /export writing a file named .txt when the name was left empty"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed /terminal-setup in Zed replacing a symlinked keymap.json with a plain file"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed /install-github-app adding a code review workflow when asked to update the existing workflow file"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed /plugin reopening a skill, or closing the open page, when a slow save or removal finished after you went back"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed /plugin asking to uninstall the wrong plugin, or ignoring Esc, after leaving a plugin while a change was still running"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed typing and arrow keys not working on the /plugin Installed tab after a search with no results or a click on the tab row"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed holding Enter in /plugin turning off several installed plugins"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed the /usage plugin total stopping at 2,000 tokens on 1M context models, and low token estimates in /usage and /plugin when no model is picked"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed Esc on the Bedrock access keys step closing /login instead of going back"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed /exit and Ctrl+D describing running work differently, and /exit warning about a workflow that had stopped"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed Claude calling an artifact private after reading one in a shared folder or publishing to another organization's, and saying only named people can open one when its folder's people can too"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed a plugin's toast sometimes showing another plugin's text"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed a mod saved just after a turn began sometimes reloading mid-turn instead of at the turn's end"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed one malformed OTEL_RESOURCE_ATTRIBUTES entry dropping the variable's other labels from metric points, events, and spans. Now only that entry is left off"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed agent hooks running past their timeout while compacting after a request was refused as too large"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed a crash at startup when FORCE_COLOR is set to a negative number"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed a crash in secret masking when the machine is almost out of memory"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed the Bash sandbox on Linux renaming .git/HEAD after each command when the branch name is not valid UTF-8"
+        },
+        {
+          "kind": "修正",
+          "text": "Self-hosted runner: Fixed all running sessions being stopped when a proxy or web filter answered a poll with HTTP 200 and a body such as {}; the runner now retries such a poll"
+        },
+        {
+          "kind": "修正",
+          "text": "Self-hosted runner: Fixed deletion of a kept clone's objects or refs, and of commits that existed only there, after a temporary disk error; that start now fails instead"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed self-hosted runners stopping when their token ran out on a host whose clock is slow or was set back"
+        },
+        {
+          "kind": "修正",
+          "text": "Self-hosted runner: Fixed sessions with Anthropic-managed git losing git access to GitHub after a script or hook in the session ran claude again"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed self-hosted runners with Anthropic-managed git being unable to fetch or push where the machine's git config sets http.proactiveAuth"
+        },
+        {
+          "kind": "修正",
+          "text": "Self-hosted runner: Fixed a runner that exited without telling the server when setup failed after it had registered; it now deregisters with a reason, and an on-demand runner reports the failed start"
+        },
+        {
+          "kind": "修正",
+          "text": "Self-hosted runner: Fixed archiving or requeueing a session not taking effect while it waited for another session to prepare the same repository (--capacity above 1)"
+        },
+        {
+          "kind": "修正",
+          "text": "Self-hosted runner: Fixed a session with a damaged .claude.json failing every later start under --trust-workspace false; it now starts on defaults, with MCP servers turned off there on again"
+        },
+        {
+          "kind": "修正",
+          "text": "Self-hosted runner: Fixed a failed start's message losing the words that say what failed when a checkout hook or git printed a lot"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed the self-hosted runner skipping its post-session hook when a disk stalled for a few seconds; on a dead disk a session's end can take 25 seconds longer by default"
+        },
+        {
+          "kind": "追加",
+          "text": "Fixed self-hosted runners: a session that resumes in a new Claude config directory no longer loses its task list"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed Claude not being told when a self-hosted session starts without one of its repositories, and why"
+        },
+        {
+          "kind": "修正",
+          "text": "Self-hosted runner: Fixed --correlation-id of claude --environment not reaching the spawn-runner hook"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed the self-hosted runner setup wizard's key rotation advice, which now warns that revoking a key stops the sessions running under it"
+        },
+        {
+          "kind": "改善",
+          "text": "Improved claude -p and SDK sessions to fetch managed-settings plugins that have their own git repository, in the background, for a later session"
+        },
+        {
+          "kind": "改善",
+          "text": "Improved how soon managed-settings plugins from a git marketplace load on a fresh machine in claude -p, SDK and Claude Desktop sessions; a short run may exit up to 30 seconds later"
+        },
+        {
+          "kind": "改善",
+          "text": "Improved the time to resume large sessions"
+        },
+        {
+          "kind": "改善",
+          "text": "Improved memory use when resuming a session with many images"
+        },
+        {
+          "kind": "改善",
+          "text": "Improved memory use and response time in long SDK and desktop sessions that run slow commands or tools"
+        },
+        {
+          "kind": "改善",
+          "text": "Improved Code Mode's speed in auto and bypass-permissions modes by removing a 0.75 second pause after most scripts"
+        },
+        {
+          "kind": "追加",
+          "text": "Improved prompt caching for new Code Mode sessions that have MCP servers, and Claude is now told when a server is still connecting and when the list of servers changes"
+        },
+        {
+          "kind": "改善",
+          "text": "Improved Code Mode's token use with shorter tool descriptions"
+        },
+        {
+          "kind": "改善",
+          "text": "Improved Code Mode to show the command a script is running, and its output, while it runs"
+        },
+        {
+          "kind": "改善",
+          "text": "Improved Code Mode edits: an edit that changes nothing no longer stops a script, and Claude is told where a failed edit matches or comes closest"
+        },
+        {
+          "kind": "改善",
+          "text": "Improved Code Mode: Claude is now told which tool calls were still running when a script failed"
+        },
+        {
+          "kind": "改善",
+          "text": "Improved how Claude starts dev servers in Code Mode's auto and bypass modes: Claude is told to run them as background tasks that show in /tasks"
+        },
+        {
+          "kind": "改善",
+          "text": "Windows: Improved Code Mode by telling Claude that scripts' shell commands run in Git Bash and that PowerShell aliases run instead of functions with the same name"
+        },
+        {
+          "kind": "改善",
+          "text": "Improved starting several in-process teammates at once: far fewer now fail with \"Lock file is already being held\""
+        },
+        {
+          "kind": "改善",
+          "text": "Improved the computer use approval dialog: it now shows each app's level of access and plainer warnings"
+        },
+        {
+          "kind": "改善",
+          "text": "Improved cross-session messaging: Claude now explains that Remote Control is off when a cloud session or another computer is not listed"
+        },
+        {
+          "kind": "改善",
+          "text": "Improved claude -p text output to say on stderr when a message from another session is held or dropped, and how to allow it"
+        },
+        {
+          "kind": "改善",
+          "text": "Improved Claude's answers on who can open an artifact it published: Claude is now told to check the artifact again instead of repeating the last publish's answer"
+        },
+        {
+          "kind": "改善",
+          "text": "Improved resumed self-hosted runner sessions: Claude now checks whether its earlier work is still there, and says what is missing"
+        },
+        {
+          "kind": "変更",
+          "text": "Changed plan mode and Bash prompts for Opus 4.6 and Sonnet 4.6 on third-party providers to use and offer auto mode, as on newer models; disableAutoMode turns both off"
+        },
+        {
+          "kind": "変更",
+          "text": "Changed Code Mode to no longer run UserPromptSubmit hooks, managed ones included, on scripts' output; to redact that output, use a PostToolUse hook with updatedToolOutput"
+        },
+        {
+          "kind": "変更",
+          "text": "Changed /code-review on most models to report only bugs and CLAUDE.md violations; run /simplify for reuse, simplification and efficiency cleanups"
+        },
+        {
+          "kind": "変更",
+          "text": "Changed /code-review to mark each finding Important, Pre-existing or Nit on most models, and to end each summary with a suggested fix; a clean review's list now reads \"Code review found no issues.\""
+        },
+        {
+          "kind": "変更",
+          "text": "Changed deniedMcpServers entries of the form claude.ai <name> to apply to that connector in cloud and self-hosted runner sessions too"
+        },
+        {
+          "kind": "変更",
+          "text": "Changed managed PostToolUse hooks to no longer fire for calls refused before they ran: no log entry, rewrite, block or stop there; PostToolBatch gets most, not marked as refused"
+        },
+        {
+          "kind": "変更",
+          "text": "Changed /bug to ask Yes or No before sending, so repeated Enters no longer send a report or open GitHub"
+        },
+        {
+          "kind": "変更",
+          "text": "Changed subagents in claude -p, the Agent SDK, desktop and VS Code to wait for their own subagents by default when CLAUDE_CODE_FORK_SUBAGENT=0 is set"
+        },
+        {
+          "kind": "変更",
+          "text": "Changed claude -p with CLAUDE_CODE_FORK_SUBAGENT=0 to count a background subagent and those it waits for against one 10-minute wait; raise CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS for longer chains"
+        },
+        {
+          "kind": "変更",
+          "text": "Changed a shell command rewritten by a PermissionRequest hook to a sandbox-excluded command to run outside the sandbox"
+        },
+        {
+          "kind": "変更",
+          "text": "Changed the Claude in Chrome welcome screen and /chrome to say that Claude Code asks before Claude acts on a site, unless your permission mode or a rule in /permissions answers"
+        },
+        {
+          "kind": "変更",
+          "text": "Changed Claude Desktop and Agent SDK sessions on third-party providers or with telemetry or feature flags off to end the turn when closed with a question open, instead of continuing without an answer"
+        },
+        {
+          "kind": "変更",
+          "text": "Changed pasted text to be marked for Claude as pasted, on third-party providers or with telemetry or feature flags turned off"
+        },
+        {
+          "kind": "変更",
+          "text": "Changed subagent progress summaries in terminal sessions on the Anthropic API to be written by the default small fast model from short notes, also with telemetry off, using far fewer tokens"
+        },
+        {
+          "kind": "変更",
+          "text": "Changed how a sandbox that can't start is reported, unless sandbox.failIfUnavailable is set: the next sandboxed Bash command is refused and says that the sandbox is off for the session"
+        },
+        {
+          "kind": "変更",
+          "text": "Changed /list-agents to show its list to you alone; Claude lists sessions itself when needed"
+        },
+        {
+          "kind": "変更",
+          "text": "Self-hosted runner: Changed the built-in gh api to be off by default where settings guard Claude's GitHub tools by name; --use-anthropic-gh true turns it on"
+        },
+        {
+          "kind": "変更",
+          "text": "Self-hosted runner: Changed a claude that a wrapper script runs before the session's own claude is up, or after it has ended, to have no Anthropic-managed git"
+        },
+        {
+          "kind": "変更",
+          "text": "Self-hosted runner: Changed CLAUDE_RUNNER_SESSION_UUID and CLAUDE_CODE_REMOTE_SESSION_UUID to both be set for the session and its checkout, post-session and spawn-runner hooks"
+        },
+        {
+          "kind": "変更",
+          "text": "Changed self-hosted runners at --capacity 1 to refuse a session earlier when the path of a repository it pushes to is a symbolic link"
+        },
+        {
+          "kind": "追加",
+          "text": "[VSCode] Added a notice when a message from another session is held, with a link to the settings file that can allow it"
+        },
+        {
+          "kind": "修正",
+          "text": "[VSCode] Fixed the permission prompt cutting off its No button, reply field or title when the panel is low or a command, URL or description is long"
+        },
+        {
+          "kind": "修正",
+          "text": "[VSCode] Fixed failed or blocked tool calls showing no reason or a reason cut short, and Glob and Grep counting an error as results"
+        }
+      ]
+    },
+    {
+      "version": "2.1.327",
+      "items": [
+        {
+          "kind": "追加",
+          "text": "Added a confirmation before /install-github-app changes a repository"
+        },
+        {
+          "kind": "追加",
+          "text": "Added claude mcp add-json <name> - to read the server's JSON from stdin, so tokens can stay off the command line; not available inside a Claude Code session"
+        },
+        {
+          "kind": "追加",
+          "text": "Added a line when a resumed session's earlier messages can't be loaded"
+        },
+        {
+          "kind": "追加",
+          "text": "Added a list in /status of broken agent, skill, command and output style files, keybinding errors, an unavailable sandbox, ignored permission settings and hook matchers that never match"
+        },
+        {
+          "kind": "追加",
+          "text": "Added a note in /config when other settings override a row"
+        },
+        {
+          "kind": "追加",
+          "text": "Added x-claude-code-managed-settings-checksum to the gateway hint headers; sent where managed settings set CLAUDE_CODE_GATEWAY_HINT_HEADERS=1, including where they already do"
+        },
+        {
+          "kind": "追加",
+          "text": "Added support for naming a session's billing group with the attributionProject setting, for Claude apps gateways that set admin.billing_group_tag"
+        },
+        {
+          "kind": "追加",
+          "text": "Added /tui classic as the name for the non-fullscreen renderer; /tui default still works"
+        },
+        {
+          "kind": "修正",
+          "text": "Remote Control: Fixed stopping the server in worktree mode deleting a running session's git-ignored files, such as .env"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed self-hosted runners with --use-anthropic-git-proxy deleting a non-empty directory named by GIT_CONFIG_GLOBAL at startup: the runner now keeps it, ignores the variable and warns"
+        },
+        {
+          "kind": "追加",
+          "text": "Fixed claude mcp add and claude mcp remove with project scope deleting other top-level keys from .mcp.json, such as $schema or another tool's servers"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed /export overwriting an existing file without asking: the dialog now asks, and /export <name> keeps the file and says to run /export"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed a command you had allowed still running after you pressed Stop, when the approval arrived after a restart, in cloud and self-hosted runner sessions with no feature flags loaded"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed Enter closing /teleport's load error screen"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed a click followed by Enter in /plugin installing or disabling a plugin"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed a half-typed ! command running on an extra Enter after the usage limit menu"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed some --disallowedTools rules with parentheses in their content"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed auto mode ignoring some wildcard PowerShell allow rules that name a script with .\\, such as PowerShell(.\\scripts\\build.ps1 *)"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed a running Code Mode script in auto mode getting permission prompts and denials once Claude started a second script that auto mode also allowed"
+        },
+        {
+          "kind": "変更",
+          "text": "Changed some pre-started background sessions to be discarded after an account change"
+        },
+        {
+          "kind": "変更",
+          "text": "Changed a workflow paused at a usage limit in the terminal to stay paused after a login, until the earlier login returns or you type a prompt"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed a nested claude with its own token being refused by forceLoginOrgUUID: commands that don't get the session's token no longer get its CLAUDE_CODE_OAUTH_SCOPES; set it on any that need it"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed headless sessions losing stored messages on resume when a message was sent again with the same UUID after the process was killed"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed cases where a session resumed after an empty reply or a killed command lost an answer, or brought back a rewound prompt, after another crash or a move to the background"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed a remote session forgetting messages sent after Stop was pressed during a restart, if Claude Code then crashed"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed tasks created after /clear being lost, and cleared tasks coming back, when a cloud or self-hosted runner session with no feature flags loaded resumed later"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed a compaction right after a reply cut at the output token limit losing that reply's tool call and its result"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed a settings change from /config and similar commands failing to save with no warning; a line under the prompt now says so"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed /rewind closing without a word when some files could not be restored"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed pasted images being dropped when the prompt starts with a file path such as /tmp/a.txt"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed agents passed with --agents being lost once plugins loaded or reloaded"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed a plugin's agent being dropped when resuming a session from the --resume picker"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed Claude Code refusing to start when https_proxy or HTTPS_PROXY is a bare host:port and neither its input nor its output is a terminal (the desktop app, an SDK, cron)"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed Claude Code on Linux sometimes returning to the shell while restarting itself at startup, such as after the first sign-in to a Claude apps gateway or when turning on Code Mode"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed claude -p hanging before its first request when the fetch of a model's settings stalled, such as at a proxy; it now goes on without them after 10 seconds"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed the screen staying blank or frozen after a brief out-of-memory error"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed a rare display fault that could freeze the screen or end the session"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed cloud sessions breaking when a program left thousands of connections open to the session's network proxy"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed a turn hanging when a mod's $.model.complete or $.model.classify call met a usage limit: the call now gets the API's error at once; mods should handle that error"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed stalls on a compaction reply with thousands of unclosed tags and on some very long WebFetch URLs; WebFetch now refuses a URL over 2,000 characters before any permission prompt"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed a message with thousands of @ mentions stalling before Claude replies; only the first 100 mentions are now looked up as files"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed the prompt freezing after rejecting a write to a very large file; a rejected write now shows a short preview"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed a crash when a burst of keys reached the search box in /plugin"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed a false crash report and exit code when a suspended session resumes, or at exit, where a Linux security policy blocks a process from signalling itself"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed remote MCP servers staying disconnected after a longer outage such as a VPN drop: most servers on other machines reached by hostname over https are now retried in the background for about a day"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed Edit refusing with \"File has not been read yet\" after a compaction on unchanged files outside the project that Claude had already read in full"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed Grep repeating or skipping results when paging with head_limit and offset; content and count results are now sorted by file path"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed Read failing on Jupyter notebooks that contain an output of an unknown type"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed NotebookEdit removing the notebook file's final newline"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed the Read tool reporting 512KB instead of the real size when a file of 10 MB or more is too large to read at once"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed the Bash tool's diff of changed files not naming files that are binary, too large or too many to show"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed artifact publishes failing with \"the source file changed between approval and publish\" when a synced or remote-backed folder had only changed the file's timestamp"
+        },
+        {
+          "kind": "追加",
+          "text": "Fixed a new artifact that you approved being refused in a cloud scheduled task's session, in organizations that require approval of each new artifact"
+        },
+        {
+          "kind": "追加",
+          "text": "Fixed a new artifact being refused after an app built on the Agent SDK approved it, in organizations that require approval of each new artifact"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed /artifacts showing part of your list, or \"No artifacts yet\", when a request for more of the list failed: it now tries again, then warns if it can't load the whole list"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed in-process agent teammates on a different model from the lead compacting at the lead's context limit and on the wrong model; they now use their own limit and model, at that model's rate"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed a finished subagent resuming on the model and effort of a sibling subagent that messaged it"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed the main conversation not being told a background agent had finished when the subagent that started it ended by itself without reading the result, outside auto mode"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed Claude reporting a background agent as still running when it had waited 30 seconds or more on a permission prompt in the desktop app, on the web and in the SDK"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed Claude not being told in auto mode when a background agent's reply to a follow-up message was dropped, and reduced repeat wake-ups there from agents waiting on background commands"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed the desktop app, Claude Code on the web and VS Code showing a raw task notification as a subagent's prompt after its background task woke it"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed messages sent from another session with \"later\" priority joining the running turn, instead of waiting for it to end, in Remote Control and Claude Desktop sessions"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed messages to cloud and Remote Control sessions being reported as failed with a stale address after a timeout or rate limit; Claude now says when a message may have arrived"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed cloud sessions giving no error when a UserPromptSubmit hook blocks a message sent while Claude works"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed failing hooks showing nothing: SubagentStop in background agents, SessionEnd at /clear and /resume, and CwdChanged and FileChanged in fullscreen"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed a Stop hook that failed to run being shown as having reported a problem"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed focus view keeping a finished reply hidden while a Stop hook was running"
+        },
+        {
+          "kind": "追加",
+          "text": "Fixed Claude getting a long managed PostToolUse hook output twice when a mod added context to the tool call"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed /model listing the wrong models in some terminal sessions when a project's .claude/settings.json sets ANTHROPIC_BASE_URL to an LLM gateway"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed /statusline writing to ~/.claude/settings.json when CLAUDE_CONFIG_DIR points to another folder"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed claudeMdExcludes patterns on Windows not matching a path whose drive letter is written in the other case"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed claude agents and claude rm refusing to remove a fully pushed session (\"The worktree has unpushed commits\") when its worktree has a file or folder named HEAD at the top level"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed long ListAgents results hiding most sessions on accounts with many cloud or Remote Control sessions: long lists now come in pages"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed slow turns in resumed sessions for organizations with tens of thousands of connector tool permissions"
+        },
+        {
+          "kind": "修正",
+          "text": "Self-hosted runner: Fixed claude -p started by a session's script or hook waiting out rate limits, because it inherited the session's own retry setting"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed the spend limit menu reporting a changed limit when the server refused it"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed a second x on a task's details in /tasks stopping the next task too"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed Esc being ignored on a permission prompt that had just appeared"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed lists that load their rows late sometimes ignoring Enter and the arrow keys"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed /autofix-pr holding the keyboard after Esc while it stopped the cloud session; the dialog now closes at once, and a stop that fails is reported afterwards with a link"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed a blank screen and stray mouse codes in the shell after quitting with ctrl+c just after ← opens the agents view"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed Ctrl+C right after the trust question leaving the terminal in fullscreen"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed the shell flashing on screen when ← opens the agents view in fullscreen mode"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed terminal display faults: most scrambled scrollback in Ghostty on resize, link addresses hidden in Windows Terminal under old tmux and in VTE 0.50.0, and no selection highlight with 16 colors"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed some garbled rows in tmux with allow-passthrough on inside kitty, Ghostty or iTerm2"
+        },
+        {
+          "kind": "追加",
+          "text": "Fixed /mcp saying no servers were configured after one was added during a session or declined; it now says what to do"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed /hooks leaving out hooks given by --settings"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed the / menu listing a row for each skill of the same name, though every row ran the first"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed /teleport showing no message when the chosen session failed to resume"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed n and N in transcript search skipping matches"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed cancelling a transcript search (ctrl+o, then /) in a long session landing far from where the search started"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed up and down losing the cursor's column over a short or blank line"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed Tab in shell mode filling in a file name after &&, ; or |, where a command goes"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed the selected session leaving the screen in claude --resume and /resume when branch names or folder paths are long"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed the MCP tool list in /mcp and /plugin losing your place when going back from a tool"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed /resume listing one session fewer than the window has room for, and a 'Resend your message' hint after most spend caps, where resending can't help"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed an MCP server's long question being cut off after one row, text fields hiding long pastes with no sign, and a doubled divider line in /plugin's options and /login's Bedrock and Vertex steps"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed the \"+N lines\" count being too high for command output with links or colors, and the transcript's ? help hiding how to exit in a short window"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed Ctrl+C twice not closing /chrome from its browser list"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed a number and Enter typed too early at an agent's plan approval in screen reader mode causing the next number to be dropped too"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed Claude trying to read design system token files that do not exist when starting a deck or design"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed exit not saying that a worktree was kept"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed /hooks help naming input fields that do not exist"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed question dialogs naming ctrl+g after the external editor key was rebound"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed two sign-in error messages that pointed to the Claude subscription option on computers where forceLoginMethod is set to console"
+        },
+        {
+          "kind": "修正",
+          "text": "Fixed /config saying the dialog was dismissed instead of \"Set theme to …\" after changing the theme"
+        },
+        {
+          "kind": "改善",
+          "text": "Bug fixes and reliability improvements"
+        },
+        {
+          "kind": "改善",
+          "text": "Improved the speed of a session's first Bash command: shell start-up files may now run before it's approved, even if it's refused; set CLAUDE_CODE_DISABLE_SHELL_HEAD_START=1 to turn this off"
+        },
+        {
+          "kind": "改善",
+          "text": "Improved commits on newer models and in PowerShell: Claude is now told not to commit files that likely contain secrets"
+        },
+        {
+          "kind": "改善",
+          "text": "Improved sandboxed shell commands: Claude now sees when a command exempt from the sandbox stayed in it because its permission check relied on the sandbox"
+        },
+        {
+          "kind": "改善",
+          "text": "Improved the refusal for shell commands with no rm that the dangerous rm check can't parse, so Claude can resend harmless ones in plain syntax instead of giving up"
+        },
+        {
+          "kind": "改善",
+          "text": "Improved resuming very long sessions: a transcript read that ends early is now retried once, so messages are lost less often"
+        },
+        {
+          "kind": "改善",
+          "text": "Improved subagent answers that hit the output token limit twice: they now more often come back whole or say up front that they are partial"
+        },
+        {
+          "kind": "改善",
+          "text": "Improved long replies on unrecognized models: a reply cut at 32,000 output tokens now continues with a limit of 128,000"
+        },
+        {
+          "kind": "改善",
+          "text": "Improved the reminder about a completed subagent after compaction: if Claude can't read the agent's output file, it is now told to ask the agent with SendMessage"
+        },
+        {
+          "kind": "改善",
+          "text": "Improved the warning shown when an API key and an Anthropic profile are both set: it now says which one is in use and how to switch to the profile"
+        },
+        {
+          "kind": "改善",
+          "text": "Improved /plugin: the question before removing a marketplace now says that its plugins' settings and saved data are deleted, and a marketplace's page no longer shows another marketplace's error"
+        },
+        {
+          "kind": "改善",
+          "text": "Windows: Improved start-up time with no Git Bash and no pwsh on PATH by checking PowerShell's standard install locations at once; System32's powershell.exe now wins over one earlier on PATH"
+        },
+        {
+          "kind": "改善",
+          "text": "Improved startup time on Windows when PATH points to Git for Windows' bin folder, by starting git.exe directly instead of through its launcher"
+        },
+        {
+          "kind": "改善",
+          "text": "Windows: Improved PowerShell tool speed by up to about half a second per command"
+        },
+        {
+          "kind": "変更",
+          "text": "Improved how soon the Bash tool's diff of changed files is ready in auto and bypass permissions modes"
+        },
+        {
+          "kind": "改善",
+          "text": "Improved speed of the Bash permission check on very deeply nested missing paths on macOS and Linux, and of secret masking on very long text with a URL"
+        },
+        {
+          "kind": "改善",
+          "text": "Improved transcript search to find text in edits and written files"
+        },
+        {
+          "kind": "改善",
+          "text": "Improved speed of reading large PNG images, and the quality of the JPEG sent in their place"
+        },
+        {
+          "kind": "改善",
+          "text": "Improved the Artifact tool to read an uploaded file by the address the artifact's page shows; other forms still fail, most with a message that says to read uploads one per call, by id"
+        },
+        {
+          "kind": "改善",
+          "text": "Improved the Artifact tool to ignore prompt, limit and label on some calls that do not use them instead of failing the call"
+        },
+        {
+          "kind": "改善",
+          "text": "Improved MCP server pages in /mcp: local, remote and agent servers share one layout, menus end in Back, and actions are no longer numbered outside screen reader mode; use the arrow keys and Enter"
+        },
+        {
+          "kind": "改善",
+          "text": "Improved narrow terminals: /status, forms and detail screens lay out better, /model and /effort fit at about 40 columns, and key hints such as ←/→ to adjust stay"
+        },
+        {
+          "kind": "改善",
+          "text": "Improved /install-github-app: the repository, secret and API key steps use the standard list and keys, with shorter messages, a spinner and clearer errors"
+        },
+        {
+          "kind": "改善",
+          "text": "Improved /desktop: the download question is a standard list instead of y/n"
+        },
+        {
+          "kind": "変更",
+          "text": "Changed ExitWorktree to ask before removing a worktree that may hold unsaved work; refused in don't-ask mode or with nobody to answer, unless an allow rule, auto or bypass permissions mode allows it"
+        },
+        {
+          "kind": "追加",
+          "text": "Changed claude mcp add --scope project to stop, instead of overwriting the file, when .mcp.json lists its servers at the top level with no mcpServers key"
+        },
+        {
+          "kind": "変更",
+          "text": "Changed the arrow keys on most permission prompts to stop at No instead of wrapping around; a number past the last answer moves to No"
+        },
+        {
+          "kind": "変更",
+          "text": "Changed path checks to refuse some symbolic links"
+        },
+        {
+          "kind": "変更",
+          "text": "Changed what counts as inside a working directory, so some paths now ask for permission"
+        },
+        {
+          "kind": "変更",
+          "text": "Changed permissions.blockReadsOutsideWorkingDirectories to ask about more Bash commands in bypass and auto modes, and to deny some in auto mode"
+        },
+        {
+          "kind": "変更",
+          "text": "Changed permissions.blockReadsOutsideWorkingDirectories to refuse more Bash commands that name a path under a Read or Edit deny rule, where it used to ask"
+        },
+        {
+          "kind": "変更",
+          "text": "Changed auto mode's notice about falling back to billed classifier requests to say that an upcoming release removes the fallback; each action it would have checked will be asked about or denied"
+        },
+        {
+          "kind": "変更",
+          "text": "Changed auto mode to ignore more allow rules that run any package, like Bash(pnpm dlx *), and path or version forms of ones it already ignored (/usr/bin/npm run:*); the safety check decides those"
+        },
+        {
+          "kind": "変更",
+          "text": "Changed /sandbox and most /config value lists to be unnumbered outside screen reader mode; use the arrow keys and Enter"
+        },
+        {
+          "kind": "変更",
+          "text": "Changed Bash commands whose variables expand to very long text to be denied, with a message that says to use shorter values or a file"
+        },
+        {
+          "kind": "変更",
+          "text": "Changed the PowerShell tool to ask before one more command, even under a rule naming it; if nothing answers, it's refused unless a whole-tool rule, auto mode or bypass permissions mode allows it"
+        },
+        {
+          "kind": "変更",
+          "text": "Changed a subagent resumed by a sibling's message to follow the session's permission settings; it may now ask, or be refused where nobody can answer"
+        },
+        {
+          "kind": "変更",
+          "text": "Changed --worktree with a relative --add-dir beside the launch folder to give the Bash sandbox that folder, not one beside the worktree"
+        },
+        {
+          "kind": "変更",
+          "text": "Changed some --worktree starts with a relative --add-dir above the launch folder, such as .., to give the Bash sandbox, and a --bg session, only the worktree"
+        },
+        {
+          "kind": "変更",
+          "text": "Changed Claude in Chrome to refuse uploading some credential files; attach those to the page yourself"
+        },
+        {
+          "kind": "追加",
+          "text": "Changed artifact approval in organizations that require it for each new artifact: an artifact that only a plugin created or allowed can be refused"
+        },
+        {
+          "kind": "追加",
+          "text": "Changed sessions with nobody to ask to refuse a new artifact at once, with no permission prompt, in organizations that require approval of each one"
+        },
+        {
+          "kind": "変更",
+          "text": "Changed the Artifact tool to refuse calls once settings turn Artifacts off, in sessions already running too"
+        },
+        {
+          "kind": "変更",
+          "text": "Changed the Artifact publish prompt to stop offering \"don't ask again\" in subagents and after a background task result, someone else's message or a compaction"
+        },
+        {
+          "kind": "変更",
+          "text": "Changed claude plugin eval to keep its deny rules over a plugin's permission hook, and to flag calls the hook let through"
+        },
+        {
+          "kind": "変更",
+          "text": "Changed MCP server logs to record the mode, action, and field names of elicitation requests and hook answers, not their full contents"
+        },
+        {
+          "kind": "変更",
+          "text": "Changed most prompts to ignore answers other than Esc for a moment after resuming with fg"
+        },
+        {
+          "kind": "変更",
+          "text": "Changed Code Mode to no longer refuse to start when an installed mod hooks tool calls; an administrator can still keep Code Mode off in managed settings"
+        },
+        {
+          "kind": "変更",
+          "text": "Changed subagents launched without a model to stay on the model they started on when resumed, including after /model"
+        },
+        {
+          "kind": "変更",
+          "text": "Changed the first subagent on a model to wait up to 1.5 seconds (10 in claude -p) for that model's settings from Anthropic, instead of starting without them"
+        },
+        {
+          "kind": "変更",
+          "text": "Changed restarted background subagents, and turns that start by themselves, to wait for plugins to load"
+        },
+        {
+          "kind": "変更",
+          "text": "Changed prompt history to leave out most launch prompts of sessions that another Claude Code session started, such as claude --bg run by Claude"
+        },
+        {
+          "kind": "変更",
+          "text": "Changed subagent progress summaries in terminal sessions on Amazon Bedrock, Google Vertex AI and Microsoft Foundry to be written from short notes, not the whole conversation, using far fewer tokens"
+        },
+        {
+          "kind": "変更",
+          "text": "Changed non-interactive (-p) mode to run fewer git commands before the first request"
+        },
+        {
+          "kind": "変更",
+          "text": "Changed first-run setup to skip terminal setup in remote VS Code, Cursor and Devin Desktop sessions, where it cannot change settings"
+        },
+        {
+          "kind": "変更",
+          "text": "Changed fullscreen text selection to leave out the glyph of system, thinking and inbound message lines"
+        },
+        {
+          "kind": "変更",
+          "text": "Changed Anthropic-hosted cloud sessions to ignore more of a repository's flag and plugin delivery settings; its CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC now acts at most as DISABLE_TELEMETRY"
+        },
+        {
+          "kind": "追加",
+          "text": "[VSCode] Added \"Claude Code: Add to Chat\" to the Explorer's right-click menu, which @-mentions the selected files and folders in the chat"
+        },
+        {
+          "kind": "修正",
+          "text": "[VSCode] Fixed the permission prompt not showing the reason that a PreToolUse hook gives when it asks for confirmation (anthropics/claude-code#85950)"
+        },
+        {
+          "kind": "修正",
+          "text": "[VSCode] Fixed long tool and file names being cut off in a permission prompt's title"
+        },
+        {
+          "kind": "修正",
+          "text": "[VSCode] Fixed a terminal session's diff showing the previous proposed edit after you typed in it and Claude edited the same file again"
+        },
+        {
+          "kind": "修正",
+          "text": "[VSCode] Fixed Escape also stopping Claude's response when it closes the feedback or \"Build a custom style\" dialog, the @-mention menu, the model, mode or \"+\" menu, or another popup"
+        },
+        {
+          "kind": "追加",
+          "text": "[VSCode] Improved speed when Claude makes several edits in a row: queued edits share one wait for new problems; a problem may be reported with a later edit"
+        },
+        {
+          "kind": "改善",
+          "text": "[VSCode] Improved @-mention file search speed in large workspaces when rg is on your PATH; results now rank much as in the terminal, with less tolerance for typos"
+        },
+        {
+          "kind": "改善",
+          "text": "[VSCode] Improved startup: the model picker is ready at once in folders opened for the first time, empty windows and worktrees, except on third-party providers"
+        },
+        {
+          "kind": "変更",
+          "text": "[VSCode] Changed a chat edit's diff to stay open and keep asking for approval when a terminal session in the same window sends a prompt"
+        },
+        {
+          "kind": "変更",
+          "text": "[VSCode] Removed unused tools from the IDE connection (openFile, saveDocument, getOpenEditors and related)"
+        }
+      ]
+    },
+    {
       "version": "2.1.326",
       "items": [
         {
@@ -3218,1775 +6139,6 @@ window.CCF_CHANGELOG = {
         {
           "kind": "追加",
           "text": "[Code Review] Added a Download CSV button to Code Review admin settings: export review costs per repository by month, week or day, for one repository, one GitHub organization or all"
-        }
-      ]
-    },
-    {
-      "version": "2.1.322",
-      "items": [
-        {
-          "kind": "追加",
-          "text": "Added fast mode on Vertex in the global, us and eu regions, falling back to standard speed if Vertex refuses it"
-        }
-      ]
-    },
-    {
-      "version": "2.1.321",
-      "items": [
-        {
-          "kind": "追加",
-          "text": "Added Claude Fable 5.2 (claude-fable-5-2), now the default Fable model — 1M context, $8/$40 per Mtok with $0.20/Mtok cache reads"
-        },
-        {
-          "kind": "追加",
-          "text": "Added --settings <file> to claude remote-control, which applies a settings file to every session it starts; if the file changes, no new session starts until you restart claude remote-control"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed MCP OAuth requests sending secrets such as refresh tokens to another host when a server redirected them"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed a case where a read-only Bash command ran outside the sandbox without a permission prompt"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed a case where Bash permission checks judged a file write from the wrong folder and didn't prompt"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed deny rules and protected-file prompts not applying to the file that a cp or mv into a directory writes"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed the \"Draws from usage credits\" note showing after a switch to Fable on Enterprise seats whose plan includes Fable"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed the fallback model sometimes declining a request or mentioning a stopped response when the first model was blocked before replying"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed claude mcp login printing a SEP-2352 issuer warning each time you sign in again to a server that Claude Code registered with"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed NotebookEdit deleting or overwriting a notebook's first cell when the call named no cell, on network paths (UNC shares, WSL folders, /net mounts)"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed Edit changing the first of several matches, replacing a whole file on an empty old_string, or editing a notebook as text, on network paths (UNC shares, WSL folders, /net mounts)"
-        },
-        {
-          "kind": "追加",
-          "text": "Fixed /config showing Manual as the default permission mode when new sessions start in auto mode; pressing Space on \"Auto (default)\" now saves Don't Ask, not Plan"
-        },
-        {
-          "kind": "修正",
-          "text": "Windows: Fixed FileChanged hooks stopping for paths set through watchPaths after the first shell command, when the session's working directory had a lowercase drive letter"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed --plugin-dir . and --plugin-dir ./builtin writing generated type files for Claude Code's built-in plugins into a builtin folder"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed context usage estimates overcounting tool definitions when exact token counts are unavailable"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed /compact showing twice in Remote Control on web and mobile"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed plugin auto-updates and /plugin marketplace updates downloading a plugin again for each worktree or folder of a repository"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed auto mode losing a background subagent's report that had started a turn when the conversation was compacted before Claude answered it"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed project skills, commands and agents staying missing after their folder was removed and came back mid-session, such as with git stash, including after entering a worktree"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed claude -p sometimes telling Claude that background commands get 30 minutes when they are stopped after 10"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed pkill, pgrep and pidwait in cloud sessions matching the session's own parent processes"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed Claude in Chrome and computer use server processes staying alive after their parent exits behind a proxy that stalls connections"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed a large hook output pointing Claude to a file that held another hook's output from the same tool call"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed apps that embed Claude Code getting their own PreToolUse hook's ask reason instead of another hook's when both asked"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed a PreToolUse hook's ask being lost when another hook's defer finished first and could not be honored"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed a rare crash on permission prompts and background tasks"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed project skills, commands and agents disappearing from the menu in SDK and desktop sessions after Claude entered a worktree"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed /desktop on macOS saying Claude Desktop is not installed when it is in ~/Applications"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed OpenTelemetry repository attributes (vcs.*) missing from Claude Desktop sessions that start on a pre-started process"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed WebFetch passing \"No response from model\" to Claude as page content when the model reading the page returned no text; the call now fails with a clear error"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed screen reader mode delaying the prompt at startup when the system clock moved back while Claude Code was starting"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed a command's panel sometimes not coming back after a dialog closed, leaving no panel or prompt on screen until the next redraw"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed a project's MCP server being disconnected after the first message in a Claude Desktop Code tab session when the desktop app has an MCP server or extension of the same name"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed a turn ending with \"API Error: EPROTO: The TLS handshake failed\" when the connection broke partway through a reply; the partial reply is kept or the request is retried, as before 2.1.302"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed high memory use in long sessions that repeatedly read single lines from large files"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed fast mode losing replies, switching models or retrying for minutes when fast serving is rate-limited, overloaded or failing; it now tries standard speed on the same model first"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed one request carrying far more background agent reports than intended after Claude was stopped while several were waiting"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed messages from a Claude Desktop Code tab session to your other sessions staying paused after you typed while Claude was still working"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed claude agents ignoring --permission-mode, --dangerously-skip-permissions, --model, --effort or --agent typed before agents when a flag such as --verbose was also on the line"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed a case where Remote Control showed as off with \"login expired\" in the desktop app while its connection was still up, because the app was briefly unable to hand over a sign-in token"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed a Remote Control message sent with \"Queue for later\" reaching Claude in the middle of the running turn"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed the git status given to Claude at session start reading as clean when git status failed; it now reads as unavailable"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed the git status given to Claude at session start showing the first listed file as staged when its changes were not staged"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed a hang or out-of-memory crash when a connector in a cloud session lists resources with very long names"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed Remote Control showing as connected after its connection closed for good while the session's history was still uploading"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed screen reader mode turning off when you return to a conversation from agent view"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed screen reader mode y/n questions taking as yes a stray \"y\" at the end of text typed as the question opened"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed cloud sessions telling Claude that a host is probably not allowed when it is allowed and the network proxy could not connect to it"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed an MCP server sometimes showing as connected with no tools after it was reconnected or the session's directory changed while its tools were still loading"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed Bash commands sometimes running in the wrong folder when Claude sent several at once and an earlier one changed folders"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed files Claude sends from cloud and Remote Control sessions failing at once when an upload gets an HTTP 507 from a proxy; the upload now gets a second try"
-        },
-        {
-          "kind": "追加",
-          "text": "Fixed new messages not being saved, and claude -p, SDK and VS Code sessions hanging, when memory ran out while the transcript was being read"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed sign-in, token refresh and logout waiting indefinitely when something on the network accepts the connection but never answers the TLS handshake"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed a sent file showing under a different name in the Claude apps when its name hid text-direction or control characters; Claude now refuses to send such a file"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed sub-agent progress summaries running a request to its end after the model replied with a tool call"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed Bash reads such as grep -r foo \"$PWD/src\" asking for permission when the same command with the path typed out runs without asking"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed Claude apps gateway refusing to start when a desktop setting holds a field newer than the gateway, such as a managed MCP server's oauth.omitResource; it now warns and serves it"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed Bash commands coming back empty for zsh users whose .zshrc sets KSH_OPTION_PRINT"
-        },
-        {
-          "kind": "修正",
-          "text": "macOS: Fixed \"Unable to read managed policy settings\" at startup when a valid MDM profile was slow to read: the read is retried once, and a timeout is now reported as a timeout"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed agent view erasing another agent view's saved input text when it restarted for an update with nothing typed"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed remote sessions giving no reply after a restart when a UserPromptSubmit hook blocked a replayed permission answer; these hooks no longer run on that replay"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed claude remote-control accepting a y typed without Enter at its first-run question when the terminal's input ended"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed Claude Desktop not showing spend limit warnings behind a Claude apps gateway whose policy has no code: rules"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed fullscreen sessions with some plugins ending with an error when a tool result that had got shorter scrolled off the top of the screen"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed prompt suggestions making extra API requests when the model replied with a tool call"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed PreToolUse mcp_tool hooks on stdio and HTTP MCP servers being skipped when their answer was over 16 MiB; the tool call is now refused"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed skill and command names holding a Bamum letter that some fonts draw as blank: they are now refused"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed claude -p on Linux exiting 0 in silence when a full NFS export or a used-up NFS quota lost transcript lines: it now prints an error and, in text and json output, exits 1"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed background agents being reported as stopped by the user, and refused a resume, when a service interrupted a cloud session and nobody pressed Stop"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed NotebookEdit reporting success to hooks and telemetry when the edit failed, for example when the notebook changed while the permission prompt was open"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed a blank screen or no answer at startup, and empty claude mcp list output, when a stored MCP sign-in record was null"
-        },
-        {
-          "kind": "追加",
-          "text": "Fixed the Artifact tool telling Claude to add filters when an artifact's database collection is too large to sort; it now says to read the collection page by page and sort the results"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed a restarted cloud session dropping a message with a large image when the restart came before Claude's first reply to it"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed a restarted cloud session leaving a subagent's message to the main conversation unanswered"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed Claude not being told when you stop or pause a running workflow, so it no longer says the workflow is still running"
-        },
-        {
-          "kind": "改善",
-          "text": "Improved the /model picker: \"More models\" is now an unnumbered row below every other, and older models open under it without renumbering the rest"
-        },
-        {
-          "kind": "改善",
-          "text": "Gateway: Improved spend limits on a busy replica, which now skips fewer checks and records spend sooner"
-        },
-        {
-          "kind": "改善",
-          "text": "Improved the Claude apps gateway's sign-in limit messages in Claude Code and on the /device page: they no longer name gateway settings, which the gateway's own log still names"
-        },
-        {
-          "kind": "改善",
-          "text": "Improved claude install and the install scripts: they finish 2 to 4 seconds sooner"
-        },
-        {
-          "kind": "追加",
-          "text": "Improved how soon a Remote Control session whose process crashed can pick up a new message"
-        },
-        {
-          "kind": "改善",
-          "text": "Windows: Improved startup and first-command time by finding programs on PATH without starting a helper process"
-        },
-        {
-          "kind": "改善",
-          "text": "Improved auto mode in headless sessions, the desktop app and VS Code: reports from background subagents that wait together are answered in one model call, as in the terminal"
-        },
-        {
-          "kind": "改善",
-          "text": "Improved the agent view's row for a claude --bg --worktree session that couldn't set up its worktree: it now shows the error from its beginning, not an internal tag or its last 200 characters"
-        },
-        {
-          "kind": "改善",
-          "text": "Improved the messages shown when an artifact is in another organization: /login is offered only if it's one of yours, and Claude now says where a copy may be after an account move"
-        },
-        {
-          "kind": "変更",
-          "text": "Improved sessions with more images than fit in one request: Claude is told whether it has already seen a dropped image, and repeat reads of an unchanged image are limited"
-        },
-        {
-          "kind": "改善",
-          "text": "Improved claude remote-control's messages for an unanswered first-run question: each now says what to do next"
-        },
-        {
-          "kind": "改善",
-          "text": "Improved start-up time by loading trusted TLS certificates faster"
-        },
-        {
-          "kind": "改善",
-          "text": "Improved Claude apps gateway error messages to show the gateway's address without any user name or password"
-        },
-        {
-          "kind": "改善",
-          "text": "Improved the Claude apps gateway's spend limit error: the reset now shows in your local time, such as \"resets 4pm (America/Los_Angeles)\""
-        },
-        {
-          "kind": "改善",
-          "text": "Windows: Improved startup time with a standard Git for Windows install by no longer checking which git.exe to run on every launch"
-        },
-        {
-          "kind": "その他",
-          "text": "Updated the session-feedback message and the allowedProviders setting description to name Ultra alongside Pro and Max, and the forceLoginMethod description to cover every paid Claude plan"
-        },
-        {
-          "kind": "その他",
-          "text": "Updated the bundled dataviz skill to suggest a list of meters, one row per item, for several ratios that each have their own limit"
-        },
-        {
-          "kind": "その他",
-          "text": "Updated the \"Upgrade to Max\" options to say \"Upgrade to Max or Ultra\""
-        },
-        {
-          "kind": "変更",
-          "text": "Changed mods Claude writes to turn on without asking in auto and bypass modes, even with managed allowUnsandboxedCommands: false or allowManagedDomainsOnly, and not to load in dontAsk mode"
-        },
-        {
-          "kind": "変更",
-          "text": "Changed mods' own tool calls ($.tool.call, $.mcp.call) to raise no permission prompt, even under your own ask rules or in dontAsk and -p runs; deny rules and organization policy still apply"
-        },
-        {
-          "kind": "変更",
-          "text": "Changed saved Fable 5.1 model picks to move to fable: on Pro and Max plans at once, on Team and Enterprise plans once your organization allows it; use /model claude-fable-5-1 to switch back"
-        },
-        {
-          "kind": "変更",
-          "text": "Changed the fast mode labels in /fast, /config and /model to name your current model when it supports fast mode, and removed \"(Opus only)\" from the VS Code row"
-        },
-        {
-          "kind": "変更",
-          "text": "Changed nested skill loading: .claude/skills folders inside ~/.claude/plugins no longer load when Claude works on files there"
-        },
-        {
-          "kind": "変更",
-          "text": "Self-hosted runner: Changed an on-demand runner that the server refuses because it is not needed (session ended or paused, work order superseded) to exit 0 instead of 1"
-        },
-        {
-          "kind": "変更",
-          "text": "Windows: Changed how Claude Code finds programs it starts itself, such as git, to skip relative and UNC PATH entries and links onto a network share, and to pick up PATH changes from settings"
-        },
-        {
-          "kind": "変更",
-          "text": "Changed OpenTelemetry hook events in non-interactive sessions to leave two built-in hooks out of num_hooks and num_success after Bash and PowerShell calls"
-        },
-        {
-          "kind": "変更",
-          "text": "Changed the number of messages a Claude Desktop Code tab session can send to your other sessions before it waits for you to type again from 10 to 20"
-        },
-        {
-          "kind": "変更",
-          "text": "Changed AskUserQuestion in claude -p and SDK sessions to deny a host's permission answer that sets the undocumented afkTimeoutMs input field"
-        },
-        {
-          "kind": "追加",
-          "text": "Changed managed extraKnownMarketplaces: a declared name can't be added from another source, an entry from elsewhere is hidden, and plugins the declared marketplace lists are reinstalled from it"
-        },
-        {
-          "kind": "変更",
-          "text": "Changed Claude in Chrome tools that an app running Claude Code provides, such as the Claude desktop app's Code tab, to follow your organization's Claude in Chrome policy"
-        },
-        {
-          "kind": "追加",
-          "text": "Changed policy_mode: layered in the Claude apps gateway: managed MCP servers now add up over every matching policy, match: {} included, so a gateway already on it serves more after the upgrade"
-        },
-        {
-          "kind": "変更",
-          "text": "Gateway: Changed Bedrock, Vertex and Foundry upstreams to ignore the ANTHROPIC_*_BASE_URL variables in the gateway's environment. Set base_url on the upstream to use another endpoint"
-        },
-        {
-          "kind": "変更",
-          "text": "Changed headless sessions to reload mods in .claude/skills when their files change; set CLAUDE_CODE_PLUGIN_DIR_WATCH=0 to turn this off"
-        },
-        {
-          "kind": "変更",
-          "text": "Changed the Cyber Verification Program sentence on a cyber safeguard block to use the same words as claude.ai"
-        },
-        {
-          "kind": "変更",
-          "text": "Changed Cowork cloud sessions: a PostToolUse hook can no longer replace the answer to AskUserQuestion or the plan in ExitPlanMode's result; Claude reads the originals"
-        },
-        {
-          "kind": "変更",
-          "text": "Changed cp and mv spelled by a path, such as /bin/cp, to get the same path checks as cp and mv"
-        },
-        {
-          "kind": "変更",
-          "text": "Changed background command notifications and TaskStop results to show Claude only the start and end of a command over 1,000 characters, which saves context"
-        },
-        {
-          "kind": "変更",
-          "text": "Changed artifact design guidance to treat Inter and Space Grotesk as good default typefaces"
-        },
-        {
-          "kind": "変更",
-          "text": "Changed the account email check to refuse only a shell command that holds your email and names a User-Agent, without asking, so other commands and scheduled runs no longer stop at its prompt"
-        },
-        {
-          "kind": "変更",
-          "text": "Changed Remote Control sessions to keep the folder they were started in: a connected client can no longer move a session to another folder"
-        },
-        {
-          "kind": "変更",
-          "text": "Changed managed extraKnownMarketplaces take-overs from an undeclared source: saved data is set aside for cleanupPeriodDays, and options and secrets until claude plugin restore-set-aside"
-        },
-        {
-          "kind": "追加",
-          "text": "[VSCode] Added a warning above the prompt box when both an auth token and an API key are set, matching the terminal's startup warning"
-        },
-        {
-          "kind": "修正",
-          "text": "[VSCode] Fixed a plugin's permission request showing a name with hidden characters: it now reads \"a plugin\""
-        }
-      ]
-    },
-    {
-      "version": "2.1.319",
-      "items": [
-        {
-          "kind": "変更",
-          "text": "Changed auto mode with telemetry or feature flags off, including behind LLM gateways: calls the server can't check are asked about or denied, with no fallback to the built-in classifier; set CLAUDE_CODE_AUTO_MODE_SERVER=0 to keep using it (Bedrock, Vertex and Foundry are unchanged)"
-        },
-        {
-          "kind": "変更",
-          "text": "Changed auto mode behind an LLM gateway: CLAUDE_CODE_AUTO_MODE_SERVER=1 turns on the server-side check even with CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS set; if managed settings set the latter, they must set the 1 too"
-        },
-        {
-          "kind": "追加",
-          "text": "Added support for MCP tasks in the terminal: when an MCP server runs a tool call as a task, Claude Code moves it to the background right away and tells Claude the result when it finishes"
-        },
-        {
-          "kind": "追加",
-          "text": "Added the CLAUDE_CODE_DISABLE_MCP_TASK_BACKGROUND environment variable to make Claude Code wait for an MCP task inside its tool call instead of moving it to the background right away"
-        },
-        {
-          "kind": "追加",
-          "text": "Added permissions.denyInsteadOfPrompting setting: a tool call that would wait on a permission prompt is denied and the turn continues, in terminal sessions, subagents and teammates"
-        },
-        {
-          "kind": "追加",
-          "text": "Added /claude-api latency-optimize to find where your Claude API code makes people wait and try faster settings against your eval"
-        },
-        {
-          "kind": "追加",
-          "text": "Added the CLAUDE_CODE_DISABLE_FEATURE_FLAGS environment variable, which stops feature-flag fetching without turning off telemetry; every flag then uses its built-in default"
-        },
-        {
-          "kind": "追加",
-          "text": "Added spend for today, this week and this month to /usage for developers behind a Claude apps gateway who have no spend limit, when the gateway runs this version or later"
-        },
-        {
-          "kind": "追加",
-          "text": "Added admin.pooled_conflict_rule and admin.pooled_priority_order to the Claude apps gateway, to set which pooled group budget pays first for a developer in several groups"
-        },
-        {
-          "kind": "追加",
-          "text": "Added an optional login_notice setting to the Claude apps gateway that shows an operator-defined message on the gateway's browser verification page and on Claude Code's sign-in screen"
-        },
-        {
-          "kind": "追加",
-          "text": "Added CLAUDE_GATEWAY_LOG_FORMAT=json to the Claude apps gateway: operational log lines become JSON with severity, time and message, for log collectors that read the level from a field"
-        },
-        {
-          "kind": "追加",
-          "text": "Added a Claude apps gateway boot warning for a case where another policy's availableModels also allows a custom model id that one policy lists by name"
-        },
-        {
-          "kind": "追加",
-          "text": "Added start-up warnings to the Claude apps gateway for policies with no desktopHome that rely on coworkTabEnabled: false or chatSessionRetentionDays, ahead of Claude Desktop's November 10 change"
-        },
-        {
-          "kind": "追加",
-          "text": "Added a warning when your claude.ai login ends and Claude Code continues on the sign-in from ant auth login, which bills usage to your Claude Console organization"
-        },
-        {
-          "kind": "追加",
-          "text": "Added a line at startup naming the Claude Console organization that is billed in a case where Claude Code uses the sign-in from ant auth login"
-        },
-        {
-          "kind": "追加",
-          "text": "Added an \"Earlier in this session\" row to /tasks that lists finished subagents, so you can reopen one and message it even after it leaves the list or you restart"
-        },
-        {
-          "kind": "追加",
-          "text": "Added a note to /loop confirmations in cloud sessions that a timer stops with its container, with an offer of a loop that survives"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed MCP servers on the older handshake failing to connect, or returning empty results, because Claude Code declared an extension that it only uses with newer servers"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed a long-running MCP tool call on a claude.ai connector sometimes never reporting its result after --resume"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed a session's diff failing to load on claude.ai and the mobile apps when the folder Claude Code runs in has a file or folder named HEAD"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed /diff showing \"Diff unavailable\" when a git repository has a file or folder named HEAD at its top level"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed the /diff pane opening blank in sessions where 64 or more turns edited files"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed slash commands typed after a leading space, tab or newline being sent to Claude as plain text instead of running"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed a request that kept failing with a 401 refreshing your login on every retry and causing 401s in your other sessions"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed /context sending its full visual grid to Claude on every later turn; Claude now reads only the table"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed claude -p exiting 0 in auto mode when its actions were refused because no safety check was available: text and JSON output now exit 1"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed a case where Claude Code listed every project file at start on Linux for projects on a network file system (NFS, SMB, Lustre and similar)"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed a case where auto mode was wrongly refused when a client sent a model change and a request for auto mode back to back"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed /status showing \"Auto mode server: Enabled\" when the server-side review isn't reaching the session, for example behind an LLM gateway that drops it"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed Claude-drafted feedback, surveys and /feedback continuing to appear after the server refused feedback for your organization"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed Claude drafting feedback on third-party gateways, where it can't be sent"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed auto mode refusing actions without saying why when permission rules or autoMode settings are very large: it now explains and, unless autoMode deny rules are set, asks you in the terminal"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed a case where Bash deny and ask rules missed commands written with quoted words"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed subagent hand-back reports showing an internal marker and provenance note when expanded outside verbose mode"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed claude -p --resume with a prompt losing a deferred tool call when its MCP server is missing: the run now exits 1, keeps the call and refuses later input"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed a case where text was dropped from informational messages sent to SDK clients"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed a case where Agent SDK hosts got a generic exit-code error instead of a failed run's own error message when the disk was full"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed CLAUDE_CODE_RESUME_INTERRUPTED_TURN re-running a turn that was interrupted in plan mode when the session resumes in another permission mode"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed edits to a settings file being ignored when made within a few seconds of Claude Code writing that file"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed a config file left at the legacy name hiding your setup with no warning: Claude Code now says on stderr when a home holds two config files, and which is in use"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed ~/.claude.json, settings and edited files ending up empty or cut off when the disk fills during a save in a read-only folder or to a bind-mounted file (one session saving at a time)"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed Write ending the turn as a refusal when it couldn't read the file to overwrite"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed background Bash commands that finish almost instantly losing their output while being reported as completed"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed the Bash tool's diff of changed files missing a file that the command wrote just before it ended"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed a mistyped model name, such as opus-5-5, telling you to update Claude Code instead of suggesting the model you meant"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed a case where NotebookEdit changed the wrong cell when the notebook changed while a permission prompt was open"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed a ~0.5s hang after pressing Enter on the /login success screen: the dialog now dismisses immediately and the post-login refresh runs in the background"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed Ctrl+G not opening the external editor while typing an \"Other\" answer to a question in screen reader mode"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed Monitor's WebSocket watch failing with \"could not resolve\" behind a proxy when CLAUDE_CODE_PROXY_RESOLVES_HOSTS is set and the machine has no DNS of its own"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed claude plugin eval warnings suggesting max: 0 for a tool that must not be called, which could never pass"
-        },
-        {
-          "kind": "追加",
-          "text": "Fixed background plugin auto-update not installing a dependency added by the updated plugin version"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed Cmd+click not opening links in Ghostty over tmux in sessions opened from the agents view"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed a mod's hot reload in .claude/skills missing a file that was deleted just after it appeared, and missing its return"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed /rewind failing with \"No files were restored\" when restoring code to a checkpoint from before /branch"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed the /claude-api skill saying Console web settings don't apply to Managed Agents sessions, and tightened its credential and permission examples"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed needless permission prompts for read-only commands wrapped in a plain timeout DURATION, such as timeout 30 rg foo"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed WebFetch describing claude.ai shared-chat links as empty pages; it now says shared chats can't be read and to paste the conversation instead"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed Artifact database calls being re-sent to artifacts without a database; errors now say whether republishing helps"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed a case where artifact database reads that save to a folder (out_dir) were refused"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed detailed beta tracing not presenting CLAUDE_CODE_CLIENT_CERT to collectors that require a client certificate"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed the OpenTelemetry claude_code.session.count metric counting Agent SDK prewarm() processes that were never claimed; a pre-started process now counts once, when it is claimed"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed /clear killing running commands of background agents, teammates and workflows that keep running, and foreground subagents of background agents and teammates"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed a terminal whose Claude apps gateway sign-in had expired sending telemetry and managed-settings requests that the gateway refused and logged as invalid_token"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed the agents view appearing to send a reply to a background session waiting on a permission prompt; the reply now stays in the box with a hint to open the session and answer"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed agent view removing a draft saved by another agent view in the same directory when exiting"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed a case where agent view came back with another agent view's input text after restarting itself for an update"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed the agents view preview cutting off long commands, results and status lines without an ellipsis, and dropping **, backticks and tags from commands waiting for approval"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed Claude in Chrome reporting the extension as not connected when the connection dropped mid-action; Claude now checks the page before repeating an action that may have run"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed Remote Control sessions still showing \"Limit reached\" on other devices after a usage limit was lifted outside the session"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed the file card sometimes missing in the Claude iOS app when Claude sent a single file"
-        },
-        {
-          "kind": "追加",
-          "text": "Fixed self-hosted runner sessions failing with no explanation when the server keeps refusing to renew model access: the runner now retries sooner and posts a warning in the session"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed /permissions in cloud sessions replying only that it isn't available; it now says where the session's rules live and how to change them"
-        },
-        {
-          "kind": "追加",
-          "text": "Fixed cloud sessions losing session-scoped deny and ask permission rules, such as those a PermissionRequest hook adds, when the session moves to a new worker"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed mod hot-reloading turning off for the session when you typed three messages instead of answering its question in a cloud session"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed background tasks that keep running after /clear disappearing from the task list in Claude Code on the web until another task started or ended"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed hidden commands appearing in the slash command menu of cloud sessions on mobile and web"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed a case where /rewind could restore or delete a file through a directory symlink"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed a case where a sed command could skip the permission check in accept-edits and auto mode"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed a case where CLAUDE_CODE_AUTO_MODE_SERVER=1 in managed settings was ignored behind an LLM gateway when the gateway's URL is set only there and server-managed settings can't be fetched"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed a Bash permission bypass where a crafted environment prefix could hide part of a command from permission checks"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed a case where deny and ask rules, hook matchers and disallowedTools entries written with a claude.ai connector's terminal name (mcp__claude_ai_Slack) were ignored in Claude Desktop (takes effect once Claude Desktop includes this version)"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed a sandbox escape when creating a worktree"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed self-hosted runners: --trust-workspace false now also stops hooks in the repository's settings files and skills from running"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed a case where idle background sessions started through a shell-exported LLM gateway left the gateway after an update"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed help links in /status and the auto mode billing notice opening only part of the address when they wrap"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed a case where certificate errors behind a TLS-inspecting proxy persisted when CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC was set. With it set, Claude Code now makes a TLS handshake with the configured API host after a certificate failure, through your http:// proxy if one is set; it sends no API request"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed claude remote-control exiting silently with status 0 when a first-run question gets no answer (scripts, services, batch jobs, Ctrl+C); it now says why and exits 1"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed claude remote-control ignoring a piped y that has no newline after it at the first-run question; it now counts as a yes"
-        },
-        {
-          "kind": "追加",
-          "text": "Fixed /rename reporting plain success when the new name could not be saved to the session transcript; it now warns that the new name may not last"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed ${CLAUDE_PLUGIN_ROOT} not being substituted in a plugin-provided subagentStatusLine command, which can now reference the plugin's own scripts"
-        },
-        {
-          "kind": "追加",
-          "text": "Fixed claude plugin update and /plugin \"Update now\" not installing dependencies added by the new plugin version"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed subagents being told after compaction to expect a completion notice for background agents they neither started nor took over"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed a case where a background agent's later report was lost silently: the notification now says it was refused and how to ask for it"
-        },
-        {
-          "kind": "改善",
-          "text": "Improved config saves on Windows: Claude Code waits longer for a file another program has open, so a kill during a save is less likely to leave ~/.claude.json empty"
-        },
-        {
-          "kind": "改善",
-          "text": "Improved Claude in Chrome after a brief disconnect: it waits up to 6 seconds for the session's own browser to return before picking another"
-        },
-        {
-          "kind": "改善",
-          "text": "Improved Claude in Chrome: javascript_tool results of up to 60,000 characters now stay in the conversation instead of being saved to a file"
-        },
-        {
-          "kind": "改善",
-          "text": "Improved claude purge and the clean-up of old sessions to retry a folder that could not be fully deleted, and to report it as an error if it remains"
-        },
-        {
-          "kind": "改善",
-          "text": "Improved the refusal for a path outside the working directories on macOS and Windows: when only its letter case differs from a path inside them, the message names that spelling"
-        },
-        {
-          "kind": "改善",
-          "text": "Improved the contrast of faint gray secondary text, such as hints, details in /stats, /model and /sandbox, and rejected-action messages"
-        },
-        {
-          "kind": "改善",
-          "text": "Improved the artifact database error when an update targets a document that does not exist, and when the service pauses repeated refused writes"
-        },
-        {
-          "kind": "改善",
-          "text": "Improved the Claude apps gateway's warnings about a failed upstream call: each now names the upstream, not only its provider"
-        },
-        {
-          "kind": "改善",
-          "text": "Improved the Claude apps gateway's spend limit error: it reads \"spend limit reached · resets Dec 1\", then admin.blocked_message if one is set"
-        },
-        {
-          "kind": "改善",
-          "text": "Improved the /model picker: older models are now grouped under a \"More models\" row instead of being listed after the current ones"
-        },
-        {
-          "kind": "改善",
-          "text": "Improved /context at the terminal so the table Claude reads stays short: each list keeps its 10 largest rows, and MCP tools that load on demand share one row per server until they're called"
-        },
-        {
-          "kind": "改善",
-          "text": "Improved /usage in cloud sessions: it now links to Settings → Usage on claude.ai in a case where plan limits can't be shown"
-        },
-        {
-          "kind": "改善",
-          "text": "[VSCode] Improved the confirmation for removing a plugin marketplace: it now checks which of its plugins are installed at that moment"
-        },
-        {
-          "kind": "変更",
-          "text": "Changed MCP tasks to work in the terminal without feature-flag fetching (Bedrock, Vertex, Foundry, LLM gateways, DISABLE_TELEMETRY); set CLAUDE_CODE_DISABLE_MCP_TASKS=1 to turn them off"
-        },
-        {
-          "kind": "変更",
-          "text": "Changed auto mode so that a project's settings files or a plugin can no longer switch its server-side check back on once you have switched it off outside the project"
-        },
-        {
-          "kind": "変更",
-          "text": "Changed Monitor's WebSocket watch to follow a rule on every Bash command: a deny refuses it, and under an ask rule an allow on Monitor, bypass mode or auto mode no longer skips the prompt"
-        },
-        {
-          "kind": "修正",
-          "text": "Changed CLAUDE_CODE_PROXY_RESOLVES_HOSTS so that settings files can no longer set it where the host manages the network; set it in the process environment"
-        },
-        {
-          "kind": "変更",
-          "text": "Changed a session's exact Bash or PowerShell ask rule to be refused, not asked about, when a broader deny rule covers the command"
-        },
-        {
-          "kind": "変更",
-          "text": "Changed the Bash tool to ask for permission before running which with flags outside a lookup/display set"
-        },
-        {
-          "kind": "変更",
-          "text": "Changed --add-dir directories to register plugin marketplaces only once that directory's own trust dialog has been accepted"
-        },
-        {
-          "kind": "変更",
-          "text": "Changed nested skill loading: with the Bash sandbox on, skills in .claude/skills folders below the starting folder load only if you start Claude Code there or /cd there"
-        },
-        {
-          "kind": "変更",
-          "text": "Changed self-paced /loop to end when a turn finishes without rescheduling, instead of scheduling a fallback wakeup; set CLAUDE_CODE_LOOP_KEEPALIVE=1 to keep the old behavior"
-        },
-        {
-          "kind": "追加",
-          "text": "Changed PostToolUse hooks to run, with up to 10 seconds to finish, on tool calls that finish after a new message interrupts the turn"
-        },
-        {
-          "kind": "変更",
-          "text": "Changed what Claude is told after safeguards stop a subagent: retry with a narrower prompt or tell you, instead of doing the work itself"
-        },
-        {
-          "kind": "追加",
-          "text": "Changed cloud sessions to drop session-scoped allow rules at a move to a new worker when their deny and ask rules can't all be kept, so you may be asked again"
-        },
-        {
-          "kind": "変更",
-          "text": "Changed the automatic certificate repair behind a TLS-inspecting proxy: it no longer runs when ALL_PROXY is the only proxy variable set. Set HTTPS_PROXY to the proxy's http:// URL instead"
-        },
-        {
-          "kind": "変更",
-          "text": "Changed artifact database saves of rows others may have written: each file gets a hidden marker file, and existing files without one, earlier versions' exports among them, are left alone and reported"
-        },
-        {
-          "kind": "変更",
-          "text": "Updated /claude-api managed-agents-onboard templates to match the Claude Console: removed Performance tuner, renamed two, and turned off web search and fetch in five whose prompts don't use them"
-        },
-        {
-          "kind": "変更",
-          "text": "Removed shortcuts_list and shortcuts_execute, which listed and started shortcuts saved in the extension, from Claude Code's built-in Claude in Chrome tools"
-        },
-        {
-          "kind": "追加",
-          "text": "Gateway: Added startup warnings for upstreams that mix AWS GovCloud with other upstreams, and for base URL variables in the gateway's environment"
-        },
-        {
-          "kind": "追加",
-          "text": "Gateway: Added a start-up log warning when managed settings name an Amazon Bedrock guardrail in a header, which the gateway doesn't forward, and no bedrock upstream sets a guardrail"
-        },
-        {
-          "kind": "修正",
-          "text": "Gateway: Fixed Claude Desktop offering a web search tool that always failed when every upstream is Amazon Bedrock"
-        },
-        {
-          "kind": "修正",
-          "text": "Self-hosted runner: Fixed a runner started with --use-anthropic-git-proxy or --configure-git registering before a failed startup check made it exit; it now exits first"
-        },
-        {
-          "kind": "変更",
-          "text": "Self-hosted runner: Changed CLAUDE_RUNNER_CHECKOUT_PATH so that each repository in a session gets its own folder: a folder name already taken in the session gets -2, -3, … at the end"
-        },
-        {
-          "kind": "変更",
-          "text": "Self-hosted runner: Removed the end-of-session upload of a session's debug log; a failed session's log stays on the runner host unless --remove-session-state is set"
-        },
-        {
-          "kind": "修正",
-          "text": "[VSCode] Fixed prompts over 50,000 characters being cut off silently: the prompt now stays in the chat box with a notice, and a paste over the limit is refused with a notice"
-        },
-        {
-          "kind": "修正",
-          "text": "[VSCode] Fixed a click on the survey or \"Report a problem\" buttons sending the unfinished prompt"
-        },
-        {
-          "kind": "修正",
-          "text": "[VSCode] Fixed cloud sessions opened from the extension's Web tab bringing back turns that /clear, or Retry or Edit of a typed prompt, had removed"
-        },
-        {
-          "kind": "修正",
-          "text": "[VSCode] Fixed a deleted session's file coming back when that session was renamed in the extension"
-        },
-        {
-          "kind": "修正",
-          "text": "[VSCode] Fixed Claude carrying out an unapproved plan after a window reload: a step interrupted in plan mode now stops with a notice when the session comes back in another permission mode"
-        },
-        {
-          "kind": "改善",
-          "text": "[VSCode] Improved the \"not signed in\" message behind a Claude apps gateway: it now looks like an error and has a Sign in link"
-        },
-        {
-          "kind": "変更",
-          "text": "[VSCode] Changed links in Claude's replies that point at Claude sign-in, connector or API addresses to show as text with the address, instead of opening in the browser"
-        },
-        {
-          "kind": "修正",
-          "text": "[VSCode] Fixed a possible chat panel freeze when a dropped item's path contains a very long run of \"/\" characters"
-        },
-        {
-          "kind": "修正",
-          "text": "[VSCode] Fixed the claude-vscode.toggleDictation command starting dictation in every open Claude view at once; it now acts only in the view you are using, and a second press stops it"
-        },
-        {
-          "kind": "修正",
-          "text": "[VSCode] Fixed the chat panel slowing down while a reply with many unclosed $$ math fences, each shorter than the last, streams in"
-        },
-        {
-          "kind": "改善",
-          "text": "[VSCode] Improved the chat panel's diagnostics tool for large workspaces: it leaves out files with no problems, returns compact JSON, and accepts an optional minimum severity"
-        },
-        {
-          "kind": "修正",
-          "text": "[Cloud sessions] Fixed scheduled tasks silently dropping a connector named memory: runs now keep it, mounted under that name plus a short suffix"
-        },
-        {
-          "kind": "修正",
-          "text": "[Cloud sessions] Fixed Send now on a waiting message in cloud sessions ending running background agents; they now keep running"
-        },
-        {
-          "kind": "改善",
-          "text": "[Cloud sessions] Improved the stalled-setup warning on self-hosted environments: its link now prefers your organization's default or an environment with a live runner, and names it"
-        },
-        {
-          "kind": "変更",
-          "text": "[Code Review] Changed unlinking a GitHub organization to also turn off its All repositories setting in Code Review; it stays off after you relink until you turn it back on"
-        },
-        {
-          "kind": "修正",
-          "text": "[Claude Tag] Fixed Claude Tag setup blocking launch when the channel list couldn't fully load; admins can now launch without picking a channel"
-        },
-        {
-          "kind": "追加",
-          "text": "[Claude Tag] Added a Claude Tag row to the Models admin page for Enterprise orgs with Claude Tag connected, linking to where its model defaults are managed"
-        },
-        {
-          "kind": "修正",
-          "text": "[Claude Tag] Fixed saving auto mode allow rules in Claude Tag admin settings overwriting another admin's changes; the save is now refused with a message"
-        }
-      ]
-    },
-    {
-      "version": "2.1.318",
-      "items": [
-        {
-          "kind": "追加",
-          "text": "Added a record of your answer when Claude Code asks to turn on the mods it writes in a session"
-        },
-        {
-          "kind": "追加",
-          "text": "Added assume_role on mantle upstreams of the Claude apps gateway, for a role in another AWS account and for per-developer AWS cost attribution"
-        },
-        {
-          "kind": "追加",
-          "text": "Added an effort option to a mod's $.model.fork, so a quick side job can run at low whatever effort the session uses; the result reports the effort sent"
-        },
-        {
-          "kind": "追加",
-          "text": "Added the date a stored claude.ai sign-in ends to claude auth status (loginExpiresAt) and to claude -p JSON results (credential_expires_at)"
-        },
-        {
-          "kind": "追加",
-          "text": "Added a one-line stderr warning to claude -p text output, starting 10 days before a stored claude.ai sign-in ends"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed --continue sometimes losing the earlier conversation after a malformed tool call's retries ran out (regression in 2.1.314)"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed macOS sessions with many running Bash commands stalling while memory grew"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed permission prompts being answered by keys typed just after sending a message, or before a slow prompt appeared"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed /logout, claude auth logout and claude mcp remove reporting success, and changes to trust, consent or MCP settings being dropped with no word, when the config file could not be updated on a shared network home directory"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed jobs exiting with Not logged in when another terminal or host signs in again to the same account and organization on the same home"
-        },
-        {
-          "kind": "追加",
-          "text": "Fixed claude mcp add and remove writing the config without its lock: they now wait for it or exit 1, though another job's save can still replace a saved server"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed claude plugin commands exiting before a slow token refresh was saved, which could sign you out on the next run"
-        },
-        {
-          "kind": "追加",
-          "text": "Fixed claude plugin validate passing a custom-named marketplace file that claude plugin marketplace add rejects"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed stdio MCP servers that exit on the version probe being re-probed on every start; a server that dies in under 3s for its own reason is also pinned to the legacy handshake for 7 days"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed sessions being refused at startup by an allowedProviders list that another login on the same machine had stored"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed idle compaction replacing a conversation with a reply that was not a summary"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed the \"Now using usage credits\" notice reappearing about every 30 seconds while a background subagent is running"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed custom slash commands that fail, or that only Claude can invoke, printing nothing in claude -p and SDK sessions"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed claude -p and Agent SDK sessions reporting success when an API error cut off a reply while a mod hooked turn.step"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed a message sent right after a model change still running after Stop in headless sessions: Stop now cancels or stops it as it would a queued message"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed a deleted session transcript being re-created with its last prompt when an idle non-interactive session exited"
-        },
-        {
-          "kind": "追加",
-          "text": "Fixed claude remote-control hosts, the background daemon and self-hosted runners failing to start new sessions (spawn ENOENT) after an update or version cleanup removed the binary of a still-running process"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed a running Claude Code process owned by another user (for example one left by sudo claude) being treated as dead by version cleanup, which could delete its binary"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed /remote-control showing a session as available after a failed connection"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed /design revoke reporting success when the request failed with a 404"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed a shell command approved after a self-hosted runner or cloud session restart running in the session's start folder, not the folder it was asked in; if that folder can't be entered, it is not run"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed Claude not being told when an approved connector tool was unavailable after a cloud session restart"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed cloud sessions being stopped in the middle of a turn when the service refuses uploads for several minutes"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed variables a Setup hook writes to CLAUDE_ENV_FILE not reaching the Bash tool in some cloud sessions"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed the iPhone app showing a cloud session's turn as finished while it kept running, after a response was cut off at a tool call or a refused image or document was removed"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed a restarted session re-sending a message that failed with an API error, ahead of the newer message waiting behind it"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed a restarted session dropping its interrupted turn when the restart came right after Claude read a large image or retried a tool call"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed every connection failing when the NODE_EXTRA_CA_CERTS file is empty, not PEM, or starts with a damaged certificate: readable certificates are now used, with a warning on stderr"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed workflows re-running finished agents when resumed after a usage limit"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed /mcp in cloud sessions counting tools the model can't use; a server's row now shows how many of its tools are available"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed a duplicate notification when Claude left the status field out of a PushNotification call"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed the error for a too-large image in a request with more than 20 images always saying the limit was 2000px; it now shows the API's limit"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed the runtime in background shell details not updating while the dialog is open"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed a mod's turn.step hook making a stopped reply finish as a success in headless runs"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed retention cleanup leaving a home that only runs claude -p with no ~/.claude.json backup: it now takes a fresh backup before deleting the last good one"
-        },
-        {
-          "kind": "追加",
-          "text": "Fixed the stored login being replaced by an empty file when a network home directory has no room left for data but still takes new files"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed tokens from setup-token being refused at start on machines with forceLoginOrgUUID, when the token belongs to a permitted organization"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed non-interactive launches replacing a ~/.claude.json that isn't valid JSON with defaults; the start now fails, says how to restore the file, and leaves it as is (anthropics/claude-code#87551)"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed an empty ~/.claude.json with no backup being reported as corrupted; Claude Code now starts as it does when the file is missing"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed the restore command printed for a damaged or missing ~/.claude.json naming an empty or cut-off backup, or failing on a read-only file"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed the sign-in failure when a stored claude.ai login reaches its time limit: it now says so, and in claude -p names claude auth login and claude setup-token"
-        },
-        {
-          "kind": "改善",
-          "text": "Improved how ~/.claude.json, settings files and the stored login survive saves on shared network home directories: they are less often deleted, briefly emptied or replaced by a near-empty or older copy"
-        },
-        {
-          "kind": "改善",
-          "text": "Improved sessions on network file systems to look again when the configuration file is wrongly reported as missing, so fewer start without your MCP servers and trusted folders"
-        },
-        {
-          "kind": "改善",
-          "text": "Improved MCP tool errors: a call made before the tool is loaded now returns its input schema"
-        },
-        {
-          "kind": "改善",
-          "text": "Improved the reliability of git commits and pull request creation when the Bash tool runs macOS's built-in /bin/bash"
-        },
-        {
-          "kind": "改善",
-          "text": "Improved \"Ask your admin for more usage\" in the usage limit menu to send the request in one step"
-        },
-        {
-          "kind": "改善",
-          "text": "Improved how fast remote sessions reconnect after a pause or sleep"
-        },
-        {
-          "kind": "改善",
-          "text": "Improved You should know toasts to say \"try again\" instead of \"press 2\", which only works in the terminal"
-        },
-        {
-          "kind": "改善",
-          "text": "Improved auto-update reliability: a brief network failure while verifying a release is now retried right away instead of waiting for the next check"
-        },
-        {
-          "kind": "変更",
-          "text": "Improved unattended runs (claude -p, SDK apps) to stop rewriting ~/.claude.json on every run when nothing in it changed"
-        },
-        {
-          "kind": "変更",
-          "text": "Changed Claude Code to no longer install or update the IDE extension when started in an IDE terminal; use /ide from an outside terminal or your editor's extensions view"
-        },
-        {
-          "kind": "変更",
-          "text": "Changed subagents to stop instead of switching models when \"Switch models when a message is flagged\" is set to \"Ask each time\""
-        },
-        {
-          "kind": "変更",
-          "text": "Changed background subagents to move a shell command to the background after 3 minutes on all providers, so the prompt cache doesn't expire while it runs"
-        },
-        {
-          "kind": "変更",
-          "text": "Changed subagent progress summaries on Bedrock, Vertex, Foundry, or with telemetry off: on a cold prompt cache, one can now wait up to 5 minutes for the subagent's pending response"
-        },
-        {
-          "kind": "変更",
-          "text": "Changed what a mod attaches at prompt.submit to stay in the user's turn rather than go out as a system message"
-        },
-        {
-          "kind": "変更",
-          "text": "Changed deniedMcpServers URL entries to also block Anthropic-provided servers whose upstream URL matches, and connectors in cloud sessions and on self-hosted runners, where the session is given the connector's own URL; otherwise deny a connector by name"
-        },
-        {
-          "kind": "変更",
-          "text": "Changed the /permissions rule details, built-in rules and delete confirmation views to use the standard dialog; pressing Ctrl+C twice there now goes back or cancels instead of quitting"
-        },
-        {
-          "kind": "追加",
-          "text": "Changed /claude-api managed-agents-onboard to give a new agent's built-in tools, and a quickstart template's MCP tools, the auto permission policy (\"Judge risky actions\") by default, matching the Claude Console; say \"run without asking\" to opt out"
-        },
-        {
-          "kind": "修正",
-          "text": "Removed the 2.1.288 fix that kept the model's earlier thinking when resuming a conversation started on 2.1.286 or earlier; that thinking can now be dropped"
-        },
-        {
-          "kind": "追加",
-          "text": "Gateway: Added a log warning when the Google access token from a federation (external_account) credentials file is about to expire"
-        },
-        {
-          "kind": "改善",
-          "text": "Gateway: Improved the log hints about listen.trusted_proxies: they now say to list only a proxy that adds the connecting address to X-Forwarded-For itself"
-        },
-        {
-          "kind": "改善",
-          "text": "Gateway: Improved the warning when AWS CountTokens fails on Amazon Bedrock: it says Claude Code, not the gateway, counts after the 501, and points at IAM only when AWS denies access"
-        },
-        {
-          "kind": "追加",
-          "text": "Self-hosted runner: Added CLAUDE_RUNNER_SPAWN_REASON to the orchestrator's spawn-runner hook environment: why Anthropic sent the request (e.g. runner_lost, resumed); unset when none was sent"
-        },
-        {
-          "kind": "追加",
-          "text": "Self-hosted runner: Added a startup warning when --release-idle-session-min is the last argument with no value (still ignored) or has a value of only spaces (still read as 0)"
-        },
-        {
-          "kind": "変更",
-          "text": "Self-hosted runner: Changed the orchestrator's log lines: ok session=… now prints at every log level on stdout (was debug only, stderr) with reason=… after jti=…, and nack session=… ends its fields with reason=… after retryable=…; update scripts that match retryable=true: or retryable=false:"
-        },
-        {
-          "kind": "修正",
-          "text": "Remote Control: Fixed a misleading \"spawn error: ENOENT\" when a session's working folder is missing; the error now names the folder"
-        },
-        {
-          "kind": "改善",
-          "text": "Remote Control: Improved the title a fork of a terminal fork is created with when the app doesn't set one: \"Name (fork 2)\""
-        },
-        {
-          "kind": "追加",
-          "text": "[VSCode] Fixed a window whose sign-in the organization's settings refuse starting a new Claude Code process in the background every minute"
-        },
-        {
-          "kind": "修正",
-          "text": "[VSCode] Fixed a long word in the chat panel's error banner pushing its close button out of view"
-        },
-        {
-          "kind": "改善",
-          "text": "[VSCode] Improved the sign-in screen to show what Claude Code printed when its sign-in status check fails"
-        },
-        {
-          "kind": "追加",
-          "text": "[Cloud sessions] Added a No repository option: a cloud session on an Anthropic-hosted environment can now start without picking a repository"
-        },
-        {
-          "kind": "追加",
-          "text": "[Cloud sessions] Added the usual Chrome names to cloud sessions, so tools other than Playwright can find the built-in Chromium through google-chrome and CHROME_PATH"
-        },
-        {
-          "kind": "追加",
-          "text": "[Cloud sessions] Added a New session button to the card shown when a cloud session's environment was deleted, where the message box is hidden"
-        },
-        {
-          "kind": "修正",
-          "text": "[Cloud sessions] Fixed reading GitHub Actions logs in cloud sessions: gh run view --log and gh api log requests now get the log in most environments, not an unreachable redirect"
-        },
-        {
-          "kind": "改善",
-          "text": "[Cloud sessions] Improved most Create PR failure messages in cloud and Remote Control sessions: they now give the reason or a link to GitHub instead of saying Try again"
-        },
-        {
-          "kind": "変更",
-          "text": "[Cloud sessions] Changed connector search results to tell Claude that the search covers only part of the connector directory"
-        },
-        {
-          "kind": "修正",
-          "text": "[Remote Control] Fixed side-by-side checkouts of one repository looking identical in the environment menu's Remote Control rows; each now shows its own folder name"
-        },
-        {
-          "kind": "追加",
-          "text": "[Claude Tag] Fixed keyboard focus and screen reader announcements in Claude Tag admin setup; pressing Escape in the connect form no longer also closes the Add dialog"
-        },
-        {
-          "kind": "改善",
-          "text": "[Code Review] Improved the Code Review analytics page to retry once after a server or network failure, then show a Try again banner instead of empty cards"
-        }
-      ]
-    },
-    {
-      "version": "2.1.317",
-      "items": [
-        {
-          "kind": "追加",
-          "text": "Added a warning to /schedule when a new cloud scheduled task gets connectors you did not ask for, with how to remove them"
-        },
-        {
-          "kind": "追加",
-          "text": "Added a check that asks before a web or shell tool call sends your account email address to the network"
-        },
-        {
-          "kind": "追加",
-          "text": "Added onFailure: \"block\" for Agent SDK hook callbacks, so a callback that fails blocks the action instead of letting it run"
-        },
-        {
-          "kind": "追加",
-          "text": "Added a notice in Claude Desktop's Code tab when your organization's remote managed settings haven't loaded for the session, and another once they do"
-        },
-        {
-          "kind": "追加",
-          "text": "Added a notice when auto mode's check has no answer for a subagent's tool call, which used to leave nothing in the main view"
-        },
-        {
-          "kind": "追加",
-          "text": "Added anthropic.plan, anthropic.seat_type, anthropic.provider and anthropic.custom_base_url to OTel metrics, events and spans"
-        },
-        {
-          "kind": "追加",
-          "text": "Added a cost report to the Claude apps gateway admin API, GET /v1/organizations/analytics/cost, for reading past spend over a date range in total, per developer, per day or per IdP group"
-        },
-        {
-          "kind": "追加",
-          "text": "Added a daily record of each developer's IdP groups on Claude apps gateways with admin: set, kept for admin.identity_retention_days, which the cost report groups by"
-        },
-        {
-          "kind": "追加",
-          "text": "Added CLAUDE_CODE_DISABLE_NESTED_SESSION_ID: set it to 1 on a self-hosted runner to have claude -p run inside a session use that session's ID and transcript, as in earlier versions"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed project and local MCP servers disconnecting after the first turn in some Claude desktop sessions"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed auto mode failing every turn when an LLM gateway set as the base URL answers 403 or 422 to its server-side safety check (a 403 with an apiKeyHelper is unchanged)"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed claude auth status exiting before a slow token refresh was saved, which could sign you out on the next run"
-        },
-        {
-          "kind": "追加",
-          "text": "Fixed a project's effortLevel setting being ignored by sessions that an app starts ahead of time and then opens in the project, such as new sessions in the desktop app's Code tab"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed claude --from-pr reporting \"No conversations found\" in projects with many sessions when the linked session was older than the first page"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed the second of two simultaneous permission prompts showing no file path or command on claude.ai and the mobile apps"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed Remote Control and SDK hosts offering \"don't ask again\" on a mod's tool calls"
-        },
-        {
-          "kind": "追加",
-          "text": "Fixed session titles being lost in cloud and SDK sessions when a new message or Stop arrived while the title was generating"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed self-paced /loop wakeups sometimes not being scheduled when Claude left a field out of its request"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed auto mode in cloud sessions stopping for approval when the Artifact tool uploaded, wrote to a database or saved a file through the outputs folder"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed skills synced from claude.ai being lost or downloaded again every ten minutes when they can't be written to disk"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed /schedule leaving a cloud scheduled task's next run time and link out of its results after creating or updating it"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed screen readers speaking a running subagent's elapsed time and token count on every change in screen reader mode"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed a region or network block (HTTP 403) being shown as a sign-in failure; the error now explains the block"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed Claude saying a working claude.ai connector needed authorization or had failed in cloud sessions when a synced plugin included the same server"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed claude -p exiting 0 when a full disk or quota lost its transcript or ~/.claude.json writes; it now prints an error and, in text and json output, exits 1. Full NFS exports may be missed"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed edits to settings files made in the first second or so after launch not taking effect until a settings file changed again"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed old transcripts not being cleaned up on machines where some runs skip cleanup, such as runs using --setting-sources"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed deleted agent team inboxes being re-created by a teammate's late message"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed a re-created agent teammate being removed from its team by an earlier shutdown approval"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed stored scheduled tasks being impossible to list or delete after scheduled tasks were turned off"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed Claude deleting your most recently updated /team-onboarding guide when asked to delete one without naming which"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed Claude saying a /team-onboarding guide was deleted when the server refused the delete"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed the Claude apps gateway hiding Amazon Bedrock's \"Input is too long.\" error, which left sessions failing every turn with \"upstream rejected the request\" instead of compacting"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed self-hosted runner sessions losing recent turns or the whole conversation when restarted while a plan waited for approval"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed \"Prompt is too long\" after automatic compaction in sessions whose very large CLAUDE.md changed since it was last sent"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed high memory use and slow startup in headless sessions with many plugins that register commands"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed stdio MCP servers receiving an empty AWS_BEARER_TOKEN_BEDROCK when their env config sets it to empty; the variable is now unset, so the server can use the machine's own AWS credentials"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed API requests failing with \"unable to get local issuer certificate\" behind some TLS-inspecting proxies after a root certificate renewal"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed very long conversations losing their earlier summary when compaction had to shorten its own request"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed a PDF's own metadata being able to make Read and @-mentions under-count its pages"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed DISABLE_PROMPT_CACHING_OPUS and DISABLE_PROMPT_CACHING_SONNET having no effect on [1m], other-region and undated spellings of the default model"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed /artifacts and the Artifact tool's shared list showing no shared artifacts when you have 200 or more of your own"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed Claude treating partial Grep and Glob results as complete when a search hit its time limit"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed OpenTelemetry exports to an https:// endpoint through a proxy never being sent when they started while another export was still in progress"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed a flood of connection attempts to a proxy that blocks (HTTP 403) OpenTelemetry exports to an http:// endpoint"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed OpenTelemetry exports hanging indefinitely behind a proxy that never answers; they now time out after 10 seconds, or OTEL_EXPORTER_OTLP_TIMEOUT up to 30 seconds"
-        },
-        {
-          "kind": "追加",
-          "text": "Fixed resumed sessions telling Claude again about a file change it already knew about"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed Claude sometimes not using a built-in tool in a resumed session after an earlier call failed because the tool was switched off"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed /remote-control answering \"Unknown command\" instead of saying that Remote Control is turned off by the disableRemoteControl setting"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed agent team teammates in tmux or iTerm2 panes starting in auto mode when the lead session was in manual mode"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed a background session sometimes losing a just-made change of permission mode when it was upgraded or retired"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed Ctrl+C stopping all running background agents when pressed to clear typed text at the prompt"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed /feedback showing \"Enter to confirm\" while a report is being sent"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed child processes of a stopped shell command sometimes being sent SIGTERM twice, which could make some programs skip their cleanup"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed claude -p run inside a cloud or self-hosted runner session sharing that session's ID: it wrote into the session's transcript, and a restart could resume the wrong conversation"
-        },
-        {
-          "kind": "修正",
-          "text": "Fixed claude -p run inside a cloud or self-hosted runner session generating a title of its own and sending it to that session"
-        },
-        {
-          "kind": "改善",
-          "text": "Improved the error shown on Microsoft Foundry when Azure credentials can't be loaded: it now says to check or refresh them, and reports as cloud_credential_error"
-        },
-        {
-          "kind": "変更",
-          "text": "Improved /design-sync to say up front when your design system has moved to Claude, and stop before building instead of failing at upload"
-        },
-        {
-          "kind": "改善",
-          "text": "Improved the startup error when a required Claude apps gateway can't be reached: it points to the network instead of a sign-in, and says when the gateway's TLS certificate can't be verified"
-        },
-        {
-          "kind": "改善",
-          "text": "Improved the \"Resume this session with\" hint shown at exit to repeat the flags you launched with (for example --chrome --debug) ahead of --resume"
-        },
-        {
-          "kind": "追加",
-          "text": "Improved how self-hosted runners recover from server errors: after a 5xx other than 501 or 529, a runner's next poll now opens a new connection instead of reusing the one that failed"
-        },
-        {
-          "kind": "追加",
-          "text": "Improved how self-hosted runner sessions recover from server errors: after a 5xx other than 501 or 529, a session now opens new connections instead of reusing the one that failed"
-        },
-        {
-          "kind": "追加",
-          "text": "Improved how self-hosted runner sessions recover when connections stop answering: after a heartbeat gets no answer, a session now opens new connections instead of trying each idle one in turn"
-        },
-        {
-          "kind": "変更",
-          "text": "Changed SendMessage so a message to a running background agent arrives earlier: its running command moves to the background, without being stopped"
-        },
-        {
-          "kind": "変更",
-          "text": "Changed subagents and teammates on a different model from the main conversation to use that model's saved effort level or its default, instead of the session's effort level"
-        },
-        {
-          "kind": "変更",
-          "text": "Changed exit to skip the \"Background work is running\" prompt for plugin monitors"
-        },
-        {
-          "kind": "変更",
-          "text": "Changed the built-in plugin-authoring skill to offer once, after a mod you built works, to help share the mod"
-        },
-        {
-          "kind": "変更",
-          "text": "Removed the Read tool's \"file unchanged since your last Read\" stub: reading an unchanged file again returns its content"
-        },
-        {
-          "kind": "修正",
-          "text": "Windows: Fixed every tool call being refused on some volumes where the native path lookup fails; the working-directory check now compares the folder's identity instead"
-        },
-        {
-          "kind": "修正",
-          "text": "Windows: Fixed the session scratchpad and other temporary paths growing with your project's path length in sessions not started by Claude Desktop, which made repositories cloned into them hit the 260-character path limit"
-        },
-        {
-          "kind": "修正",
-          "text": "Gateway: Fixed the status line and /usage showing a developer's own spend limit as 100% used after their group's pooled budget ran out"
-        },
-        {
-          "kind": "追加",
-          "text": "Self-hosted runner: Fixed Claude not seeing the interrupted tool call when a session moves to a new runner and the turn is older than CLAUDE_CODE_RESUME_INTERRUPTED_TURN_MAX_AGE_MS"
-        },
-        {
-          "kind": "追加",
-          "text": "Self-hosted runner: Fixed an MCP server that was switched off coming back on after the session moved to a new machine, when the session service had refused to save the switch"
-        },
-        {
-          "kind": "改善",
-          "text": "Remote Control: Improved fork names when the app doesn't set one: a long name keeps its \"(fork)\" ending, and in sessions started with claude remote-control a fork of \"Name (fork)\" is \"Name (fork 2)\""
-        },
-        {
-          "kind": "修正",
-          "text": "[VSCode] Fixed forked conversations dropping messages: only one of the tool calls Claude ran in parallel was kept, and the last messages a compaction kept were lost, which could leave Claude's answer without the question it answered"
-        },
-        {
-          "kind": "修正",
-          "text": "[VSCode] Fixed a message being lost when Claude did not finish starting in time: the extension now starts Claude once more before showing the error"
-        },
-        {
-          "kind": "修正",
-          "text": "[VSCode] Fixed the sign-in screen opening when a request is blocked for its region or network"
-        },
-        {
-          "kind": "修正",
-          "text": "[VSCode] Fixed the Account panel showing the plan name with a lower-cased second word"
-        },
-        {
-          "kind": "修正",
-          "text": "[VSCode] Fixed file links in a Claude tab opening on top of the chat instead of in another editor group"
-        },
-        {
-          "kind": "修正",
-          "text": "[VSCode] Fixed attachment chips, menus, banners and dialogs in the Claude panel staying small when chat.fontSize is raised"
-        },
-        {
-          "kind": "修正",
-          "text": "[VSCode] Fixed ultrathink not raising effort for its turn or showing its rainbow when telemetry is off"
-        },
-        {
-          "kind": "追加",
-          "text": "[Cloud sessions] Added a link card to cloud sessions, so you can open or decline a link an MCP server asks you to visit instead of the request going unseen"
-        },
-        {
-          "kind": "変更",
-          "text": "[Cloud sessions] Changed the organization environment dialog in admin settings to the personal dialogs' short layout: each section opens from a row, and unsaved input asks before closing"
-        },
-        {
-          "kind": "追加",
-          "text": "[Cloud sessions] Fixed adding a network secret for a host that already has one silently replacing it; the Add secret form now refuses and points you to the existing secret"
-        },
-        {
-          "kind": "追加",
-          "text": "[Cloud sessions] Fixed new scheduled tasks ignoring your organization's default environment: the form now starts on the one an admin chose instead of the Anthropic-hosted default"
-        },
-        {
-          "kind": "修正",
-          "text": "[Remote Control] Fixed the next message to an idle session going unanswered after you restart claude remote-control, when you sent it within a minute of your previous message"
-        },
-        {
-          "kind": "変更",
-          "text": "[Claude Tag] Changed newly pasted artifact links in Slack to show a simpler card with an Open button that opens the artifact in Claude, instead of Slack's side panel"
         }
       ]
     }
