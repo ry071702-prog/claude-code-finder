@@ -11,7 +11,7 @@
  * tag 付与は sponsors.js が amazon.co.jp の URL にだけ自動で行う。
  */
 const SPONSOR_CONFIG = {
-  AMAZON_TAG: "",           // 例: "ry071702-22"  未設定 = リンクは素の Amazon リンク
+  AMAZON_TAG: "leonardolabo7-22",           // 例: "ry071702-22"  未設定 = リンクは素の Amazon リンク
   ADSENSE: {
     client: "",             // 例: "ca-pub-XXXXXXXXXXXXXXXX"
     slot: "",               // 例: "1234567890"
