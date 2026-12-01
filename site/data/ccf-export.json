@@ -961,6 +961,62 @@
      "url": "https://code.claude.com/docs/en/iam"
     },
     {
+     "id": "changelog-2.1.333",
+     "title": "v2.1.333",
+     "summary": "Added REVIEW.md support to /code-review: local reviews now follow the root REVIEW.md on your repository's default branch / Added the ability for Claude to stop one running agent of a workflow while the others continue / Gateway: Added error.details.error_code: spend_limit_reached to the 429 for a user's reached spend limit",
+     "highlights": [
+      {
+       "kind": "追加",
+       "text": "Added REVIEW.md support to /code-review: local reviews now follow the root REVIEW.md on your repository's default branch"
+      },
+      {
+       "kind": "追加",
+       "text": "Added the ability for Claude to stop one running agent of a workflow while the others continue"
+      },
+      {
+       "kind": "追加",
+       "text": "Gateway: Added error.details.error_code: spend_limit_reached to the 429 for a user's reached spend limit"
+      },
+      {
+       "kind": "追加",
+       "text": "Added CLAUDE_CODE_DISABLE_POWERSHELL_PARSER_OVERLAP=1 to stop a slow PowerShell parser before its retry starts, so the two don't run together"
+      },
+      {
+       "kind": "追加",
+       "text": "Added a notice when a held message from another session expires unanswered"
+      }
+     ],
+     "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md"
+    },
+    {
+     "id": "changelog-2.1.332",
+     "title": "v2.1.332",
+     "summary": "Added skills from MCP servers (beta). They show as server:skill in the / menu; other skills keep their names / Added a PreSkillShellCommand hook event that can refuse a skill or command's inline shell commands as it loads; on 2.1.331 and older, a settings file naming it opens a dialog at start / Added \"Always deliver\" to the prompt for held messages from other sessions",
+     "highlights": [
+      {
+       "kind": "追加",
+       "text": "Added skills from MCP servers (beta). They show as server:skill in the / menu; other skills keep their names"
+      },
+      {
+       "kind": "追加",
+       "text": "Added a PreSkillShellCommand hook event that can refuse a skill or command's inline shell commands as it loads; on 2.1.331 and older, a settings file naming it opens a dialog at start"
+      },
+      {
+       "kind": "追加",
+       "text": "Added \"Always deliver\" to the prompt for held messages from other sessions"
+      },
+      {
+       "kind": "追加",
+       "text": "Added a footer line that stays while a flagged message has your session on a different model, until you pick one with /model"
+      },
+      {
+       "kind": "追加",
+       "text": "Added an OpenTelemetry assistant_response event for text Claude sends through SendUserMessage or Cowork's message tool, when response logging is on"
+      }
+     ],
+     "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md"
+    },
+    {
      "id": "changelog-2.1.331",
      "title": "v2.1.331",
      "summary": "Added Code Mode support in terminal sessions on Amazon Bedrock, Google Cloud's Agent Platform, Microsoft Foundry and Claude Platform on AWS / Added oidc.groups_jsonpath to the Claude apps gateway, to read groups from the matching entries of a list of objects with a small subset of JSONPath (RFC 9535) / Added an API connectivity section to claude doctor that reports whether the API can be reached, with the HTTP status or the error, or says why it wasn't tested",
@@ -1124,62 +1180,6 @@
       {
        "kind": "追加",
        "text": "Added a note in /plugin and claude plugin list when a malformed plugin.json field such as author or homepage is ignored"
-      }
-     ],
-     "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md"
-    },
-    {
-     "id": "changelog-2.1.325",
-     "title": "v2.1.325",
-     "summary": "Fixed a security issue in how zstd-compressed responses are decoded / Added a spinner tip in VS Code and similar integrated terminals about re-running a notebook cell, shown once Claude has read or edited a Jupyter notebook / Added a line under the error shown when your organization's policy blocks a request, saying how to continue: run /rewind and change the message, or run /clear",
-     "highlights": [
-      {
-       "kind": "修正",
-       "text": "Fixed a security issue in how zstd-compressed responses are decoded"
-      },
-      {
-       "kind": "追加",
-       "text": "Added a spinner tip in VS Code and similar integrated terminals about re-running a notebook cell, shown once Claude has read or edited a Jupyter notebook"
-      },
-      {
-       "kind": "追加",
-       "text": "Added a line under the error shown when your organization's policy blocks a request, saying how to continue: run /rewind and change the message, or run /clear"
-      },
-      {
-       "kind": "追加",
-       "text": "Added a note for Claude when a sandboxed git checkout, git stash or autostash pull cannot update protected files such as those in .claude"
-      },
-      {
-       "kind": "修正",
-       "text": "Fixed /security-review and skills' inline git commands stopping with an error in worktrees of bare repositories, --separate-git-dir checkouts and Android repo checkouts"
-      }
-     ],
-     "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md"
-    },
-    {
-     "id": "changelog-2.1.323",
-     "title": "v2.1.323",
-     "summary": "Added Code Mode, an experimental opt-in in which Claude writes JavaScript to call its tools; see https://code.claude.com/docs/en/code-mode to turn it on, or to turn it off for an organization / Added engines[\"claude-code\"] to plugin.json: plugins outside their stated Claude Code version range are not installed, updated or loaded, and install and update pick the newest version that fits / Added type checking of a plugin's TypeScript hooks module to claude plugin validate; each finding is a warning, and --strict fails on it",
-     "highlights": [
-      {
-       "kind": "追加",
-       "text": "Added Code Mode, an experimental opt-in in which Claude writes JavaScript to call its tools; see https://code.claude.com/docs/en/code-mode to turn it on, or to turn it off for an organization"
-      },
-      {
-       "kind": "追加",
-       "text": "Added engines[\"claude-code\"] to plugin.json: plugins outside their stated Claude Code version range are not installed, updated or loaded, and install and update pick the newest version that fits"
-      },
-      {
-       "kind": "追加",
-       "text": "Added type checking of a plugin's TypeScript hooks module to claude plugin validate; each finding is a warning, and --strict fails on it"
-      },
-      {
-       "kind": "追加",
-       "text": "Added to claude plugin validate the $ nouns a mod's engine.create hook adds, withholds or replaces"
-      },
-      {
-       "kind": "追加",
-       "text": "Added support for CLAUDE_CODE_AUTO_MODE_MODEL in managed settings for Claude Desktop sessions on third-party providers (takes effect once Claude Desktop includes this version)"
       }
      ],
      "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md"
