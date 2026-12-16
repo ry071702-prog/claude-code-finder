@@ -51,7 +51,8 @@ scripts/              fetch_skills.py / fetch_updates.py / build_data.py / build
 
 ## コミュニティ Skills / 更新情報の自動取り込み（非LLM）
 - 取り込み元を足す: `config/skill-sources.csv` に1行（repo or 検索クエリ）
-- 手動更新: `python scripts/fetch_skills.py && python scripts/fetch_updates.py && python scripts/build_data.py && node scripts/build_plugin_data.mjs`
+- 手動更新: `python scripts/fetch_skills.py && python scripts/fetch_updates.py && python scripts/build_data.py && node scripts/build_plugin_data.mjs && node scripts/prerender.mjs`
+- **本文の焼き込み**: `node scripts/prerender.mjs`　データ（`site/js/data*.js`）を `index.html` / `guide.html` / `updates.html` / `academy.html` の静的 HTML へ書き込む　何度走らせても同じ結果になる　`--check` で焼き込みが古くないかだけ見る（CI がデプロイ前に通す）
 - 更新ページの CHANGELOG は `anthropics/claude-code` の CHANGELOG.md を純パースして生成（`fetch_updates.py`）
 - 他者からの投稿を捌く: `python scripts/review_submissions.py --list` → `--approve owner/repo`（`skill-sources.csv` へ昇格）
 

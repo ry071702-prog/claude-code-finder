@@ -25,6 +25,11 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      # 焼き込みが古いまま配信すると、クローラには中身の無い器に見える
+      # 落ちたら node scripts/prerender.mjs を走らせて commit し直す
+      - name: Check prerender is current
+        run: node scripts/prerender.mjs --check
+
       - name: Guard (トークン未設定ならスキップ)
         if: env.HAS_TOKEN != 'true'
         run: echo "::notice::CLOUDFLARE_API_TOKEN 未設定のためデプロイをスキップ（ローカル wrangler で継続中）"

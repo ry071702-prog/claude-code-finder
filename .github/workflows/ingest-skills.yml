@@ -60,6 +60,13 @@ jobs:
       - name: Build MeetS export (site/data/ccf-export.json)
         run: node scripts/build_ccf_export.mjs
 
+      # 本文を静的 HTML へ焼き込む
+      # 本文が JS 注入のままだと、配信される HTML はほぼ空の器になる
+      # 2026-12-12 に AdSense が「有用性の低いコンテンツ」で審査を通さなかった原因
+      # fetch_updates.py が更新ハイライトを書き換えるので、ここで焼き直さないと古びる
+      - name: Prerender content into HTML
+        run: node scripts/prerender.mjs
+
       # サイトと MCP は正規化・意図マップを二重に持つ。片方だけ直して食い違う事故を防ぐ。
       # ここで落ちれば commit も deploy もされない。
       - name: Test search (site/MCP パリティ)
@@ -72,6 +79,11 @@ jobs:
       # Chrome 拡張(extension/)の同梱データ・参照ファイル切れを検出する
       - name: Test extension (同梱データの整合)
         run: node tests/test_extension.mjs
+
+      # 本文が静的 HTML に入っているかを機械的に見る
+      # ここで落ちれば commit も deploy もされないので、空の器が本番へ出ない
+      - name: Test prerender (本文が HTML に入っているか)
+        run: node tests/test_prerender.mjs
 
       - name: Commit if changed
         id: commit
