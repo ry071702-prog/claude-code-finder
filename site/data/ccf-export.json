@@ -961,6 +961,170 @@
      "url": "https://code.claude.com/docs/en/iam"
     },
     {
+     "id": "changelog-2.1.354",
+     "title": "v2.1.354",
+     "summary": "Added Claude Opus 5.6 (claude-opus-5-6), now the default Opus model on most plans and providers — 1M context, $4/$20 per Mtok / Added Claude Sonnet 5.6 (claude-sonnet-5-6), now the default Sonnet model on most plans and providers — 1M context, $2/$10 per Mtok / Changed Opus 5.5 and Sonnet 5.5 picks saved to your account to move to 5.6 (on Enterprise, once an admin allows it); model IDs in settings stay. To go back, use /model claude-opus-5-5",
+     "highlights": [
+      {
+       "kind": "追加",
+       "text": "Added Claude Opus 5.6 (claude-opus-5-6), now the default Opus model on most plans and providers — 1M context, $4/$20 per Mtok"
+      },
+      {
+       "kind": "追加",
+       "text": "Added Claude Sonnet 5.6 (claude-sonnet-5-6), now the default Sonnet model on most plans and providers — 1M context, $2/$10 per Mtok"
+      },
+      {
+       "kind": "変更",
+       "text": "Changed Opus 5.5 and Sonnet 5.5 picks saved to your account to move to 5.6 (on Enterprise, once an admin allows it); model IDs in settings stay. To go back, use /model claude-opus-5-5"
+      },
+      {
+       "kind": "変更",
+       "text": "Changed effort to start at medium on Opus 5.6 and Sonnet 5.6: a level or auto-compact window you saved for Opus 5.5 or Sonnet 5.5 doesn't carry over. Set it again with /effort or /autocompact"
+      },
+      {
+       "kind": "その他",
+       "text": "On Enterprise plans, Opus 5.6 and Sonnet 5.6 are off at first, and an admin can turn them on. opus, sonnet and saved 5.5 picks then use them; the default stays on Opus 5.5 for now"
+      }
+     ],
+     "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md"
+    },
+    {
+     "id": "changelog-2.1.353",
+     "title": "v2.1.353",
+     "summary": "Skills from MCP servers are now generally available / Added earlier_results to claude -p --output-format json: the answers of earlier turns, when background work starts another turn / Added ctrl+x d to deny a blocked site or command and go on to the next prompt",
+     "highlights": [
+      {
+       "kind": "その他",
+       "text": "Skills from MCP servers are now generally available"
+      },
+      {
+       "kind": "追加",
+       "text": "Added earlier_results to claude -p --output-format json: the answers of earlier turns, when background work starts another turn"
+      },
+      {
+       "kind": "追加",
+       "text": "Added ctrl+x d to deny a blocked site or command and go on to the next prompt"
+      },
+      {
+       "kind": "追加",
+       "text": "Added image thumbnails to the fullscreen transcript in Ghostty and kitty, except on third-party providers; click to enlarge, or set CLAUDE_CODE_IMAGE_THUMBNAILS=0 to turn them off"
+      },
+      {
+       "kind": "追加",
+       "text": "Added tooltips that show a link's address on hover in fullscreen, except on third-party providers"
+      }
+     ],
+     "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md"
+    },
+    {
+     "id": "changelog-2.1.352",
+     "title": "v2.1.352",
+     "summary": "Added /code-review --stack to review a branch and those it is stacked on in one run, with findings grouped by branch. With --comment, each finding goes to its own branch's pull request / Added support in settings files for deny and ask rules on one parameter of an MCP tool, such as mcp__github__create_pull_request(repo:acme*) / Added pluginRedirects managed setting: organizations can move users from a plugin to a vetted copy in a marketplace they manage, keeping its enabled state and non-secret options",
+     "highlights": [
+      {
+       "kind": "追加",
+       "text": "Added /code-review --stack to review a branch and those it is stacked on in one run, with findings grouped by branch. With --comment, each finding goes to its own branch's pull request"
+      },
+      {
+       "kind": "追加",
+       "text": "Added support in settings files for deny and ask rules on one parameter of an MCP tool, such as mcp__github__create_pull_request(repo:acme*)"
+      },
+      {
+       "kind": "追加",
+       "text": "Added pluginRedirects managed setting: organizations can move users from a plugin to a vetted copy in a marketplace they manage, keeping its enabled state and non-secret options"
+      },
+      {
+       "kind": "追加",
+       "text": "Added tabs to /diff for your session's repositories, such as one added with /add-dir, and /diff support for sessions started in a folder that holds several repositories"
+      },
+      {
+       "kind": "追加",
+       "text": "Added sandbox.network.allowLocalPorts to let sandboxed commands on macOS connect to specific localhost ports"
+      }
+     ],
+     "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md"
+    },
+    {
+     "id": "changelog-2.1.351",
+     "title": "v2.1.351",
+     "summary": "Bug fixes and reliability improvements",
+     "highlights": [
+      {
+       "kind": "改善",
+       "text": "Bug fixes and reliability improvements"
+      }
+     ],
+     "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md"
+    },
+    {
+     "id": "changelog-2.1.350",
+     "title": "v2.1.350",
+     "summary": "Bug fixes and reliability improvements",
+     "highlights": [
+      {
+       "kind": "改善",
+       "text": "Bug fixes and reliability improvements"
+      }
+     ],
+     "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md"
+    },
+    {
+     "id": "changelog-2.1.349",
+     "title": "v2.1.349",
+     "summary": "Added subscribing to events from MCP servers (opt-in beta on Pro, Max and Ultra). See https://code.claude.com/docs/en/mcp, and share feedback at https://github.com/anthropics/claude-code/issues / Added Claude Platform, a built-in plugin that searches the Claude API docs as you build, on Pro, Max and Ultra in interactive terminal sessions; turn it off in /plugin / Added a sign-in prompt when an MCP server or a claude.ai connector asks for authentication during a tool call",
+     "highlights": [
+      {
+       "kind": "追加",
+       "text": "Added subscribing to events from MCP servers (opt-in beta on Pro, Max and Ultra). See https://code.claude.com/docs/en/mcp, and share feedback at https://github.com/anthropics/claude-code/issues"
+      },
+      {
+       "kind": "追加",
+       "text": "Added Claude Platform, a built-in plugin that searches the Claude API docs as you build, on Pro, Max and Ultra in interactive terminal sessions; turn it off in /plugin"
+      },
+      {
+       "kind": "追加",
+       "text": "Added a sign-in prompt when an MCP server or a claude.ai connector asks for authentication during a tool call"
+      },
+      {
+       "kind": "追加",
+       "text": "Added CLAUDE_CODE_WEB_SEARCH_MODEL to choose the model that runs web searches and summarizes the results"
+      },
+      {
+       "kind": "修正",
+       "text": "Fixed Bash commands over 10,000 characters being blocked or asked about because a quoted heredoc, such as a commit message, mentions a command in your deny or ask rules (regression in 2.1.347)"
+      }
+     ],
+     "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md"
+    },
+    {
+     "id": "changelog-2.1.348",
+     "title": "v2.1.348",
+     "summary": "Added attachments to the input of UserPromptSubmit hooks: the images and documents sent with the prompt, with a file path for each image / Added keys to select text and open links in fullscreen mode: Shift+Left at an empty prompt shows a cursor to select from, and Ctrl+] opens the link under it / Added CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP: with it set, claude -p restores a damaged ~/.claude.json from its newest good backup instead of exiting",
+     "highlights": [
+      {
+       "kind": "追加",
+       "text": "Added attachments to the input of UserPromptSubmit hooks: the images and documents sent with the prompt, with a file path for each image"
+      },
+      {
+       "kind": "追加",
+       "text": "Added keys to select text and open links in fullscreen mode: Shift+Left at an empty prompt shows a cursor to select from, and Ctrl+] opens the link under it"
+      },
+      {
+       "kind": "追加",
+       "text": "Added CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP: with it set, claude -p restores a damaged ~/.claude.json from its newest good backup instead of exiting"
+      },
+      {
+       "kind": "追加",
+       "text": "Added a warning on stderr when claude -p continues although a managed hook couldn't run, timed out or returned invalid JSON (on Windows, only with text output in a terminal)"
+      },
+      {
+       "kind": "追加",
+       "text": "Added a note field to permission prompts in screen reader mode. Select an option, then press Tab"
+      }
+     ],
+     "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md"
+    },
+    {
      "id": "changelog-2.1.347",
      "title": "v2.1.347",
      "summary": "Added /eval-builder (beta on paid Claude plans) to test /code-review on your past pull requests and see if a REVIEW.md change helps / Added a prompt to allow an action that auto mode blocked, shown when Claude stops without it. For a command in the terminal, press ctrl+x y to always allow it or ctrl+x o to allow it once / Added a prompt in VS Code and background sessions before a conversation continues on a different account or organization than it started on (rolling out)",
@@ -984,202 +1148,6 @@
       {
        "kind": "追加",
        "text": "Added /desktop and claude --desktop for people signed in with an API key or a Console account; /desktop asks before it copies your session to Claude Desktop"
-      }
-     ],
-     "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md"
-    },
-    {
-     "id": "changelog-2.1.346",
-     "title": "v2.1.346",
-     "summary": "Added sandbox.allowNewRepositories for macOS: with it on, sandboxed commands can clone or create git repositories inside your project / Added a warning to claude plugin uninstall and /plugin when a plugin's saved options or secrets may not have been deleted, with what to do next / Added OTEL_LOG_SYSTEM_PROMPTS, which puts custom and appended system prompts on OpenTelemetry trace spans in terminal and SDK sessions; off by default",
-     "highlights": [
-      {
-       "kind": "追加",
-       "text": "Added sandbox.allowNewRepositories for macOS: with it on, sandboxed commands can clone or create git repositories inside your project"
-      },
-      {
-       "kind": "追加",
-       "text": "Added a warning to claude plugin uninstall and /plugin when a plugin's saved options or secrets may not have been deleted, with what to do next"
-      },
-      {
-       "kind": "追加",
-       "text": "Added OTEL_LOG_SYSTEM_PROMPTS, which puts custom and appended system prompts on OpenTelemetry trace spans in terminal and SDK sessions; off by default"
-      },
-      {
-       "kind": "追加",
-       "text": "Added error.type, request settings and tool names to OpenTelemetry spans. Failed turns now have the status error, so check dashboards and alerts that count it"
-      },
-      {
-       "kind": "追加",
-       "text": "Added cc_entrypoint, the name of the Claude Code app in use, to metadata.user_id in requests through an LLM gateway; CLAUDE_CODE_ATTRIBUTION_HEADER=0 leaves it out"
-      }
-     ],
-     "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md"
-    },
-    {
-     "id": "changelog-2.1.345",
-     "title": "v2.1.345",
-     "summary": "Added a way to resume workflows that failed or that you stopped: press p in /workflows. Agents that had finished don't run again / Added Shift-click to select text in fullscreen mode without dragging. Click the start, then Shift-click the end. Works in terminals that pass Shift-clicks to Claude Code / Added a notice for subscribers that fast mode draws from usage credits: at startup when it's on, and in /fast",
-     "highlights": [
-      {
-       "kind": "追加",
-       "text": "Added a way to resume workflows that failed or that you stopped: press p in /workflows. Agents that had finished don't run again"
-      },
-      {
-       "kind": "追加",
-       "text": "Added Shift-click to select text in fullscreen mode without dragging. Click the start, then Shift-click the end. Works in terminals that pass Shift-clicks to Claude Code"
-      },
-      {
-       "kind": "追加",
-       "text": "Added a notice for subscribers that fast mode draws from usage credits: at startup when it's on, and in /fast"
-      },
-      {
-       "kind": "追加",
-       "text": "Added automatic model switching for messages that safeguards flag as cryptanalysis: Fable 5.2 switches to Fable 5.1, and Opus 5.5 to Opus 5"
-      },
-      {
-       "kind": "追加",
-       "text": "Added Workforce Identity (Vertex AI) and Microsoft Entra ID (Foundry) sign-in to /login, for organizations managed in Anthropic's Enterprise Admin Console; it replaces gcloud or az"
-      }
-     ],
-     "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md"
-    },
-    {
-     "id": "changelog-2.1.341",
-     "title": "v2.1.341",
-     "summary": "Added customHeadersHelper, a setting for a command that adds HTTP headers to model requests, for gateways that need a short-lived token / Fixed sessions starting in auto mode when \"defaultMode\": \"default\" is at the top level of your managed or user settings; they now start in manual mode / Fixed plugins and skills from your claude.ai account not syncing when DISABLE_TELEMETRY or DO_NOT_TRACK is set, or when your editor's telemetry is off in VS Code",
-     "highlights": [
-      {
-       "kind": "追加",
-       "text": "Added customHeadersHelper, a setting for a command that adds HTTP headers to model requests, for gateways that need a short-lived token"
-      },
-      {
-       "kind": "修正",
-       "text": "Fixed sessions starting in auto mode when \"defaultMode\": \"default\" is at the top level of your managed or user settings; they now start in manual mode"
-      },
-      {
-       "kind": "修正",
-       "text": "Fixed plugins and skills from your claude.ai account not syncing when DISABLE_TELEMETRY or DO_NOT_TRACK is set, or when your editor's telemetry is off in VS Code"
-      },
-      {
-       "kind": "修正",
-       "text": "Fixed remote MCP servers asking you to sign in again after several sessions used them at once, and your answer to a server's question sometimes being lost"
-      },
-      {
-       "kind": "修正",
-       "text": "Fixed images sometimes being dropped from the conversation"
-      }
-     ],
-     "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md"
-    },
-    {
-     "id": "changelog-2.1.340",
-     "title": "v2.1.340",
-     "summary": "Added lockedEffortLevel to managed settings, so admins can lock the effort level for their organization / Added Google sign-in in /login for organizations that use Vertex AI and are managed in Anthropic's Enterprise Admin Console; it's used instead of your own gcloud credentials / Added warnings when a plugin that your organization set up can't be installed, and when claude -p can't save its transcript",
-     "highlights": [
-      {
-       "kind": "追加",
-       "text": "Added lockedEffortLevel to managed settings, so admins can lock the effort level for their organization"
-      },
-      {
-       "kind": "追加",
-       "text": "Added Google sign-in in /login for organizations that use Vertex AI and are managed in Anthropic's Enterprise Admin Console; it's used instead of your own gcloud credentials"
-      },
-      {
-       "kind": "追加",
-       "text": "Added warnings when a plugin that your organization set up can't be installed, and when claude -p can't save its transcript"
-      },
-      {
-       "kind": "追加",
-       "text": "Gateway: Added managed.require_loaded_settings, which refuses requests from people whose Claude Code hasn't loaded your organization's settings"
-      },
-      {
-       "kind": "追加",
-       "text": "Gateway: Added sign-ins, and each request's IP address and user agent, to the audit events"
-      }
-     ],
-     "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md"
-    },
-    {
-     "id": "changelog-2.1.339",
-     "title": "v2.1.339",
-     "summary": "Added Haiku 5.5 to /model on Bedrock, Vertex and Foundry / Added a prompt in the terminal before a conversation continues on a different account or organization than it started on, with options to exit, change login or continue in a copy / Added a \"don't ask again\" choice to the \"This session belongs to another account\" dialog, and CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1 to turn the dialog off (anthropics/claude-code#113656)",
-     "highlights": [
-      {
-       "kind": "追加",
-       "text": "Added Haiku 5.5 to /model on Bedrock, Vertex and Foundry"
-      },
-      {
-       "kind": "追加",
-       "text": "Added a prompt in the terminal before a conversation continues on a different account or organization than it started on, with options to exit, change login or continue in a copy"
-      },
-      {
-       "kind": "追加",
-       "text": "Added a \"don't ask again\" choice to the \"This session belongs to another account\" dialog, and CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1 to turn the dialog off (anthropics/claude-code#113656)"
-      },
-      {
-       "kind": "追加",
-       "text": "Added Remote Control, /background and /fork to Code Mode"
-      },
-      {
-       "kind": "追加",
-       "text": "Added View live output to running commands in Remote Control sessions"
-      }
-     ],
-     "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md"
-    },
-    {
-     "id": "changelog-2.1.337",
-     "title": "v2.1.337",
-     "summary": "Added overflowY=\"scroll\" for a mod's pane, unbound chords in ui.key, a spinner for a running Progress, and clickable file paths in a mod's Markdown / Added /plugin install <git address> in the terminal: type or paste a git@, https:// or owner/repo address to install a plugin and use it right away / Added picture cards for mods: in the terminal, a Button can hold Box and Image elements as one control",
-     "highlights": [
-      {
-       "kind": "追加",
-       "text": "Added overflowY=\"scroll\" for a mod's pane, unbound chords in ui.key, a spinner for a running Progress, and clickable file paths in a mod's Markdown"
-      },
-      {
-       "kind": "追加",
-       "text": "Added /plugin install <git address> in the terminal: type or paste a git@, https:// or owner/repo address to install a plugin and use it right away"
-      },
-      {
-       "kind": "追加",
-       "text": "Added picture cards for mods: in the terminal, a Button can hold Box and Image elements as one control"
-      },
-      {
-       "kind": "追加",
-       "text": "Added built_in to the MCP server details that hooks receive: Claude Desktop sets it on its own servers, some of which run commands or control the computer"
-      },
-      {
-       "kind": "追加",
-       "text": "Added \"Run in background\" for a running skill in Desktop, cloud and Remote Control sessions, except on third-party providers; background: false in its frontmatter keeps it in the conversation"
-      }
-     ],
-     "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md"
-    },
-    {
-     "id": "changelog-2.1.336",
-     "title": "v2.1.336",
-     "summary": "Added hooks and a status line to the settings that Claude Code applies from an organization managed in Anthropic's Enterprise Admin Console, including hooks already saved in the console / Added support for a base URL on Amazon Bedrock, Mantle, Google Cloud's Agent Platform and Microsoft Foundry connections in organizations managed in Anthropic's Enterprise Admin Console / Added identity provider sign-in for an Amazon Bedrock proxy in Enterprise Admin Console organizations: run /login, once an admin has registered the /gateway-sign-in/callback address",
-     "highlights": [
-      {
-       "kind": "追加",
-       "text": "Added hooks and a status line to the settings that Claude Code applies from an organization managed in Anthropic's Enterprise Admin Console, including hooks already saved in the console"
-      },
-      {
-       "kind": "追加",
-       "text": "Added support for a base URL on Amazon Bedrock, Mantle, Google Cloud's Agent Platform and Microsoft Foundry connections in organizations managed in Anthropic's Enterprise Admin Console"
-      },
-      {
-       "kind": "追加",
-       "text": "Added identity provider sign-in for an Amazon Bedrock proxy in Enterprise Admin Console organizations: run /login, once an admin has registered the /gateway-sign-in/callback address"
-      },
-      {
-       "kind": "追加",
-       "text": "Added rows to /status for organizations managed in Anthropic's Enterprise Admin Console: the AWS profile they chose, and how their sign-in relates to your own ANTHROPIC_BASE_URL"
-      },
-      {
-       "kind": "追加",
-       "text": "Added answering an in-process agent teammate's permission prompt from Remote Control"
       }
      ],
      "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md"
