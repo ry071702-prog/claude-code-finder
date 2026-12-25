@@ -5,3 +5,6 @@ node_modules/
 .DS_Store
 *.log
 .cache/
+
+# python のテストを手で走らせると出る
+__pycache__/

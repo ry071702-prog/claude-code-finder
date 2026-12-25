@@ -56,6 +56,7 @@ const W = loadData([
   "data-custom.js",
   "data-academy.js",
   "data-updates.js",
+  "data-changelog-ja.js",
 ]);
 
 const CATEGORIES = W.CCF_CATEGORIES ?? [];
@@ -63,6 +64,7 @@ const SOURCES = W.CCF_SOURCES ?? [];
 const ENTRIES = [...(W.CCF_ENTRIES ?? []), ...(W.CCF_CUSTOM_ENTRIES ?? [])];
 const ACADEMY = W.CCF_ACADEMY ?? [];
 const UPDATES = W.CCF_UPDATES ?? [];
+const CHANGELOG_JA = W.CCF_CHANGELOG_JA ?? {};
 
 /* ---------- 下ごしらえ ---------- */
 
@@ -180,6 +182,28 @@ function renderGuideBody() {
 }
 
 /** 更新ハイライト */
+/**
+ * 公式 CHANGELOG の各版の要点（手書きの日本語）
+ * 2026-12-25 追加　それまでこの器は空のまま配られ、英語原文 711 項目を JS が流し込んでいた
+ * site/js/updates.js の描き方と同じ形にしてある（reveal は付けない　JS が動かない相手にも見えるように）
+ */
+function renderChangelogJa() {
+  return (CHANGELOG_JA.versions ?? [])
+    .map((v, vi) => {
+      const points = (v.points ?? [])
+        .map((t) => `<li><span class="cl-text">${esc(t)}</span></li>`)
+        .join("");
+      return (
+        `<details class="cl-ver"${vi === 0 ? " open" : ""}>` +
+        `<summary><span class="cl-ver-n">v${esc(v.version)}</span>` +
+        `<span class="cl-ver-c">${esc(v.breakdown ?? `${v.items ?? 0} 件`)}</span></summary>` +
+        `<p class="cl-headline">${esc(v.headline)}</p>` +
+        `<ul class="cl-items">${points}</ul></details>`
+      );
+    })
+    .join("");
+}
+
 function renderUpdates() {
   return UPDATES.map((u) => {
     const links = (u.links ?? [])
@@ -257,7 +281,7 @@ function inject(html, id, content, where) {
 const PLAN = [
   { file: "index.html", parts: [["categoryNav", renderCategoryNav], ["cards", renderCards]] },
   { file: "guide.html", parts: [["guideNav", renderGuideNav], ["guideBody", renderGuideBody]] },
-  { file: "updates.html", parts: [["updList", renderUpdates]] },
+  { file: "updates.html", parts: [["updList", renderUpdates], ["changelogList", renderChangelogJa]] },
   // 講座は JS が #lessonView を「1レッスンずつ」に差し替えるので、そこへ焼いても消える
   // JS が触らない通し読みの節（#academyAllBody）へ入れる
   { file: "academy.html", parts: [["academyAllBody", renderLessons]] },

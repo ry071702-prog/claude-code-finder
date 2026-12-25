@@ -14,7 +14,7 @@ const CORE = [
   "/js/data.js", "/js/data-custom.js", "/js/data-skills.js", "/js/main.js",
   "/js/data-sponsors.js", "/js/sponsors.js",
   "/js/guide.js", "/js/academy.js", "/js/updates.js", "/js/theme-toggle.js", "/js/pwa.js",
-  "/js/data-academy.js", "/js/data-updates.js", "/js/data-changelog.js",
+  "/js/data-academy.js", "/js/data-updates.js", "/js/data-changelog-ja.js",
   "/favicon.svg", "/icon-192.png", "/manifest.webmanifest",
 ];
 

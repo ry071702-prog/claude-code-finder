@@ -30,6 +30,14 @@ jobs:
       - name: Check prerender is current
         run: node scripts/prerender.mjs --check
 
+      # サイトマップと robots メタの食い違い（noindex のページをサイトマップに残す事故）
+      - name: Check sitemap and robots agree
+        run: node tests/test_sitemap.mjs
+
+      # /updates が公式 CHANGELOG の英語原文を複製していないこと
+      - name: Check changelog summaries are Japanese
+        run: node tests/test_changelog_ja.mjs
+
       - name: Guard (トークン未設定ならスキップ)
         if: env.HAS_TOKEN != 'true'
         run: echo "::notice::CLOUDFLARE_API_TOKEN 未設定のためデプロイをスキップ（ローカル wrangler で継続中）"

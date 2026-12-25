@@ -650,6 +650,7 @@ mark{background:linear-gradient(transparent 55%,var(--accent-line) 55%);color:in
 .cl-ver>summary:hover{background:var(--accent-soft)}
 .cl-ver-n{font-size:.98rem;font-weight:700;color:var(--ink)}
 .cl-ver-c{font-size:.74rem;color:var(--text3);margin-left:auto}
+.cl-headline{margin:0;padding:0 18px 6px;font-size:.92rem;line-height:1.65;font-weight:700;color:var(--ink)}
 .cl-items{padding:4px 18px 16px;display:grid;gap:9px}
 .cl-items li{display:flex;gap:10px;align-items:baseline;font-size:.9rem;line-height:1.6;color:var(--text2)}
 .cl-kind{flex:none;font-size:.68rem;font-weight:800;letter-spacing:.02em;border-radius:6px;padding:2px 8px;line-height:1.5;color:#fff}
