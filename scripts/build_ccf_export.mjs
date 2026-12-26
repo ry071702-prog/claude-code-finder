@@ -20,8 +20,9 @@ import { fileURLToPath } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 globalThis.window = {};
-for (const f of ["data.js", "data-custom.js", "data-skills.js", "data-updates.js", "data-changelog.js"]) {
-  const p = path.join(root, "site", "js", f);
+// ★data/changelog.js だけ site/ の外（英語原文を配信しないため 2026-12-25 に移した）
+for (const f of ["site/js/data.js", "site/js/data-custom.js", "site/js/data-skills.js", "site/js/data-updates.js", "data/changelog.js"]) {
+  const p = path.join(root, f);
   if (!fs.existsSync(p)) continue;
   try {
     (0, eval)(fs.readFileSync(p, "utf8"));

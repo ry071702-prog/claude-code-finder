@@ -38,7 +38,7 @@
 - [x] KAWAI 痕跡を全除去し、本文データ(`data.js` 77件)を公式docs準拠で**オリジナル執筆**。git履歴も orphan squash で由来を消去
 - [x] 多ページ化: `guide.html`(通読ガイド) / `academy.html`(講座) / `updates.html`(更新)。共通ヘッダにサイト内タブ＋テーマトグル
 - [x] **Academy 3コース21レッスン**(入門/中級/上級)・進捗localStorage・コース切替チップ・中級/上級は実例つき本文
-- [x] **Updates 非LLM自動更新**: `scripts/fetch_updates.py` が公式 `anthropics/claude-code` の CHANGELOG.md を純パース→ `site/js/data-changelog.js`(週次 ingest に組込・色分けアコーディオン)
+- [x] **Updates 非LLM自動更新**: `scripts/fetch_updates.py` が公式 `anthropics/claude-code` の CHANGELOG.md を純パース→ `data/changelog.js`(週次 ingest に組込　★2026-12-25 に site/js から移動　ページが描くのは手書きの日本語要点 `site/js/data-changelog-ja.js`)
 - [x] index に BENTO クロスページ導線「辞典の先へ」／ヒーローのタイプライター演出
 - [x] **Skill登録の常時導線**: 全ページヘッダに「＋Skill登録」CTA、他ページは `index.html#submit` で申請モーダル自動オープン
 

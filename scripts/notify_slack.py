@@ -28,7 +28,7 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-CHANGELOG_JS = ROOT / "site" / "js" / "data-changelog.js"
+CHANGELOG_JS = ROOT / "data" / "changelog.js"  # ★2026-12-25 に site/js から移した
 SKILLS_JSONL = ROOT / "data" / "skills" / "skills.jsonl"
 STATE = ROOT / "data" / "notify_state.json"
 SITE = "https://claude-code-finder.pages.dev"
@@ -39,7 +39,7 @@ MAX_SKILLS = 5        # 紹介する新着Skill数の上限
 
 
 def load_changelog() -> list[dict]:
-    """data-changelog.js から window.CCF_CHANGELOG の JSON を取り出す。"""
+    """data/changelog.js から window.CCF_CHANGELOG の JSON を取り出す。"""
     if not CHANGELOG_JS.exists():
         return []
     text = CHANGELOG_JS.read_text(encoding="utf-8")

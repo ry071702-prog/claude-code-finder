@@ -32,8 +32,9 @@ site/                 静的サイト（Cloudflare Pages 配信ルート）
       data-skills.js   取り込んだコミュニティ Skills（生成物）
       data-academy.js  講座データ（オリジナル）/ academy.js 描画
       data-updates.js  更新ハイライト（手書き）/ updates.js 描画
-      data-changelog.js 公式 CHANGELOG（生成物・週次自動取得）
+      data-changelog-ja.js 公式 CHANGELOG 各版の日本語要点（手書き）
       guide.js theme-toggle.js
+data/changelog.js     公式 CHANGELOG の原文パース（生成物・配信対象の外）
 functions/api/        Cloudflare Pages Functions（submit-skill.ts = 投稿API/D1）
 plugin/               Claude Code プラグイン
   .claude-plugin/plugin.json  .mcp.json  skills/cc-finder/SKILL.md

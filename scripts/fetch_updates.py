@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
-"""公式 Claude Code の CHANGELOG.md を取得して site/js/data-changelog.js を生成する。
+"""公式 Claude Code の CHANGELOG.md を取得して data/changelog.js を生成する。
 
 - 完全に非LLM（純パース）。anthropics/claude-code の CHANGELOG.md を raw で取得し、
   `## <version>` 見出しとその配下の `- ` 箇条書きを抽出する。
 - 各箇条書きは先頭語（Added/Fixed/Changed/Improved/Removed…）で種別を機械分類する。
-- 最新 N バージョンだけを data-changelog.js（window.CCF_CHANGELOG）に書き出す。
+- 最新 N バージョンだけを data/changelog.js（window.CCF_CHANGELOG）に書き出す。
+- ★2026-12-25 に site/js/ から data/ へ移した。英語原文をそのまま配信しないため
+  （ページが読むのは手書きの日本語要約 site/js/data-changelog-ja.js のほう）。
 - 手書きの編集ハイライト（data-updates.js）はこのスクリプトでは一切触らない。
 
 使い方:
-  python scripts/fetch_updates.py              # 取得して data-changelog.js を書く
+  python scripts/fetch_updates.py              # 取得して data/changelog.js を書く
   python scripts/fetch_updates.py --dry-run    # 書かずに要約だけ
   python scripts/fetch_updates.py --limit 8    # 出力する最大バージョン数
 """
@@ -17,7 +19,7 @@ import argparse, json, re, sys, urllib.request, urllib.error
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "site" / "js" / "data-changelog.js"
+OUT = ROOT / "data" / "changelog.js"  # ★配信対象の site/ の外（英語原文を配らない）
 SRC = "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md"
 SRC_HTML = "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md"
 UA = "claude-code-finder-updates"
@@ -85,7 +87,7 @@ def to_js(versions: list[dict]) -> str:
     body = json.dumps(payload, ensure_ascii=False, indent=2)
     return (
         "/* =====================================================================\n"
-        " *  data-changelog.js — 自動生成物（scripts/fetch_updates.py が生成）\n"
+        " *  data/changelog.js — 自動生成物（scripts/fetch_updates.py が生成）\n"
         " *  公式 anthropics/claude-code の CHANGELOG.md を非LLMでパースしたもの。\n"
         " *  手書きの編集ハイライトは data-updates.js 側にある。手で編集しない。\n"
         " * ===================================================================== */\n"

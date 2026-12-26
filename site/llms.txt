@@ -9,14 +9,14 @@
 - [逆引き検索（トップ）](https://claude-code-finder.pages.dev/): 目的から機能・コマンド・Skillを横断検索
 - [ガイド](https://claude-code-finder.pages.dev/guide): 基本・コマンド・設定・連携・拡張をテーマ別に通読
 - [講座](https://claude-code-finder.pages.dev/academy): はじめての Claude Code（入門）/ 実戦で使いこなす（中級）/ 拡張と自動化（上級）の3コース
-- [更新](https://claude-code-finder.pages.dev/updates): 主要な新機能ハイライトと公式 CHANGELOG（週次で自動取得）
+- [更新](https://claude-code-finder.pages.dev/updates): 主要な新機能ハイライトと、公式 CHANGELOG 各版の要点を日本語でまとめたもの（原文は公式へのリンク）
 
 ## Data (JSON/JS)
 
 - [逆引き本文データ](https://claude-code-finder.pages.dev/js/data.js): 機能・コマンドの逆引きエントリ（window.CCF_ENTRIES）
 - [コミュニティSkills](https://claude-code-finder.pages.dev/js/data-skills.js): GitHubの高星Claude Code Skillを週次取り込み（window.CCF_SKILLS）
 - [講座データ](https://claude-code-finder.pages.dev/js/data-academy.js): レッスン本文（window.CCF_ACADEMY）
-- [更新データ](https://claude-code-finder.pages.dev/js/data-changelog.js): 公式CHANGELOG（window.CCF_CHANGELOG）
+- [更新データ](https://claude-code-finder.pages.dev/js/data-changelog-ja.js): 公式CHANGELOG 各版の日本語要点（window.CCF_CHANGELOG_JA）
 
 ## Optional
 
