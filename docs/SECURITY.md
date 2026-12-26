@@ -38,6 +38,6 @@
 
 ## 外へ送るときの決まり
 - 週次ジョブは GitHub API・公式 CHANGELOG の取得と Cloudflare Pages への反映、差分があるときだけ Slack へ通知する  (出典: README.md「Slack 週次通知」  ingest-skills.yml)
-- Skill 投稿時に保存する任意の連絡先はプライバシーページに記載があるが、国と User-Agent の保存は記載されていない  (functions/api/submit-skill.ts:82-95、site/privacy.html:67)
+- Skill 投稿時に保存する任意の連絡先はプライバシーページに記載があるが、国と User-Agent の保存は記載されていない  (functions/api/submit-skill.ts:82-95、site/privacy.html:67)  記載を足す案を 2026-12-26 に下書きの PR #7 で出した
 - 空振り検索は語と回数のみ保存し、IP・UA・識別子は保存しない  (出典: functions/api/miss.ts 冒頭)
 - テストと検証は外へ送らない  デプロイ・通知・本番 D1 の操作は本人が承認した分だけ  (出典: ~/.claude/CLAUDE.md「判断の原則」)
