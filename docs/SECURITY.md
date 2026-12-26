@@ -34,7 +34,7 @@
 - GitHub Actions の secrets 名: CLOUDFLARE_API_TOKEN・CLOUDFLARE_ACCOUNT_ID・SLACK_WEBHOOK_URL・GITHUB_TOKEN (自動)  (出典: .github/workflows/ingest-skills.yml)
 - ローカルの秘密ファイルは gitignore 済み  AI エージェントは開かない  (出典: .gitignore)
 - 値をコード・ログ・Issue・PR に書かない  見つけたらコミットせず本人へ報告する
-- 【要確認】(本人に聞くこと: 過去のコミットに秘密が残っていないか履歴を検査した記録はあるか)
+- 全履歴 (118 コミット) の追加行を、よくある秘密の形 (Anthropic・OpenAI・GitHub・Slack・Google API・AWS・秘密鍵・Stripe) で検査して一致は0件 (2026-12-26 Claude Code が正規表現で検査  gitleaks などの専用ツールではないので、形の決まっていない秘密は拾えない)
 
 ## 外へ送るときの決まり
 - 週次ジョブは GitHub API・公式 CHANGELOG の取得と Cloudflare Pages への反映、差分があるときだけ Slack へ通知する  (出典: README.md「Slack 週次通知」  ingest-skills.yml)
