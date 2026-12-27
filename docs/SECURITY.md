@@ -1,4 +1,4 @@
-> (2026-12-26 Codex が一次情報で確認  【要確認】の行は本人に聞く)
+> (2026-12-26 Codex が一次情報で確認  2026-12-27 に残っていた【要確認】3つを埋めた: innerHTML は 26 箇所を実際に点検・他の2つは本人が方針を決めた  推測のまま残した行は無い)
 
 # SECURITY: claude-code-finder (PUBLIC リポジトリ  公開されて困らない粒度で書く)
 
@@ -24,7 +24,10 @@
   - sponsors.js の 2 箇所だけエスケープを通していない (it.href・it.icon・it.title・it.desc と ads.client・ads.slot)  入力は本人が書く site/js/data-sponsors.js だけなので今は当たらないが、ほかのファイルと作りが違う  (site/js/sponsors.js:33,54)
   - main.js:172,506 の s.url も素のまま href に入る  入力は本人が書く site/js/data.js だけ
 - 投稿フォームのスパムと水増し  honeypot とリポジトリ名・Skill 名の組み合わせの一意制約を使い、人が採否を決める  投稿 API の処理内にレート制限はない  (functions/api/submit-skill.ts:58-99、db/schema.sql:14、NEXT.md:23)
-- 悪意ある Skill の掲載  取り込み元には指定リポジトリと GitHub 検索結果がある  投稿分は人が一覧を確認して承認し、次回の取り込みで掲載する  導入コマンドは利用者が実行する  (config/skill-sources.csv:2-3,11-14、scripts/fetch_skills.py:186-187,234-235、NEXT.md:23、site/js/main.js:533)  【要確認】(本人に聞くこと: 掲載前に Skill の中身をどの範囲まで、どう確認しているか)
+  - 方針: レート制限を足す (2026-12-27 本人が決めた)  ★まだ実装していない  入れる先は Cloudflare 側の設定か functions/api/submit-skill.ts の中
+- 悪意ある Skill の掲載  取り込み元には指定リポジトリと GitHub 検索結果がある  投稿分は人が一覧を確認して承認し、次回の取り込みで掲載する  導入コマンドは利用者が実行する  (config/skill-sources.csv:2-3,11-14、scripts/fetch_skills.py:186-187,234-235、NEXT.md:23、site/js/main.js:533)
+  - 方針: 投稿分は承認のときに SKILL.md 本文まで読む (2026-12-27 本人が決めた)
+  - ただし承認の単位はリポジトリで (review_submissions.py --approve owner/repo → config/skill-sources.csv)、次回の取り込みはそのリポジトリの SKILL.md を cap 件まで拾う  承認時に読んだ1本と、実際に載る全部は一致しない  (NEXT.md:21、scripts/fetch_skills.py:152-182)
 - 空振り検索の水増し  対策: 同一オリジン限定  ブラウザ外からの偽装は防げない  (出典: functions/api/miss.ts)
 - 週次自動処理の乗っ取り  対策: ワークフローの権限は contents: write のみ  (出典: .github/workflows/ingest-skills.yml:12)
 - サプライチェーン  Python 依存は PyYAML のみ  Node は標準ライブラリのみ  プラグインは依存なし  (出典: requirements.txt  plugin/mcp/server.mjs)
@@ -33,7 +36,6 @@
 - 辞典本文・Skill 一覧・件数 (GET /api/submit-skill の total / pending) が公開されていること  元々公開用  (出典: functions/api/submit-skill.ts)
 - 同梱データ (data.json) が誰でも読めること
 - ログイン・認可を持たないこと  利用者のアカウントを扱わない
-- 【要確認】(本人に聞くこと: Skill 投稿の偽造や荒らしをどこまで防ぐ方針か)
 
 ## 秘密の扱い (変数名のみ  値は書かない)
 - GitHub Actions の secrets 名: CLOUDFLARE_API_TOKEN・CLOUDFLARE_ACCOUNT_ID・SLACK_WEBHOOK_URL・GITHUB_TOKEN (自動)  (出典: .github/workflows/ingest-skills.yml)

@@ -22,6 +22,7 @@
 - [x] 投稿CTA+モーダル（サイト）／`scripts/review_submissions.py`（--list/--approve/--reject→CSV昇格）
 - 運用: 投稿は `python scripts/review_submissions.py --list` で確認→ `--approve owner/repo` で採用（次回ingestで掲載）
 - 注意: functions/ は**リポジトリ直下**（pages_build_output_dir=site の外）。deploy は `wrangler pages deploy`（引数なし=wrangler.toml参照）
+- 残件: 投稿 API のレート制限（2026-12-27 本人が方針決定・**まだ実装していない**。入れる先は Cloudflare 側の設定か `functions/api/submit-skill.ts` の中。出典 `docs/SECURITY.md`「想定する脅威」）
 
 ## Phase 4 — プラグイン + MCP 常駐 ✅ 稼働
 - [x] `.claude-plugin/marketplace.json` / `plugin/.claude-plugin/plugin.json`
