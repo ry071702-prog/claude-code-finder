@@ -17,7 +17,12 @@
 - SQL は bind 変数で組み立てている  (出典: functions/api/*.ts)
 
 ## 想定する脅威
-- XSS  検索結果の文字列を escapeHtml で処理してから検索語に一致する部分を強調する  (site/js/main.js:68-79,359-363)  【要確認】(本人に聞くこと: innerHTML を使う全箇所を点検した記録はあるか)
+- XSS  検索結果の文字列を escapeHtml で処理してから検索語に一致する部分を強調する  (site/js/main.js:68-79,359-363)
+- innerHTML を使う 26 箇所を全部点検した (2026-12-27 Claude Code  main.js 13・academy.js 5・updates.js 4・sponsors.js 2・guide.js 2  静的解析ツールではなく1箇所ずつ目視)
+  - 外から来るデータ (GitHub の SKILL.md の name と description) が届くのは main.js だけで、いずれも escapeHtml か highlight を通る  highlight は先にエスケープしてから検索語に一致する部分を <mark> で囲むだけなので、入るタグは固定の1種類  (site/js/main.js:68-80)
+  - href に入る URL は scheme を検査していないが、生成物の repoUrl と install は owner/repo からの組み立てなので任意の URL は入らない  (scripts/fetch_skills.py:146,178-180  実値 77 件はすべて https://github.com/ で始まる  リポジトリは 23 種)
+  - sponsors.js の 2 箇所だけエスケープを通していない (it.href・it.icon・it.title・it.desc と ads.client・ads.slot)  入力は本人が書く site/js/data-sponsors.js だけなので今は当たらないが、ほかのファイルと作りが違う  (site/js/sponsors.js:33,54)
+  - main.js:172,506 の s.url も素のまま href に入る  入力は本人が書く site/js/data.js だけ
 - 投稿フォームのスパムと水増し  honeypot とリポジトリ名・Skill 名の組み合わせの一意制約を使い、人が採否を決める  投稿 API の処理内にレート制限はない  (functions/api/submit-skill.ts:58-99、db/schema.sql:14、NEXT.md:23)
 - 悪意ある Skill の掲載  取り込み元には指定リポジトリと GitHub 検索結果がある  投稿分は人が一覧を確認して承認し、次回の取り込みで掲載する  導入コマンドは利用者が実行する  (config/skill-sources.csv:2-3,11-14、scripts/fetch_skills.py:186-187,234-235、NEXT.md:23、site/js/main.js:533)  【要確認】(本人に聞くこと: 掲載前に Skill の中身をどの範囲まで、どう確認しているか)
 - 空振り検索の水増し  対策: 同一オリジン限定  ブラウザ外からの偽装は防げない  (出典: functions/api/miss.ts)
