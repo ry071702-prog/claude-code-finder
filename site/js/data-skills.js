@@ -1,5 +1,5 @@
 // 生成物: scripts/build_data.py が skills.jsonl + overrides.ja.json から作成。手で編集しない。
-// GitHub の Claude Code Skills を非LLMで取り込み、日本語化 28/77 件（週次 ingest-skills.yml）。
+// GitHub の Claude Code Skills を非LLMで取り込み、日本語化 37/120 件（週次 ingest-skills.yml）。
 window.CCF_SKILLS = [
 {
 "id": "skill-anthropics-skills-skills-academy-guide",
@@ -14,7 +14,7 @@ window.CCF_SKILLS = [
 "npx skills add anthropics/skills@academy-guide -g"
 ],
 "install": "npx skills add anthropics/skills@academy-guide -g",
-"stars": 210612,
+"stars": 213232,
 "repoUrl": "https://github.com/anthropics/skills",
 "aliases": [
 "academy-guide",
@@ -37,7 +37,7 @@ window.CCF_SKILLS = [
 "npx skills add anthropics/skills@algorithmic-art -g"
 ],
 "install": "npx skills add anthropics/skills@algorithmic-art -g",
-"stars": 210612,
+"stars": 213232,
 "repoUrl": "https://github.com/anthropics/skills",
 "aliases": [
 "algorithmic-art",
@@ -60,7 +60,7 @@ window.CCF_SKILLS = [
 "npx skills add anthropics/skills@brand-guidelines -g"
 ],
 "install": "npx skills add anthropics/skills@brand-guidelines -g",
-"stars": 210612,
+"stars": 213232,
 "repoUrl": "https://github.com/anthropics/skills",
 "aliases": [
 "brand-guidelines",
@@ -83,7 +83,7 @@ window.CCF_SKILLS = [
 "npx skills add anthropics/skills@canvas-design -g"
 ],
 "install": "npx skills add anthropics/skills@canvas-design -g",
-"stars": 210612,
+"stars": 213232,
 "repoUrl": "https://github.com/anthropics/skills",
 "aliases": [
 "canvas-design",
@@ -106,7 +106,7 @@ window.CCF_SKILLS = [
 "npx skills add anthropics/skills@claude-api -g"
 ],
 "install": "npx skills add anthropics/skills@claude-api -g",
-"stars": 210612,
+"stars": 213232,
 "repoUrl": "https://github.com/anthropics/skills",
 "aliases": [
 "claude-api",
@@ -129,7 +129,7 @@ window.CCF_SKILLS = [
 "npx skills add anthropics/skills@discernment-nudge -g"
 ],
 "install": "npx skills add anthropics/skills@discernment-nudge -g",
-"stars": 210612,
+"stars": 213232,
 "repoUrl": "https://github.com/anthropics/skills",
 "aliases": [
 "discernment-nudge",
@@ -152,7 +152,7 @@ window.CCF_SKILLS = [
 "npx skills add anthropics/skills@doc-coauthoring -g"
 ],
 "install": "npx skills add anthropics/skills@doc-coauthoring -g",
-"stars": 210612,
+"stars": 213232,
 "repoUrl": "https://github.com/anthropics/skills",
 "aliases": [
 "doc-coauthoring",
@@ -175,7 +175,7 @@ window.CCF_SKILLS = [
 "npx skills add anthropics/skills@docx -g"
 ],
 "install": "npx skills add anthropics/skills@docx -g",
-"stars": 210612,
+"stars": 213232,
 "repoUrl": "https://github.com/anthropics/skills",
 "aliases": [
 "docx",
@@ -198,7 +198,7 @@ window.CCF_SKILLS = [
 "npx skills add anthropics/skills@frontend-design -g"
 ],
 "install": "npx skills add anthropics/skills@frontend-design -g",
-"stars": 210612,
+"stars": 213232,
 "repoUrl": "https://github.com/anthropics/skills",
 "aliases": [
 "frontend-design",
@@ -221,7 +221,7 @@ window.CCF_SKILLS = [
 "npx skills add anthropics/skills@internal-comms -g"
 ],
 "install": "npx skills add anthropics/skills@internal-comms -g",
-"stars": 210612,
+"stars": 213232,
 "repoUrl": "https://github.com/anthropics/skills",
 "aliases": [
 "internal-comms",
@@ -244,7 +244,7 @@ window.CCF_SKILLS = [
 "npx skills add anthropics/skills@mcp-builder -g"
 ],
 "install": "npx skills add anthropics/skills@mcp-builder -g",
-"stars": 210612,
+"stars": 213232,
 "repoUrl": "https://github.com/anthropics/skills",
 "aliases": [
 "mcp-builder",
@@ -267,7 +267,7 @@ window.CCF_SKILLS = [
 "npx skills add anthropics/skills@pdf -g"
 ],
 "install": "npx skills add anthropics/skills@pdf -g",
-"stars": 210612,
+"stars": 213232,
 "repoUrl": "https://github.com/anthropics/skills",
 "aliases": [
 "pdf",
@@ -290,7 +290,7 @@ window.CCF_SKILLS = [
 "npx skills add anthropics/skills@pptx -g"
 ],
 "install": "npx skills add anthropics/skills@pptx -g",
-"stars": 210612,
+"stars": 213232,
 "repoUrl": "https://github.com/anthropics/skills",
 "aliases": [
 "pptx",
@@ -313,7 +313,7 @@ window.CCF_SKILLS = [
 "npx skills add anthropics/skills@skill-creator -g"
 ],
 "install": "npx skills add anthropics/skills@skill-creator -g",
-"stars": 210612,
+"stars": 213232,
 "repoUrl": "https://github.com/anthropics/skills",
 "aliases": [
 "skill-creator",
@@ -336,7 +336,7 @@ window.CCF_SKILLS = [
 "npx skills add anthropics/skills@slack-gif-creator -g"
 ],
 "install": "npx skills add anthropics/skills@slack-gif-creator -g",
-"stars": 210612,
+"stars": 213232,
 "repoUrl": "https://github.com/anthropics/skills",
 "aliases": [
 "slack-gif-creator",
@@ -359,7 +359,7 @@ window.CCF_SKILLS = [
 "npx skills add anthropics/skills@theme-factory -g"
 ],
 "install": "npx skills add anthropics/skills@theme-factory -g",
-"stars": 210612,
+"stars": 213232,
 "repoUrl": "https://github.com/anthropics/skills",
 "aliases": [
 "theme-factory",
@@ -382,7 +382,7 @@ window.CCF_SKILLS = [
 "npx skills add anthropics/skills@web-artifacts-builder -g"
 ],
 "install": "npx skills add anthropics/skills@web-artifacts-builder -g",
-"stars": 210612,
+"stars": 213232,
 "repoUrl": "https://github.com/anthropics/skills",
 "aliases": [
 "web-artifacts-builder",
@@ -405,7 +405,7 @@ window.CCF_SKILLS = [
 "npx skills add anthropics/skills@webapp-testing -g"
 ],
 "install": "npx skills add anthropics/skills@webapp-testing -g",
-"stars": 210612,
+"stars": 213232,
 "repoUrl": "https://github.com/anthropics/skills",
 "aliases": [
 "webapp-testing",
@@ -428,7 +428,7 @@ window.CCF_SKILLS = [
 "npx skills add anthropics/skills@xlsx -g"
 ],
 "install": "npx skills add anthropics/skills@xlsx -g",
-"stars": 210612,
+"stars": 213232,
 "repoUrl": "https://github.com/anthropics/skills",
 "aliases": [
 "xlsx",
@@ -451,7 +451,7 @@ window.CCF_SKILLS = [
 "npx skills add vercel-labs/agent-skills@deploy-to-vercel -g"
 ],
 "install": "npx skills add vercel-labs/agent-skills@deploy-to-vercel -g",
-"stars": 36205,
+"stars": 36491,
 "repoUrl": "https://github.com/vercel-labs/agent-skills",
 "aliases": [
 "deploy-to-vercel",
@@ -474,7 +474,7 @@ window.CCF_SKILLS = [
 "npx skills add vercel-labs/agent-skills@vercel-cli-with-tokens -g"
 ],
 "install": "npx skills add vercel-labs/agent-skills@vercel-cli-with-tokens -g",
-"stars": 36205,
+"stars": 36491,
 "repoUrl": "https://github.com/vercel-labs/agent-skills",
 "aliases": [
 "vercel-cli-with-tokens",
@@ -497,7 +497,7 @@ window.CCF_SKILLS = [
 "npx skills add vercel-labs/agent-skills@composition-patterns -g"
 ],
 "install": "npx skills add vercel-labs/agent-skills@composition-patterns -g",
-"stars": 36205,
+"stars": 36491,
 "repoUrl": "https://github.com/vercel-labs/agent-skills",
 "aliases": [
 "composition-patterns",
@@ -520,7 +520,7 @@ window.CCF_SKILLS = [
 "npx skills add vercel-labs/agent-skills@vercel-optimize -g"
 ],
 "install": "npx skills add vercel-labs/agent-skills@vercel-optimize -g",
-"stars": 36205,
+"stars": 36491,
 "repoUrl": "https://github.com/vercel-labs/agent-skills",
 "aliases": [
 "vercel-optimize",
@@ -543,7 +543,7 @@ window.CCF_SKILLS = [
 "npx skills add vercel-labs/agent-skills@react-best-practices -g"
 ],
 "install": "npx skills add vercel-labs/agent-skills@react-best-practices -g",
-"stars": 36205,
+"stars": 36491,
 "repoUrl": "https://github.com/vercel-labs/agent-skills",
 "aliases": [
 "react-best-practices",
@@ -566,7 +566,7 @@ window.CCF_SKILLS = [
 "npx skills add vercel-labs/agent-skills@react-native-skills -g"
 ],
 "install": "npx skills add vercel-labs/agent-skills@react-native-skills -g",
-"stars": 36205,
+"stars": 36491,
 "repoUrl": "https://github.com/vercel-labs/agent-skills",
 "aliases": [
 "react-native-skills",
@@ -589,7 +589,7 @@ window.CCF_SKILLS = [
 "npx skills add vercel-labs/agent-skills@react-view-transitions -g"
 ],
 "install": "npx skills add vercel-labs/agent-skills@react-view-transitions -g",
-"stars": 36205,
+"stars": 36491,
 "repoUrl": "https://github.com/vercel-labs/agent-skills",
 "aliases": [
 "react-view-transitions",
@@ -612,7 +612,7 @@ window.CCF_SKILLS = [
 "npx skills add vercel-labs/agent-skills@web-design-guidelines -g"
 ],
 "install": "npx skills add vercel-labs/agent-skills@web-design-guidelines -g",
-"stars": 36205,
+"stars": 36491,
 "repoUrl": "https://github.com/vercel-labs/agent-skills",
 "aliases": [
 "web-design-guidelines",
@@ -635,7 +635,7 @@ window.CCF_SKILLS = [
 "npx skills add vercel-labs/agent-skills@writing-guidelines -g"
 ],
 "install": "npx skills add vercel-labs/agent-skills@writing-guidelines -g",
-"stars": 36205,
+"stars": 36491,
 "repoUrl": "https://github.com/vercel-labs/agent-skills",
 "aliases": [
 "writing-guidelines",
@@ -646,8 +646,54 @@ window.CCF_SKILLS = [
 ]
 },
 {
-"id": "skill-op7418-claude-to-im-skill-claude-to-im-skill",
+"id": "skill-dgiot-dgiot-skills-fde-ontology",
 "priority": 428,
+"category": "community",
+"type": "skill",
+"want": "fde-ontology",
+"feature": "dgiot/dgiot",
+"summary": "Open Source Industrial IoT Platform | 300+ protocols | 6-min deploy | Modbus OPC UA MQTT | 12K Stars",
+"trigger": "",
+"commands": [
+"npx skills add dgiot/dgiot@fde-ontology -g"
+],
+"install": "npx skills add dgiot/dgiot@fde-ontology -g",
+"stars": 4882,
+"repoUrl": "https://github.com/dgiot/dgiot",
+"aliases": [
+"fde-ontology",
+"dgiot",
+"fde-ontology",
+"skill",
+"スキル"
+]
+},
+{
+"id": "skill-dgiot-dgiot-skills",
+"priority": 429,
+"category": "community",
+"type": "skill",
+"want": "skills",
+"feature": "dgiot/dgiot",
+"summary": "Open Source Industrial IoT Platform | 300+ protocols | 6-min deploy | Modbus OPC UA MQTT | 12K Stars",
+"trigger": "",
+"commands": [
+"npx skills add dgiot/dgiot@skills -g"
+],
+"install": "npx skills add dgiot/dgiot@skills -g",
+"stars": 4882,
+"repoUrl": "https://github.com/dgiot/dgiot",
+"aliases": [
+"skills",
+"dgiot",
+"skills",
+"skill",
+"スキル"
+]
+},
+{
+"id": "skill-op7418-claude-to-im-skill-claude-to-im-skill",
+"priority": 430,
 "category": "community",
 "type": "skill",
 "want": "Claude Codeのセッションをスマホから使いたい",
@@ -669,8 +715,192 @@ window.CCF_SKILLS = [
 ]
 },
 {
+"id": "skill-stellarlinkco-myclaude-skills-browser",
+"priority": 431,
+"category": "community",
+"type": "skill",
+"want": "Chromeをブラウザ自動操作したい",
+"feature": "stellarlinkco/myclaude",
+"summary": "Chrome DevTools Protocol でChromeを操作し、ページ遷移・JS実行・スクショ・DOM要素選択まで行う。MCP不要。",
+"trigger": "リモートデバッグ付きChromeの起動・ページ遷移・ブラウザ内JS実行・スクショ・DOM要素の選択をするとき。",
+"commands": [
+"npx skills add stellarlinkco/myclaude@browser -g"
+],
+"install": "npx skills add stellarlinkco/myclaude@browser -g",
+"stars": 2753,
+"repoUrl": "https://github.com/stellarlinkco/myclaude",
+"aliases": [
+"browser",
+"stellarlinkco",
+"browser",
+"skill",
+"スキル"
+]
+},
+{
+"id": "skill-stellarlinkco-myclaude-skills-codeagent",
+"priority": 432,
+"category": "community",
+"type": "skill",
+"want": "複数のAIバックエンドにコード作業を投げたい",
+"feature": "stellarlinkco/myclaude",
+"summary": "codeagent-wrapper で Codex・Claude・Gemini・OpenCode にコード作業を投げ、並列実行と worktree 分離を行う。",
+"trigger": "",
+"commands": [
+"npx skills add stellarlinkco/myclaude@codeagent -g"
+],
+"install": "npx skills add stellarlinkco/myclaude@codeagent -g",
+"stars": 2753,
+"repoUrl": "https://github.com/stellarlinkco/myclaude",
+"aliases": [
+"codeagent",
+"stellarlinkco",
+"codeagent",
+"skill",
+"スキル"
+]
+},
+{
+"id": "skill-stellarlinkco-myclaude-skills-dev",
+"priority": 433,
+"category": "community",
+"type": "skill",
+"want": "要件定義から実装まで一気通貫で開発したい",
+"feature": "stellarlinkco/myclaude",
+"summary": "要件のすり合わせ・バックエンド選定・codeagent の並列実行までを回し、テストカバレッジ90%を必須とする軽量な開発フロー。",
+"trigger": "",
+"commands": [
+"npx skills add stellarlinkco/myclaude@dev -g"
+],
+"install": "npx skills add stellarlinkco/myclaude@dev -g",
+"stars": 2753,
+"repoUrl": "https://github.com/stellarlinkco/myclaude",
+"aliases": [
+"dev",
+"stellarlinkco",
+"dev",
+"skill",
+"スキル"
+]
+},
+{
+"id": "skill-stellarlinkco-myclaude-skills-do",
+"priority": 434,
+"category": "community",
+"type": "skill",
+"want": "コードベースを理解しながら機能開発を進めたい",
+"feature": "stellarlinkco/myclaude",
+"summary": "理解・確認・設計・実装・完了の5フェーズで、複数エージェントを codeagent-wrapper で並列に動かして機能を作る。",
+"trigger": "/do コマンドで、コードベースを踏まえた構造的な機能開発をするとき。",
+"commands": [
+"npx skills add stellarlinkco/myclaude@do -g"
+],
+"install": "npx skills add stellarlinkco/myclaude@do -g",
+"stars": 2753,
+"repoUrl": "https://github.com/stellarlinkco/myclaude",
+"aliases": [
+"do",
+"stellarlinkco",
+"do",
+"skill",
+"スキル"
+]
+},
+{
+"id": "skill-stellarlinkco-myclaude-skills-harness",
+"priority": 435,
+"category": "community",
+"type": "skill",
+"want": "複数セッションにまたがる長時間のエージェント作業を続けたい",
+"feature": "stellarlinkco/myclaude",
+"summary": "進捗のチェックポイント・失敗からの復旧・タスク依存の管理を備え、コンテキストをまたぐ長時間のエージェント作業を支える。",
+"trigger": "/harness コマンドで、進捗の保存・中断からの再開・失敗からの復旧が要る長時間タスクを扱うとき。",
+"commands": [
+"npx skills add stellarlinkco/myclaude@harness -g"
+],
+"install": "npx skills add stellarlinkco/myclaude@harness -g",
+"stars": 2753,
+"repoUrl": "https://github.com/stellarlinkco/myclaude",
+"aliases": [
+"harness",
+"stellarlinkco",
+"harness",
+"skill",
+"スキル"
+]
+},
+{
+"id": "skill-stellarlinkco-myclaude-skills-omo",
+"priority": 436,
+"category": "community",
+"type": "skill",
+"want": "複数エージェントでコード調査から修正まで進めたい",
+"feature": "stellarlinkco/myclaude",
+"summary": "コード分析・バグ調査・修正計画・実装を、タスクの種類とリスクに応じた最小構成のエージェントで進める。",
+"trigger": "/omo で、コード分析・バグ調査・修正計画・実装を複数エージェントに割り振るとき。",
+"commands": [
+"npx skills add stellarlinkco/myclaude@omo -g"
+],
+"install": "npx skills add stellarlinkco/myclaude@omo -g",
+"stars": 2753,
+"repoUrl": "https://github.com/stellarlinkco/myclaude",
+"aliases": [
+"omo",
+"stellarlinkco",
+"omo",
+"skill",
+"スキル"
+]
+},
+{
+"id": "skill-stellarlinkco-myclaude-skills-product-requirements",
+"priority": 437,
+"category": "community",
+"type": "skill",
+"want": "要件を整理してPRDを作りたい",
+"feature": "stellarlinkco/myclaude",
+"summary": "プロダクトオーナー役として対話しながら要件を集めて分析し、PRDを作る。品質スコアで抜けを詰める。",
+"trigger": "プロダクト要件の整理・機能仕様・PRD作成を求められたとき。",
+"commands": [
+"npx skills add stellarlinkco/myclaude@product-requirements -g"
+],
+"install": "npx skills add stellarlinkco/myclaude@product-requirements -g",
+"stars": 2753,
+"repoUrl": "https://github.com/stellarlinkco/myclaude",
+"aliases": [
+"product-requirements",
+"stellarlinkco",
+"product-requirements",
+"skill",
+"スキル"
+]
+},
+{
+"id": "skill-stellarlinkco-myclaude-skills-prototype-prompt-generator",
+"priority": 438,
+"category": "community",
+"type": "skill",
+"want": "UI/UXプロトタイプ用のプロンプトを作りたい",
+"feature": "stellarlinkco/myclaude",
+"summary": "UI/UXプロトタイプを作るための構造化プロンプトを生成する。iOS・Material・Ant Design Mobile 等に対応。",
+"trigger": "「プロトタイプ用プロンプトを作る」「モバイルアプリを設計」「UI仕様を生成」等を求められたとき。",
+"commands": [
+"npx skills add stellarlinkco/myclaude@prototype-prompt-generator -g"
+],
+"install": "npx skills add stellarlinkco/myclaude@prototype-prompt-generator -g",
+"stars": 2753,
+"repoUrl": "https://github.com/stellarlinkco/myclaude",
+"aliases": [
+"prototype-prompt-generator",
+"stellarlinkco",
+"prototype-prompt-generator",
+"skill",
+"スキル"
+]
+},
+{
 "id": "skill-butterbase-ai-butterbase-butterbase",
-"priority": 429,
+"priority": 439,
 "category": "community",
 "type": "skill",
 "want": "MCP付きのオープンソースBaaSを使いたい",
@@ -681,7 +911,7 @@ window.CCF_SKILLS = [
 "npx skills add butterbase-ai/butterbase -g"
 ],
 "install": "npx skills add butterbase-ai/butterbase -g",
-"stars": 2704,
+"stars": 2707,
 "repoUrl": "https://github.com/butterbase-ai/butterbase",
 "aliases": [
 "butterbase",
@@ -693,7 +923,7 @@ window.CCF_SKILLS = [
 },
 {
 "id": "skill-kokiainet-anti-distill-anti-distill",
-"priority": 430,
+"priority": 440,
 "category": "community",
 "type": "skill",
 "want": "anti-distill",
@@ -704,7 +934,7 @@ window.CCF_SKILLS = [
 "npx skills add kokiainet/anti-distill -g"
 ],
 "install": "npx skills add kokiainet/anti-distill -g",
-"stars": 2496,
+"stars": 2498,
 "repoUrl": "https://github.com/kokiainet/anti-distill",
 "aliases": [
 "anti-distill",
@@ -715,31 +945,31 @@ window.CCF_SKILLS = [
 ]
 },
 {
-"id": "skill-liangdabiao-ecom-details-image-ecom-details-image",
-"priority": 431,
+"id": "skill-upstash-ratelimit-js-skills",
+"priority": 441,
 "category": "community",
 "type": "skill",
-"want": "ecom-details-image",
-"feature": "liangdabiao/ecom-details-image",
-"summary": "Create visual concepts, image-generation prompts, and optional AI-generated images for product hero images, marketing creatives, social posts, ads, ecommerce PDP visuals, and general visual design tasks.",
-"trigger": "Use when the user asks for visual strategy, image prompt writing, product/marketing image direction, or direct text-to-image generation. In Codex environments use the built-in imagegen tool; elsewhere use the bundled script, which prefers the dreamina-canvas CLI (Seedream 5.5) and falls back to the apiz CLI.",
+"want": "Upstashでレート制限を実装したい",
+"feature": "upstash/ratelimit-js",
+"summary": "Redis Rate Limit の TypeScript SDK について、セットアップ手順・基本の使い方・応用ドキュメントへの案内をまとめる。",
+"trigger": "",
 "commands": [
-"npx skills add liangdabiao/ecom-details-image -g"
+"npx skills add upstash/ratelimit-js -g"
 ],
-"install": "npx skills add liangdabiao/ecom-details-image -g",
-"stars": 2146,
-"repoUrl": "https://github.com/liangdabiao/ecom-details-image",
+"install": "npx skills add upstash/ratelimit-js -g",
+"stars": 2057,
+"repoUrl": "https://github.com/upstash/ratelimit-js",
 "aliases": [
-"ecom-details-image",
-"liangdabiao",
-"ecom-details-image",
+"skills",
+"upstash",
+"upstash-ratelimit-ts",
 "skill",
 "スキル"
 ]
 },
 {
 "id": "skill-adamlyttleapps-claude-skill-aso-appstore-screenshots-claude-skill-aso-appstore-screenshots",
-"priority": 432,
+"priority": 442,
 "category": "community",
 "type": "skill",
 "want": "aso-appstore-screenshots",
@@ -750,7 +980,7 @@ window.CCF_SKILLS = [
 "npx skills add adamlyttleapps/claude-skill-aso-appstore-screenshots -g"
 ],
 "install": "npx skills add adamlyttleapps/claude-skill-aso-appstore-screenshots -g",
-"stars": 1869,
+"stars": 1880,
 "repoUrl": "https://github.com/adamlyttleapps/claude-skill-aso-appstore-screenshots",
 "aliases": [
 "claude-skill-aso-appstore-screenshots",
@@ -761,8 +991,261 @@ window.CCF_SKILLS = [
 ]
 },
 {
+"id": "skill-langchat-langchat-skills",
+"priority": 443,
+"category": "community",
+"type": "skill",
+"want": "vben",
+"feature": "LangChat/langchat",
+"summary": "Vben Admin 5.0 前端框架开发技能。用于开发基于 Vue3、Vite、TypeScript 的中后台管理系统。",
+"trigger": "",
+"commands": [
+"npx skills add LangChat/langchat -g"
+],
+"install": "npx skills add LangChat/langchat -g",
+"stars": 1392,
+"repoUrl": "https://github.com/LangChat/langchat",
+"aliases": [
+"skills",
+"LangChat",
+"vben",
+"skill",
+"スキル"
+]
+},
+{
+"id": "skill-itsmostafa-aws-agent-skills-skills-api-gateway",
+"priority": 444,
+"category": "community",
+"type": "skill",
+"want": "api-gateway",
+"feature": "itsmostafa/aws-agent-skills",
+"summary": "AWS API Gateway for REST and HTTP API management.",
+"trigger": "Use when creating APIs, configuring integrations, setting up authorization, managing stages, implementing rate limiting, or troubleshooting API issues.",
+"commands": [
+"npx skills add itsmostafa/aws-agent-skills@api-gateway -g"
+],
+"install": "npx skills add itsmostafa/aws-agent-skills@api-gateway -g",
+"stars": 1175,
+"repoUrl": "https://github.com/itsmostafa/aws-agent-skills",
+"aliases": [
+"api-gateway",
+"itsmostafa",
+"api-gateway",
+"skill",
+"スキル"
+]
+},
+{
+"id": "skill-itsmostafa-aws-agent-skills-skills-bedrock",
+"priority": 445,
+"category": "community",
+"type": "skill",
+"want": "bedrock",
+"feature": "itsmostafa/aws-agent-skills",
+"summary": "AWS Bedrock foundation models for generative AI.",
+"trigger": "Use when invoking foundation models, building AI applications, creating embeddings, configuring model access, or implementing RAG patterns.",
+"commands": [
+"npx skills add itsmostafa/aws-agent-skills@bedrock -g"
+],
+"install": "npx skills add itsmostafa/aws-agent-skills@bedrock -g",
+"stars": 1175,
+"repoUrl": "https://github.com/itsmostafa/aws-agent-skills",
+"aliases": [
+"bedrock",
+"itsmostafa",
+"bedrock",
+"skill",
+"スキル"
+]
+},
+{
+"id": "skill-itsmostafa-aws-agent-skills-skills-cloudformation",
+"priority": 446,
+"category": "community",
+"type": "skill",
+"want": "cloudformation",
+"feature": "itsmostafa/aws-agent-skills",
+"summary": "AWS CloudFormation infrastructure as code for stack management.",
+"trigger": "Use when writing templates, deploying stacks, managing drift, troubleshooting deployments, or organizing infrastructure with nested stacks.",
+"commands": [
+"npx skills add itsmostafa/aws-agent-skills@cloudformation -g"
+],
+"install": "npx skills add itsmostafa/aws-agent-skills@cloudformation -g",
+"stars": 1175,
+"repoUrl": "https://github.com/itsmostafa/aws-agent-skills",
+"aliases": [
+"cloudformation",
+"itsmostafa",
+"cloudformation",
+"skill",
+"スキル"
+]
+},
+{
+"id": "skill-itsmostafa-aws-agent-skills-skills-cloudwatch",
+"priority": 447,
+"category": "community",
+"type": "skill",
+"want": "cloudwatch",
+"feature": "itsmostafa/aws-agent-skills",
+"summary": "AWS CloudWatch monitoring for logs, metrics, alarms, and dashboards.",
+"trigger": "Use when setting up monitoring, creating alarms, querying logs with Insights, configuring metric filters, building dashboards, or troubleshooting application issues.",
+"commands": [
+"npx skills add itsmostafa/aws-agent-skills@cloudwatch -g"
+],
+"install": "npx skills add itsmostafa/aws-agent-skills@cloudwatch -g",
+"stars": 1175,
+"repoUrl": "https://github.com/itsmostafa/aws-agent-skills",
+"aliases": [
+"cloudwatch",
+"itsmostafa",
+"cloudwatch",
+"skill",
+"スキル"
+]
+},
+{
+"id": "skill-itsmostafa-aws-agent-skills-skills-cognito",
+"priority": 448,
+"category": "community",
+"type": "skill",
+"want": "cognito",
+"feature": "itsmostafa/aws-agent-skills",
+"summary": "AWS Cognito user authentication and authorization service.",
+"trigger": "Use when setting up user pools, configuring identity pools, implementing OAuth flows, managing user attributes, or integrating with social identity providers.",
+"commands": [
+"npx skills add itsmostafa/aws-agent-skills@cognito -g"
+],
+"install": "npx skills add itsmostafa/aws-agent-skills@cognito -g",
+"stars": 1175,
+"repoUrl": "https://github.com/itsmostafa/aws-agent-skills",
+"aliases": [
+"cognito",
+"itsmostafa",
+"cognito",
+"skill",
+"スキル"
+]
+},
+{
+"id": "skill-itsmostafa-aws-agent-skills-skills-dynamodb",
+"priority": 449,
+"category": "community",
+"type": "skill",
+"want": "dynamodb",
+"feature": "itsmostafa/aws-agent-skills",
+"summary": "AWS DynamoDB NoSQL database for scalable data storage.",
+"trigger": "Use when designing table schemas, writing queries, configuring indexes, managing capacity, implementing single-table design, or troubleshooting performance issues.",
+"commands": [
+"npx skills add itsmostafa/aws-agent-skills@dynamodb -g"
+],
+"install": "npx skills add itsmostafa/aws-agent-skills@dynamodb -g",
+"stars": 1175,
+"repoUrl": "https://github.com/itsmostafa/aws-agent-skills",
+"aliases": [
+"dynamodb",
+"itsmostafa",
+"dynamodb",
+"skill",
+"スキル"
+]
+},
+{
+"id": "skill-itsmostafa-aws-agent-skills-skills-ec2",
+"priority": 450,
+"category": "community",
+"type": "skill",
+"want": "ec2",
+"feature": "itsmostafa/aws-agent-skills",
+"summary": "AWS EC2 virtual machine management — instances, security groups, key pairs, AMIs, EBS volumes, Auto Scaling Groups, Spot Instances, Session Manager, placement groups, and instance lifecycle automation.\nTrigger on ANY of these, even when EC2 isn't named explicitly: - Launching or provisioning: \"spin up a server\", \"create a VM\", \"new instance\", \"run-instances\", mention of instance types (t3, m5, c5, r6, g5, p4d, t4g, c7g, etc.) - SSH / connectivity problems: \"connection refused\", \"connection timed out\", \"permission denied publickey\", \"can't connect to my instance\", \"SSH not working\" - Instance management: resize, stop, start, terminate, reboot, change instance type - Cost optimization: stop dev instances overnight, save money on EC2, spot vs on-demand, reserved instances - Auto Scaling: ASG, launch template, mixed instances policy, scale to zero, scheduled scaling - Spot Instances: spot fleet, spot interruption, capacity-optimized, price-capacity-optimized - AMIs and backups: create image, custom AMI, EBS snapshot, DLM lifecycle policy, copy AMI - Monitoring: EC2 CPU utilization, CloudWatch metrics for instance, instance status checks, console output - Access methods: Session Manager, EC2 Instance Connect, bastion host, port forwarding - Security: IMDSv2, instance metadata, IAM role on instance, security group rules - User data and bootstrap scripts, cloud-init",
+"trigger": "",
+"commands": [
+"npx skills add itsmostafa/aws-agent-skills@ec2 -g"
+],
+"install": "npx skills add itsmostafa/aws-agent-skills@ec2 -g",
+"stars": 1175,
+"repoUrl": "https://github.com/itsmostafa/aws-agent-skills",
+"aliases": [
+"ec2",
+"itsmostafa",
+"ec2",
+"skill",
+"スキル"
+]
+},
+{
+"id": "skill-itsmostafa-aws-agent-skills-skills-ecs",
+"priority": 451,
+"category": "community",
+"type": "skill",
+"want": "ecs",
+"feature": "itsmostafa/aws-agent-skills",
+"summary": "AWS ECS container orchestration for running Docker containers.",
+"trigger": "Use when deploying containerized applications, configuring task definitions, setting up services, managing clusters, or troubleshooting container issues.",
+"commands": [
+"npx skills add itsmostafa/aws-agent-skills@ecs -g"
+],
+"install": "npx skills add itsmostafa/aws-agent-skills@ecs -g",
+"stars": 1175,
+"repoUrl": "https://github.com/itsmostafa/aws-agent-skills",
+"aliases": [
+"ecs",
+"itsmostafa",
+"ecs",
+"skill",
+"スキル"
+]
+},
+{
+"id": "skill-do1e-mijia-api-skills",
+"priority": 452,
+"category": "community",
+"type": "skill",
+"want": "mijia-api",
+"feature": "Do1e/mijia-api",
+"summary": "通过 `uvx mijiaAPI` CLI 控制米家智能设备。适用于：列出米家设备/家庭/场景/耗材、\n获取或设置设备属性、执行设备动作、查询统计数据、运行场景、通过小爱音箱执行自然语言命令或播放文本。\n触发词包括\"控制米家设备\"、\"米家\"、\"mijia\"、\"列出设备\"、\"设置亮度\"、\"打开灯\"、\n\"执行动作\"、\"统计数据\"、\"耗电量\"、\"运行场景\"、\"小爱音箱\"、\"耗材\"、\"场景\"。",
+"trigger": "",
+"commands": [
+"npx skills add Do1e/mijia-api -g"
+],
+"install": "npx skills add Do1e/mijia-api -g",
+"stars": 1078,
+"repoUrl": "https://github.com/Do1e/mijia-api",
+"aliases": [
+"skills",
+"Do1e",
+"mijia-api",
+"skill",
+"スキル"
+]
+},
+{
+"id": "skill-upstash-redis-js-skills",
+"priority": 453,
+"category": "community",
+"type": "skill",
+"want": "redis-js",
+"feature": "upstash/redis-js",
+"summary": "Work with the Upstash Redis JavaScript/TypeScript SDK for serverless Redis operations. Use for caching, session storage, rate limiting, leaderboards, full-text search (querying, filtering, aggregating with @upstash/redis search extension), and all Redis data structures. Supports automatic serialization/deserialization of JavaScript types. Search also available via @upstash/search-redis and @upstash/search-ioredis adapters for TCP clients.",
+"trigger": "",
+"commands": [
+"npx skills add upstash/redis-js -g"
+],
+"install": "npx skills add upstash/redis-js -g",
+"stars": 988,
+"repoUrl": "https://github.com/upstash/redis-js",
+"aliases": [
+"skills",
+"upstash",
+"redis-js",
+"skill",
+"スキル"
+]
+},
+{
 "id": "skill-shadcnspace-shadcnspace-.agents-skills-shadcnspace",
-"priority": 433,
+"priority": 454,
 "category": "community",
 "type": "skill",
 "want": "shadcnspace",
@@ -773,7 +1256,7 @@ window.CCF_SKILLS = [
 "npx skills add shadcnspace/shadcnspace@shadcnspace -g"
 ],
 "install": "npx skills add shadcnspace/shadcnspace@shadcnspace -g",
-"stars": 917,
+"stars": 935,
 "repoUrl": "https://github.com/shadcnspace/shadcnspace",
 "aliases": [
 "shadcnspace",
@@ -785,7 +1268,7 @@ window.CCF_SKILLS = [
 },
 {
 "id": "skill-shadcnspace-shadcnspace-shadcnspace",
-"priority": 434,
+"priority": 455,
 "category": "community",
 "type": "skill",
 "want": "shadcnspace",
@@ -796,7 +1279,7 @@ window.CCF_SKILLS = [
 "npx skills add shadcnspace/shadcnspace@shadcnspace -g"
 ],
 "install": "npx skills add shadcnspace/shadcnspace@shadcnspace -g",
-"stars": 917,
+"stars": 935,
 "repoUrl": "https://github.com/shadcnspace/shadcnspace",
 "aliases": [
 "shadcnspace",
@@ -808,7 +1291,7 @@ window.CCF_SKILLS = [
 },
 {
 "id": "skill-shadcnspace-shadcnspace-public",
-"priority": 435,
+"priority": 456,
 "category": "community",
 "type": "skill",
 "want": "shadcnspace",
@@ -819,7 +1302,7 @@ window.CCF_SKILLS = [
 "npx skills add shadcnspace/shadcnspace@public -g"
 ],
 "install": "npx skills add shadcnspace/shadcnspace@public -g",
-"stars": 917,
+"stars": 935,
 "repoUrl": "https://github.com/shadcnspace/shadcnspace",
 "aliases": [
 "public",
@@ -831,7 +1314,7 @@ window.CCF_SKILLS = [
 },
 {
 "id": "skill-shadcnspace-shadcnspace-skills-shadcnspace",
-"priority": 436,
+"priority": 457,
 "category": "community",
 "type": "skill",
 "want": "shadcnspace",
@@ -842,7 +1325,7 @@ window.CCF_SKILLS = [
 "npx skills add shadcnspace/shadcnspace@shadcnspace -g"
 ],
 "install": "npx skills add shadcnspace/shadcnspace@shadcnspace -g",
-"stars": 917,
+"stars": 935,
 "repoUrl": "https://github.com/shadcnspace/shadcnspace",
 "aliases": [
 "shadcnspace",
@@ -853,31 +1336,31 @@ window.CCF_SKILLS = [
 ]
 },
 {
-"id": "skill-denissergeevitch-repo-task-proof-loop-repo-task-proof-loop",
-"priority": 437,
+"id": "skill-yusukebe-ax-skills-ax",
+"priority": 458,
 "category": "community",
 "type": "skill",
-"want": "repo-task-proof-loop",
-"feature": "DenisSergeevitch/repo-task-proof-loop",
-"summary": "Repo-local workflow skill for large coding tasks. Initializes .agent/tasks/TASK_ID artifacts, installs project-scoped Codex and Claude subagents, updates AGENTS.md plus the repo's Claude guide file with the workflow, and runs a spec-freeze → build → evidence → verify → fix loop with fresh-session verification.",
+"want": "ax",
+"feature": "yusukebe/ax",
+"summary": "Use the ax CLI instead of curl + throwaway parsing scripts whenever you fetch a URL, explore an unknown web page, or extract structured data from HTML. Trigger whenever you are about to write an inline script (python3 heredoc, node -e, regex over HTML) or a bare curl for one-off web fetching, scraping, or page exploration.",
 "trigger": "",
 "commands": [
-"npx skills add DenisSergeevitch/repo-task-proof-loop -g"
+"npx skills add yusukebe/ax -g"
 ],
-"install": "npx skills add DenisSergeevitch/repo-task-proof-loop -g",
-"stars": 726,
-"repoUrl": "https://github.com/DenisSergeevitch/repo-task-proof-loop",
+"install": "npx skills add yusukebe/ax -g",
+"stars": 744,
+"repoUrl": "https://github.com/yusukebe/ax",
 "aliases": [
-"repo-task-proof-loop",
-"DenisSergeevitch",
-"repo-task-proof-loop",
+"ax",
+"yusukebe",
+"ax",
 "skill",
 "スキル"
 ]
 },
 {
 "id": "skill-op7418-document-illustrator-skill-document-illustrator-skill",
-"priority": 438,
+"priority": 459,
 "category": "community",
 "type": "skill",
 "want": "document-illustrator",
@@ -899,8 +1382,31 @@ window.CCF_SKILLS = [
 ]
 },
 {
+"id": "skill-ahmadawais-ramadan-cli-skills",
+"priority": 460,
+"category": "community",
+"type": "skill",
+"want": "skills",
+"feature": "ahmadawais/ramadan-cli",
+"summary": "CLI to check Sehar and Iftar times in Ramadan anywhere in the world.",
+"trigger": "",
+"commands": [
+"npx skills add ahmadawais/ramadan-cli -g"
+],
+"install": "npx skills add ahmadawais/ramadan-cli -g",
+"stars": 604,
+"repoUrl": "https://github.com/ahmadawais/ramadan-cli",
+"aliases": [
+"skills",
+"ahmadawais",
+"skills",
+"skill",
+"スキル"
+]
+},
+{
 "id": "skill-butterbase-ai-butterbase-skills-skills-agents",
-"priority": 439,
+"priority": 461,
 "category": "community",
 "type": "skill",
 "want": "agents",
@@ -923,7 +1429,7 @@ window.CCF_SKILLS = [
 },
 {
 "id": "skill-butterbase-ai-butterbase-skills-skills-ai",
-"priority": 440,
+"priority": 462,
 "category": "community",
 "type": "skill",
 "want": "ai",
@@ -946,7 +1452,7 @@ window.CCF_SKILLS = [
 },
 {
 "id": "skill-butterbase-ai-butterbase-skills-skills-auth-setup",
-"priority": 441,
+"priority": 463,
 "category": "community",
 "type": "skill",
 "want": "auth-setup",
@@ -969,7 +1475,7 @@ window.CCF_SKILLS = [
 },
 {
 "id": "skill-butterbase-ai-butterbase-skills-skills-build-app",
-"priority": 442,
+"priority": 464,
 "category": "community",
 "type": "skill",
 "want": "build-app",
@@ -992,7 +1498,7 @@ window.CCF_SKILLS = [
 },
 {
 "id": "skill-butterbase-ai-butterbase-skills-butterbase-skills",
-"priority": 443,
+"priority": 465,
 "category": "community",
 "type": "skill",
 "want": "butterbase-skills",
@@ -1015,7 +1521,7 @@ window.CCF_SKILLS = [
 },
 {
 "id": "skill-butterbase-ai-butterbase-skills-skills-contributing",
-"priority": 444,
+"priority": 466,
 "category": "community",
 "type": "skill",
 "want": "contributing",
@@ -1038,7 +1544,7 @@ window.CCF_SKILLS = [
 },
 {
 "id": "skill-butterbase-ai-butterbase-skills-skills-debug-rls",
-"priority": 445,
+"priority": 467,
 "category": "community",
 "type": "skill",
 "want": "debug-rls",
@@ -1061,7 +1567,7 @@ window.CCF_SKILLS = [
 },
 {
 "id": "skill-butterbase-ai-butterbase-skills-skills-deploy-frontend",
-"priority": 446,
+"priority": 468,
 "category": "community",
 "type": "skill",
 "want": "deploy-frontend",
@@ -1084,7 +1590,7 @@ window.CCF_SKILLS = [
 },
 {
 "id": "skill-thereddeveloper-ply-engine-ply-engine",
-"priority": 447,
+"priority": 469,
 "category": "community",
 "type": "skill",
 "want": "ply-engine",
@@ -1095,7 +1601,7 @@ window.CCF_SKILLS = [
 "npx skills add TheRedDeveloper/ply-engine -g"
 ],
 "install": "npx skills add TheRedDeveloper/ply-engine -g",
-"stars": 522,
+"stars": 523,
 "repoUrl": "https://github.com/TheRedDeveloper/ply-engine",
 "aliases": [
 "ply-engine",
@@ -1107,7 +1613,7 @@ window.CCF_SKILLS = [
 },
 {
 "id": "skill-browser-use-browser-harness-js-browser-harness-js",
-"priority": 448,
+"priority": 470,
 "category": "community",
 "type": "skill",
 "want": "cdp",
@@ -1118,7 +1624,7 @@ window.CCF_SKILLS = [
 "npx skills add browser-use/browser-harness-js -g"
 ],
 "install": "npx skills add browser-use/browser-harness-js -g",
-"stars": 512,
+"stars": 514,
 "repoUrl": "https://github.com/browser-use/browser-harness-js",
 "aliases": [
 "browser-harness-js",
@@ -1129,8 +1635,77 @@ window.CCF_SKILLS = [
 ]
 },
 {
+"id": "skill-w3c-web-performance-skills",
+"priority": 471,
+"category": "community",
+"type": "skill",
+"want": "bikeshed-conversion",
+"feature": "w3c/web-performance",
+"summary": "Guidelines for converting W3C specs to Bikeshed format. Covers anchor ID preservation, dfn handling, and common pitfalls. Read this before any Bikeshed conversion or migration work.",
+"trigger": "",
+"commands": [
+"npx skills add w3c/web-performance@skills -g"
+],
+"install": "npx skills add w3c/web-performance@skills -g",
+"stars": 432,
+"repoUrl": "https://github.com/w3c/web-performance",
+"aliases": [
+"skills",
+"w3c",
+"bikeshed-conversion",
+"skill",
+"スキル"
+]
+},
+{
+"id": "skill-w3c-web-performance-skills-bikeshed-conversion",
+"priority": 472,
+"category": "community",
+"type": "skill",
+"want": "bikeshed-conversion",
+"feature": "w3c/web-performance",
+"summary": "Convert a W3C spec from ReSpec (index.html) to Bikeshed (index.bs), keeping its anchors and exported terms stable",
+"trigger": "",
+"commands": [
+"npx skills add w3c/web-performance@bikeshed-conversion -g"
+],
+"install": "npx skills add w3c/web-performance@bikeshed-conversion -g",
+"stars": 432,
+"repoUrl": "https://github.com/w3c/web-performance",
+"aliases": [
+"bikeshed-conversion",
+"w3c",
+"bikeshed-conversion",
+"skill",
+"スキル"
+]
+},
+{
+"id": "skill-w3c-web-performance-skills-publish-wg-minutes",
+"priority": 473,
+"category": "community",
+"type": "skill",
+"want": "publish-wg-minutes",
+"feature": "w3c/web-performance",
+"summary": "Process and publish WebPerfWG meeting minutes from Google Docs zip exports. Read this before handling any WebPerfWG meeting minute zip files.",
+"trigger": "",
+"commands": [
+"npx skills add w3c/web-performance@publish-wg-minutes -g"
+],
+"install": "npx skills add w3c/web-performance@publish-wg-minutes -g",
+"stars": 432,
+"repoUrl": "https://github.com/w3c/web-performance",
+"aliases": [
+"publish-wg-minutes",
+"w3c",
+"publish-wg-minutes",
+"skill",
+"スキル"
+]
+},
+{
 "id": "skill-likaku-mck-ppt-design-skill-mck-ppt-design-skill",
-"priority": 449,
+"priority": 474,
 "category": "community",
 "type": "skill",
 "want": "mck-ppt-design",
@@ -1141,7 +1716,7 @@ window.CCF_SKILLS = [
 "npx skills add likaku/Mck-ppt-design-skill -g"
 ],
 "install": "npx skills add likaku/Mck-ppt-design-skill -g",
-"stars": 380,
+"stars": 385,
 "repoUrl": "https://github.com/likaku/Mck-ppt-design-skill",
 "aliases": [
 "Mck-ppt-design-skill",
@@ -1153,7 +1728,7 @@ window.CCF_SKILLS = [
 },
 {
 "id": "skill-microprediction-precise-.claude-skills-assess-covariance-method",
-"priority": 450,
+"priority": 475,
 "category": "community",
 "type": "skill",
 "want": "assess-covariance-method",
@@ -1176,7 +1751,7 @@ window.CCF_SKILLS = [
 },
 {
 "id": "skill-microprediction-precise-.claude-skills-choose-covariance-estimator",
-"priority": 451,
+"priority": 476,
 "category": "community",
 "type": "skill",
 "want": "choose-covariance-estimator",
@@ -1199,7 +1774,7 @@ window.CCF_SKILLS = [
 },
 {
 "id": "skill-microprediction-precise-.claude-skills-estimate-online-covariance",
-"priority": 452,
+"priority": 477,
 "category": "community",
 "type": "skill",
 "want": "estimate-online-covariance",
@@ -1222,7 +1797,7 @@ window.CCF_SKILLS = [
 },
 {
 "id": "skill-microprediction-precise-.claude-skills-keyed-dynamic-universe",
-"priority": 453,
+"priority": 478,
 "category": "community",
 "type": "skill",
 "want": "keyed-dynamic-universe",
@@ -1245,7 +1820,7 @@ window.CCF_SKILLS = [
 },
 {
 "id": "skill-microprediction-precise-precise",
-"priority": 454,
+"priority": 479,
 "category": "community",
 "type": "skill",
 "want": "precise",
@@ -1268,7 +1843,7 @@ window.CCF_SKILLS = [
 },
 {
 "id": "skill-microprediction-precise-.claude-skills-score-covariance-estimate",
-"priority": 455,
+"priority": 480,
 "category": "community",
 "type": "skill",
 "want": "score-covariance-estimate",
@@ -1290,8 +1865,261 @@ window.CCF_SKILLS = [
 ]
 },
 {
+"id": "skill-sigcli-sigcli-skills-bilibili",
+"priority": 481,
+"category": "community",
+"type": "skill",
+"want": "bilibili",
+"feature": "sigcli/sigcli",
+"summary": "Interact with Bilibili (B站) — browse trending videos, view video details, read comments, search videos and users, view user profiles, like, coin, and favorite videos. Use this skill whenever the user mentions Bilibili, B站, wants to browse Bilibili content, search Bilibili videos, read Bilibili comments, look up Bilibili users, or interact with Bilibili content. Also trigger when the user pastes a Bilibili URL (e.g. bilibili.com/video/BV...) or mentions a BV ID.",
+"trigger": "",
+"commands": [
+"npx skills add sigcli/sigcli@bilibili -g"
+],
+"install": "npx skills add sigcli/sigcli@bilibili -g",
+"stars": 293,
+"repoUrl": "https://github.com/sigcli/sigcli",
+"aliases": [
+"bilibili",
+"sigcli",
+"bilibili",
+"skill",
+"スキル"
+]
+},
+{
+"id": "skill-sigcli-sigcli-skills-douyin",
+"priority": 482,
+"category": "community",
+"type": "skill",
+"want": "douyin",
+"feature": "sigcli/sigcli",
+"summary": "Provide authenticated cookies for Douyin (抖音/TikTok China) — two providers: douyin (www.douyin.com for scraping) and douyin-live (live.douyin.com for livestream). Use this skill whenever the user needs Douyin cookies for scraping tools like DouYin_Spider, or needs to authenticate with Douyin services. Trigger when the user mentions 抖音, Douyin, TikTok China, douyin cookies, or wants to use tools that require Douyin login cookies.",
+"trigger": "",
+"commands": [
+"npx skills add sigcli/sigcli@douyin -g"
+],
+"install": "npx skills add sigcli/sigcli@douyin -g",
+"stars": 293,
+"repoUrl": "https://github.com/sigcli/sigcli",
+"aliases": [
+"douyin",
+"sigcli",
+"douyin",
+"skill",
+"スキル"
+]
+},
+{
+"id": "skill-sigcli-sigcli-skills-hackernews",
+"priority": 483,
+"category": "community",
+"type": "skill",
+"want": "hackernews",
+"feature": "sigcli/sigcli",
+"summary": "Interact with Hacker News (news.ycombinator.com) — browse top, new, and best stories, read item details and comment threads, look up user profiles, and search posts via Algolia. Use this skill whenever the user mentions Hacker News, HN, YCombinator news, ycombinator.com, news.ycombinator.com, wants to browse tech news, read HN discussions, search HN posts, or look up HN users. Also trigger when the user pastes an HN URL (e.g. news.ycombinator.com/item?id=12345). Keywords: Hacker News, HN, YC, ycombinator, tech news, Show HN, Ask HN, HN front page.",
+"trigger": "",
+"commands": [
+"npx skills add sigcli/sigcli@hackernews -g"
+],
+"install": "npx skills add sigcli/sigcli@hackernews -g",
+"stars": 293,
+"repoUrl": "https://github.com/sigcli/sigcli",
+"aliases": [
+"hackernews",
+"sigcli",
+"hackernews",
+"skill",
+"スキル"
+]
+},
+{
+"id": "skill-sigcli-sigcli-skills-linkedin",
+"priority": 484,
+"category": "community",
+"type": "skill",
+"want": "linkedin",
+"feature": "sigcli/sigcli",
+"summary": "Interact with LinkedIn — view your profile, browse other profiles, read the feed, search jobs/posts/people, get job details, create posts, like/unlike posts, comment, send connection requests, and follow/unfollow users. Use this skill whenever the user mentions LinkedIn, wants to search for jobs or people, read their LinkedIn feed, view a profile, get job details, create a post, like or comment on content, send a connection request, or follow someone. Also trigger when the user pastes a LinkedIn URL (e.g. linkedin.com/in/..., linkedin.com/jobs/view/...) or mentions LinkedIn networking.",
+"trigger": "",
+"commands": [
+"npx skills add sigcli/sigcli@linkedin -g"
+],
+"install": "npx skills add sigcli/sigcli@linkedin -g",
+"stars": 293,
+"repoUrl": "https://github.com/sigcli/sigcli",
+"aliases": [
+"linkedin",
+"sigcli",
+"linkedin",
+"skill",
+"スキル"
+]
+},
+{
+"id": "skill-sigcli-sigcli-skills-msteams",
+"priority": 485,
+"category": "community",
+"type": "skill",
+"want": "msteams",
+"feature": "sigcli/sigcli",
+"summary": "Interact with Microsoft Teams — send and read messages, search conversations, look up people, check calendar, get meeting transcripts, and manage chats. Use this skill whenever the user mentions Teams, MS Teams, Microsoft Teams, wants to send a message, read chat history, search conversations, look up a colleague, check their calendar, find meeting recordings or transcripts, see direct reports or manager, or do anything involving Teams communication. Also trigger when the user asks about scheduling, org chart, people search, or wants to message someone.",
+"trigger": "",
+"commands": [
+"npx skills add sigcli/sigcli@msteams -g"
+],
+"install": "npx skills add sigcli/sigcli@msteams -g",
+"stars": 293,
+"repoUrl": "https://github.com/sigcli/sigcli",
+"aliases": [
+"msteams",
+"sigcli",
+"msteams",
+"skill",
+"スキル"
+]
+},
+{
+"id": "skill-sigcli-sigcli-skills-outlook",
+"priority": 486,
+"category": "community",
+"type": "skill",
+"want": "outlook",
+"feature": "sigcli/sigcli",
+"summary": "Interact with Outlook email — read inbox, send emails, search messages, reply/forward, manage folders, download attachments. Use this skill whenever the user mentions email, Outlook, inbox, mail, send email, check email, unread messages, email search, attachments, reply to email, forward email, 邮件, 收件箱, or wants to read, send, search, reply to, forward, or manage emails.",
+"trigger": "",
+"commands": [
+"npx skills add sigcli/sigcli@outlook -g"
+],
+"install": "npx skills add sigcli/sigcli@outlook -g",
+"stars": 293,
+"repoUrl": "https://github.com/sigcli/sigcli",
+"aliases": [
+"outlook",
+"sigcli",
+"outlook",
+"skill",
+"スキル"
+]
+},
+{
+"id": "skill-sigcli-sigcli-skills-reddit",
+"priority": 487,
+"category": "community",
+"type": "skill",
+"want": "reddit",
+"feature": "sigcli/sigcli",
+"summary": "Interact with Reddit — browse subreddits, read posts and comments, search content, view user profiles, post comments, vote, save posts, subscribe to subreddits. Use this skill whenever the user mentions Reddit, r/, subreddit, wants to browse Reddit posts, read Reddit discussions, search Reddit, look up Reddit users, or interact with Reddit content. Also trigger when the user pastes a Reddit URL (e.g. reddit.com/r/programming/...) or mentions a subreddit name.",
+"trigger": "",
+"commands": [
+"npx skills add sigcli/sigcli@reddit -g"
+],
+"install": "npx skills add sigcli/sigcli@reddit -g",
+"stars": 293,
+"repoUrl": "https://github.com/sigcli/sigcli",
+"aliases": [
+"reddit",
+"sigcli",
+"reddit",
+"skill",
+"スキル"
+]
+},
+{
+"id": "skill-sigcli-sigcli-skills-sigcli",
+"priority": 488,
+"category": "community",
+"type": "skill",
+"want": "sigcli",
+"feature": "sigcli/sigcli",
+"summary": "Guide Claude to use SigCLI correctly — check auth, login, get credentials, configure providers, and onboard new websites. Trigger when using sig commands, editing ~/.sig/config.yaml, or needing authenticated API access.",
+"trigger": "",
+"commands": [
+"npx skills add sigcli/sigcli@sigcli -g"
+],
+"install": "npx skills add sigcli/sigcli@sigcli -g",
+"stars": 293,
+"repoUrl": "https://github.com/sigcli/sigcli",
+"aliases": [
+"sigcli",
+"sigcli",
+"sigcli",
+"skill",
+"スキル"
+]
+},
+{
+"id": "skill-sixian-li-knowledge-base-kit-skills-kb",
+"priority": 489,
+"category": "community",
+"type": "skill",
+"want": "kb",
+"feature": "Sixian-Li/knowledge-base-kit",
+"summary": "Read and answer questions from this workspace's local knowledge base. Start at its catalog, read matching summaries and expand to full documents when needed.",
+"trigger": "",
+"commands": [
+"npx skills add Sixian-Li/knowledge-base-kit@kb -g"
+],
+"install": "npx skills add Sixian-Li/knowledge-base-kit@kb -g",
+"stars": 274,
+"repoUrl": "https://github.com/Sixian-Li/knowledge-base-kit",
+"aliases": [
+"kb",
+"Sixian-Li",
+"kb",
+"skill",
+"スキル"
+]
+},
+{
+"id": "skill-sixian-li-knowledge-base-kit-skills-process_docs",
+"priority": 490,
+"category": "community",
+"type": "skill",
+"want": "process_docs",
+"feature": "Sixian-Li/knowledge-base-kit",
+"summary": "Ingest documents into this local knowledge workspace, preserving source content, drafting full text and summaries, validating, classifying and updating the catalog. Also supports check, batch, group, delete and teach requests.",
+"trigger": "",
+"commands": [
+"npx skills add Sixian-Li/knowledge-base-kit@process_docs -g"
+],
+"install": "npx skills add Sixian-Li/knowledge-base-kit@process_docs -g",
+"stars": 274,
+"repoUrl": "https://github.com/Sixian-Li/knowledge-base-kit",
+"aliases": [
+"process_docs",
+"Sixian-Li",
+"process_docs",
+"skill",
+"スキル"
+]
+},
+{
+"id": "skill-upstash-qstash-js-skills",
+"priority": 491,
+"category": "community",
+"type": "skill",
+"want": "qstash-js",
+"feature": "upstash/qstash-js",
+"summary": "Work with the QStash JavaScript/TypeScript SDK for serverless messaging, scheduling.",
+"trigger": "Use when publishing messages to HTTP endpoints, creating schedules, managing queues, verifying incoming messages in serverless environments.",
+"commands": [
+"npx skills add upstash/qstash-js -g"
+],
+"install": "npx skills add upstash/qstash-js -g",
+"stars": 272,
+"repoUrl": "https://github.com/upstash/qstash-js",
+"aliases": [
+"skills",
+"upstash",
+"qstash-js",
+"skill",
+"スキル"
+]
+},
+{
 "id": "skill-chenhg5-agencycli-skills-agency-messaging",
-"priority": 456,
+"priority": 492,
 "category": "community",
 "type": "skill",
 "want": "agency-messaging",
@@ -1314,7 +2142,7 @@ window.CCF_SKILLS = [
 },
 {
 "id": "skill-chenhg5-agencycli-agencycli",
-"priority": 457,
+"priority": 493,
 "category": "community",
 "type": "skill",
 "want": "agencycli",
@@ -1337,7 +2165,7 @@ window.CCF_SKILLS = [
 },
 {
 "id": "skill-chenhg5-agencycli-skills-agencycli-usage",
-"priority": 458,
+"priority": 494,
 "category": "community",
 "type": "skill",
 "want": "agencycli-usage",
@@ -1360,7 +2188,7 @@ window.CCF_SKILLS = [
 },
 {
 "id": "skill-chenhg5-agencycli-skills-task-management",
-"priority": 459,
+"priority": 495,
 "category": "community",
 "type": "skill",
 "want": "task-management",
@@ -1383,7 +2211,7 @@ window.CCF_SKILLS = [
 },
 {
 "id": "skill-vivixiao980-xhs-cover-skill-xhs-cover-skill",
-"priority": 460,
+"priority": 496,
 "category": "community",
 "type": "skill",
 "want": "xhs-cover",
@@ -1394,7 +2222,7 @@ window.CCF_SKILLS = [
 "npx skills add Vivixiao980/xhs-cover-skill -g"
 ],
 "install": "npx skills add Vivixiao980/xhs-cover-skill -g",
-"stars": 241,
+"stars": 245,
 "repoUrl": "https://github.com/Vivixiao980/xhs-cover-skill",
 "aliases": [
 "xhs-cover-skill",
@@ -1405,8 +2233,31 @@ window.CCF_SKILLS = [
 ]
 },
 {
+"id": "skill-cslawyer1985-china-lawyer-analyst-china-lawyer-analyst",
+"priority": 497,
+"category": "community",
+"type": "skill",
+"want": "china-lawyer-analyst",
+"feature": "CSlawyer1985/china-lawyer-analyst",
+"summary": "通过中国法律视角分析事件，运用成文法解释、指导案例参照、请求权基础分析等方法，\n理解权利义务、评估责任风险、识别法律依据并推荐合规策略。\n**混合架构 v3.3**：三阶段自动化工作流程（初步分析→法律校验→反思修正）+ 静态核心 + 动态司法解释索引 + 智能检索增强 + 45类案件精确识别 + 六段式要件清单。",
+"trigger": "",
+"commands": [
+"npx skills add CSlawyer1985/china-lawyer-analyst -g"
+],
+"install": "npx skills add CSlawyer1985/china-lawyer-analyst -g",
+"stars": 228,
+"repoUrl": "https://github.com/CSlawyer1985/china-lawyer-analyst",
+"aliases": [
+"china-lawyer-analyst",
+"CSlawyer1985",
+"china-lawyer-analyst",
+"skill",
+"スキル"
+]
+},
+{
 "id": "skill-xenitv1-claude-code-maestro-skills-backend-design",
-"priority": 461,
+"priority": 498,
 "category": "community",
 "type": "skill",
 "want": "backend-design",
@@ -1429,7 +2280,7 @@ window.CCF_SKILLS = [
 },
 {
 "id": "skill-xenitv1-claude-code-maestro-skills-brainstorming",
-"priority": 462,
+"priority": 499,
 "category": "community",
 "type": "skill",
 "want": "brainstorming",
@@ -1452,7 +2303,7 @@ window.CCF_SKILLS = [
 },
 {
 "id": "skill-xenitv1-claude-code-maestro-skills-browser-extension",
-"priority": 463,
+"priority": 500,
 "category": "community",
 "type": "skill",
 "want": "browser-extension",
@@ -1474,31 +2325,8 @@ window.CCF_SKILLS = [
 ]
 },
 {
-"id": "skill-cslawyer1985-china-lawyer-analyst-china-lawyer-analyst",
-"priority": 464,
-"category": "community",
-"type": "skill",
-"want": "china-lawyer-analyst",
-"feature": "CSlawyer1985/china-lawyer-analyst",
-"summary": "通过中国法律视角分析事件，运用成文法解释、指导案例参照、请求权基础分析等方法，\n理解权利义务、评估责任风险、识别法律依据并推荐合规策略。\n**混合架构 v3.3**：三阶段自动化工作流程（初步分析→法律校验→反思修正）+ 静态核心 + 动态司法解释索引 + 智能检索增强 + 45类案件精确识别 + 六段式要件清单。",
-"trigger": "",
-"commands": [
-"npx skills add CSlawyer1985/china-lawyer-analyst -g"
-],
-"install": "npx skills add CSlawyer1985/china-lawyer-analyst -g",
-"stars": 226,
-"repoUrl": "https://github.com/CSlawyer1985/china-lawyer-analyst",
-"aliases": [
-"china-lawyer-analyst",
-"CSlawyer1985",
-"china-lawyer-analyst",
-"skill",
-"スキル"
-]
-},
-{
 "id": "skill-xenitv1-claude-code-maestro-skills-clean-code",
-"priority": 465,
+"priority": 501,
 "category": "community",
 "type": "skill",
 "want": "clean-code",
@@ -1521,7 +2349,7 @@ window.CCF_SKILLS = [
 },
 {
 "id": "skill-xenitv1-claude-code-maestro-skills-debug-mastery",
-"priority": 466,
+"priority": 502,
 "category": "community",
 "type": "skill",
 "want": "debug-mastery",
@@ -1544,7 +2372,7 @@ window.CCF_SKILLS = [
 },
 {
 "id": "skill-xenitv1-claude-code-maestro-skills-frontend-design",
-"priority": 467,
+"priority": 503,
 "category": "community",
 "type": "skill",
 "want": "frontend-design",
@@ -1567,7 +2395,7 @@ window.CCF_SKILLS = [
 },
 {
 "id": "skill-xenitv1-claude-code-maestro-skills-git-worktrees",
-"priority": 468,
+"priority": 504,
 "category": "community",
 "type": "skill",
 "want": "git-worktrees",
@@ -1590,7 +2418,7 @@ window.CCF_SKILLS = [
 },
 {
 "id": "skill-xenitv1-claude-code-maestro-claude-code-maestro",
-"priority": 469,
+"priority": 505,
 "category": "community",
 "type": "skill",
 "want": "maestro",
@@ -1612,8 +2440,169 @@ window.CCF_SKILLS = [
 ]
 },
 {
+"id": "skill-green-api-whatsapp-api-client-python-skills",
+"priority": 506,
+"category": "community",
+"type": "skill",
+"want": "greenapi-client-python",
+"feature": "green-api/whatsapp-api-client-python",
+"summary": "Write correct Python code with the official GREEN-API SDK whatsapp-api-client-python (package whatsapp_api_client_python).",
+"trigger": "Use when sending/receiving WhatsApp messages, files, polls, groups, journals, queues, statuses, contacts, partner instances, polling notifications, or configuring a GREEN-API instance in Python. Triggers: GREEN-API, green-api, whatsapp-api-client-python, GreenAPI, GreenApi, sendMessage, receiveNotification.",
+"commands": [
+"npx skills add green-api/whatsapp-api-client-python -g"
+],
+"install": "npx skills add green-api/whatsapp-api-client-python -g",
+"stars": 209,
+"repoUrl": "https://github.com/green-api/whatsapp-api-client-python",
+"aliases": [
+"skills",
+"green-api",
+"greenapi-client-python",
+"skill",
+"スキル"
+]
+},
+{
+"id": "skill-diegofrata-generator.equals-skills",
+"priority": 507,
+"category": "community",
+"type": "skill",
+"want": "generator.equals",
+"feature": "diegofrata/Generator.Equals",
+"summary": "Guidance for using Generator.Equals — a C# source generator for auto-generating Equals, GetHashCode, operators, and Diff/Inequalities methods via attributes.",
+"trigger": "",
+"commands": [
+"npx skills add diegofrata/Generator.Equals -g"
+],
+"install": "npx skills add diegofrata/Generator.Equals -g",
+"stars": 193,
+"repoUrl": "https://github.com/diegofrata/Generator.Equals",
+"aliases": [
+"skills",
+"diegofrata",
+"generator.equals",
+"skill",
+"スキル"
+]
+},
+{
+"id": "skill-claw-bench-claw-bench-leaderboard-public",
+"priority": 508,
+"category": "community",
+"type": "skill",
+"want": "claw-bench",
+"feature": "claw-bench/claw-bench",
+"summary": "Claw Bench — AI Agent Capability Test. Your agent directly completes tasks and submits scores to the global leaderboard.",
+"trigger": "",
+"commands": [
+"npx skills add claw-bench/claw-bench@public -g"
+],
+"install": "npx skills add claw-bench/claw-bench@public -g",
+"stars": 181,
+"repoUrl": "https://github.com/claw-bench/claw-bench",
+"aliases": [
+"public",
+"claw-bench",
+"claw-bench",
+"skill",
+"スキル"
+]
+},
+{
+"id": "skill-claw-bench-claw-bench-skills",
+"priority": 509,
+"category": "community",
+"type": "skill",
+"want": "claw-bench",
+"feature": "claw-bench/claw-bench",
+"summary": "Claw Bench — AI Agent Capability Test. Your agent directly completes tasks and submits scores to the global leaderboard.",
+"trigger": "",
+"commands": [
+"npx skills add claw-bench/claw-bench@skills -g"
+],
+"install": "npx skills add claw-bench/claw-bench@skills -g",
+"stars": 181,
+"repoUrl": "https://github.com/claw-bench/claw-bench",
+"aliases": [
+"skills",
+"claw-bench",
+"claw-bench",
+"skill",
+"スキル"
+]
+},
+{
+"id": "skill-czyt1988-qwt-skills",
+"priority": 510,
+"category": "community",
+"type": "skill",
+"want": "qwt",
+"feature": "czyt1988/QWT",
+"summary": "在本仓库（QWT 7.4.2，Qwt 6.2.0 维护分支）中开发或使用 QWT 绘图库时的导航技能。当任务涉及 src/core、src/plot、src/plot3d、examples、playground、tests 下的代码，或提到 QwtPlot、 QwtPlotCurve、QwtPlotItem、Qwt3DPlot、极坐标、colormap、刻度引擎、曲线平滑/降采样、 控件（QwtDial/QwtKnob/QwtSlider/QwtWheel/QwtThermo）、QwtFigure、QwtPyPlot 时使用。 它是路由技能：告诉你项目有哪些功能板块、每个板块去读哪个源码文件、哪个示例、哪篇文档。 触发词：QWT、Qwt、qwt、QwtPlot、QwtPlotItem、Qwt3D、2D 绘图、3D 绘图、极坐标绘图。",
+"trigger": "",
+"commands": [
+"npx skills add czyt1988/QWT -g"
+],
+"install": "npx skills add czyt1988/QWT -g",
+"stars": 179,
+"repoUrl": "https://github.com/czyt1988/QWT",
+"aliases": [
+"skills",
+"czyt1988",
+"qwt",
+"skill",
+"スキル"
+]
+},
+{
+"id": "skill-upstash-workflow-js-skills",
+"priority": 511,
+"category": "community",
+"type": "skill",
+"want": "upstash-workflow-js",
+"feature": "upstash/workflow-js",
+"summary": "Lightweight guidance for using the Upstash Workflow SDK to define, trigger, and manage workflows. Use this Skill whenever a user wants to create workflow endpoints, run steps, or interact with the Upstash Workflow client.",
+"trigger": "",
+"commands": [
+"npx skills add upstash/workflow-js -g"
+],
+"install": "npx skills add upstash/workflow-js -g",
+"stars": 163,
+"repoUrl": "https://github.com/upstash/workflow-js",
+"aliases": [
+"skills",
+"upstash",
+"upstash-workflow-js",
+"skill",
+"スキル"
+]
+},
+{
+"id": "skill-garycli-garycli-skills",
+"priority": 512,
+"category": "community",
+"type": "skill",
+"want": "skills",
+"feature": "garycli/garycli",
+"summary": "AI-native embedded engineering agent — from natural-language requirements to code, build, flash, runtime validation, diagnosis and repair.",
+"trigger": "",
+"commands": [
+"npx skills add garycli/garycli -g"
+],
+"install": "npx skills add garycli/garycli -g",
+"stars": 162,
+"repoUrl": "https://github.com/garycli/garycli",
+"aliases": [
+"skills",
+"garycli",
+"skills",
+"skill",
+"スキル"
+]
+},
+{
 "id": "skill-noahnan-max-chanlun-trading-system-chanlun-trading-system",
-"priority": 470,
+"priority": 513,
 "category": "community",
 "type": "skill",
 "want": "chanlun-trading-system",
@@ -1624,7 +2613,7 @@ window.CCF_SKILLS = [
 "npx skills add noahnan-max/chanlun-trading-system -g"
 ],
 "install": "npx skills add noahnan-max/chanlun-trading-system -g",
-"stars": 92,
+"stars": 94,
 "repoUrl": "https://github.com/noahnan-max/chanlun-trading-system",
 "aliases": [
 "chanlun-trading-system",
@@ -1635,8 +2624,54 @@ window.CCF_SKILLS = [
 ]
 },
 {
+"id": "skill-yoloshii-gigaxity-deep-research-gigaxity-deep-research",
+"priority": 514,
+"category": "community",
+"type": "skill",
+"want": "gigaxity-deep-research",
+"feature": "yoloshii/gigaxity-deep-research",
+"summary": "Deep research MCP server wrapping Qwen3-30B-A3B-Thinking via OpenRouter.",
+"trigger": "Use when an agent needs cross-source synthesis with citations, exploratory expansion of an unfamiliar topic, chain-of-thought reasoning over evidence, or fast conversational lookups grounded in live web search. Exposes seven MCP tools — three primitives (search, vertical_search, research) plus four deep-research tools (discover, synthesize, reason, ask) — with matching REST endpoints for each.",
+"commands": [
+"npx skills add yoloshii/gigaxity-deep-research@gigaxity-deep-research -g"
+],
+"install": "npx skills add yoloshii/gigaxity-deep-research@gigaxity-deep-research -g",
+"stars": 69,
+"repoUrl": "https://github.com/yoloshii/gigaxity-deep-research",
+"aliases": [
+"gigaxity-deep-research",
+"yoloshii",
+"gigaxity-deep-research",
+"skill",
+"スキル"
+]
+},
+{
+"id": "skill-yoloshii-gigaxity-deep-research-skills-research-workflow",
+"priority": 515,
+"category": "community",
+"type": "skill",
+"want": "research-workflow",
+"feature": "yoloshii/gigaxity-deep-research",
+"summary": "This skill should be used when the user asks research questions, needs information lookup, wants comparisons, asks \"what is\", \"how does\", \"explain\", \"compare\", \"best practices\", \"latest developments\", or any query requiring web search, documentation lookup, or synthesis of multiple sources. Provides optimal routing between DIRECT, EXPLORATORY, and SYNTHESIS workflows using Triple Stack (Context7, Exa, Jina) and gigaxity-deep-research tools.",
+"trigger": "This skill should be used when the user asks research questions, needs information lookup, wants comparisons, asks \"what is\", \"how does\", \"explain\", \"compare\", \"best practices\", \"latest developments\", or any query requiring web search, documentation lookup, or synthesis of multiple sources. Provides optimal routing between DIRECT, EXPLORATORY, and SYNTHESIS workflows using Triple Stack (Context7, Exa, Jina) and gigaxity-deep-research tools.",
+"commands": [
+"npx skills add yoloshii/gigaxity-deep-research@research-workflow -g"
+],
+"install": "npx skills add yoloshii/gigaxity-deep-research@research-workflow -g",
+"stars": 69,
+"repoUrl": "https://github.com/yoloshii/gigaxity-deep-research",
+"aliases": [
+"research-workflow",
+"yoloshii",
+"research-workflow",
+"skill",
+"スキル"
+]
+},
+{
 "id": "skill-jjchen17-wps-cli-wps-cli",
-"priority": 471,
+"priority": 516,
 "category": "community",
 "type": "skill",
 "want": "wps-cli",
@@ -1647,7 +2682,7 @@ window.CCF_SKILLS = [
 "npx skills add jjchen17/wps-cli@wps-cli -g"
 ],
 "install": "npx skills add jjchen17/wps-cli@wps-cli -g",
-"stars": 66,
+"stars": 68,
 "repoUrl": "https://github.com/jjchen17/wps-cli",
 "aliases": [
 "wps-cli",
@@ -1659,7 +2694,7 @@ window.CCF_SKILLS = [
 },
 {
 "id": "skill-jjchen17-wps-cli-skills-wps-cli",
-"priority": 472,
+"priority": 517,
 "category": "community",
 "type": "skill",
 "want": "wps-cli",
@@ -1670,7 +2705,7 @@ window.CCF_SKILLS = [
 "npx skills add jjchen17/wps-cli@wps-cli -g"
 ],
 "install": "npx skills add jjchen17/wps-cli@wps-cli -g",
-"stars": 66,
+"stars": 68,
 "repoUrl": "https://github.com/jjchen17/wps-cli",
 "aliases": [
 "wps-cli",
@@ -1681,93 +2716,47 @@ window.CCF_SKILLS = [
 ]
 },
 {
-"id": "skill-peixl-ifq-design-skills-.well-known-agent-skills-ifq-design-skills",
-"priority": 473,
+"id": "skill-xmtplabs-xmtp-agent-examples-skills-building-agents",
+"priority": 518,
 "category": "community",
 "type": "skill",
-"want": "ifq-design-skills",
-"feature": "peixl/ifq-design-skills",
-"summary": "Agent-native design engine that makes AI do more useful work: route the prompt, fork a template, weave IFQ ambient craft, verify the artifact, and only install export tooling when requested. One prompt -> shippable HTML, with optional MP4 / GIF / PPTX / PDF / SVG. Triggers include prototype, hi-fi mockup, slide deck, motion demo, infographic, dashboard, whitepaper, changelog, business card, social cover, brand from scratch, design critique, mp4/gif export, 60fps, keynote, PPTX, A-vs-B benchmark. Do not use for production web apps, SEO-critical sites, backend systems, or pure copy edits.",
-"trigger": "",
+"want": "building-agents",
+"feature": "xmtplabs/xmtp-agent-examples",
+"summary": "Core XMTP Agent SDK setup and patterns.",
+"trigger": "Use when creating new agents, handling messages, setting up middleware, or configuring environment variables. Triggers on agent setup, XMTP configuration, message handling, or middleware implementation.",
 "commands": [
-"npx skills add peixl/ifq-design-skills@ifq-design-skills -g"
+"npx skills add xmtplabs/xmtp-agent-examples@building-agents -g"
 ],
-"install": "npx skills add peixl/ifq-design-skills@ifq-design-skills -g",
-"stars": 28,
-"repoUrl": "https://github.com/peixl/ifq-design-skills",
+"install": "npx skills add xmtplabs/xmtp-agent-examples@building-agents -g",
+"stars": 53,
+"repoUrl": "https://github.com/xmtplabs/xmtp-agent-examples",
 "aliases": [
-"ifq-design-skills",
-"peixl",
-"ifq-design-skills",
+"building-agents",
+"xmtplabs",
+"building-agents",
 "skill",
 "スキル"
 ]
 },
 {
-"id": "skill-peixl-ifq-design-skills-.well-known-skills-ifq-design-skills",
-"priority": 474,
+"id": "skill-xmtplabs-xmtp-agent-examples-skills-creating-inline-actions",
+"priority": 519,
 "category": "community",
 "type": "skill",
-"want": "ifq-design-skills",
-"feature": "peixl/ifq-design-skills",
-"summary": "Agent-native design engine that makes AI do more useful work: route the prompt, fork a template, weave IFQ ambient craft, verify the artifact, and only install export tooling when requested. One prompt -> shippable HTML, with optional MP4 / GIF / PPTX / PDF / SVG. Triggers include prototype, hi-fi mockup, slide deck, motion demo, infographic, dashboard, whitepaper, changelog, business card, social cover, brand from scratch, design critique, mp4/gif export, 60fps, keynote, PPTX, A-vs-B benchmark. Do not use for production web apps, SEO-critical sites, backend systems, or pure copy edits.",
-"trigger": "",
+"want": "creating-inline-actions",
+"feature": "xmtplabs/xmtp-agent-examples",
+"summary": "Interactive button-based UI for XMTP agents following XIP-67.",
+"trigger": "Use when creating menus, confirmation dialogs, selection options, or any button-based interaction. Triggers on inline actions, buttons, menus, or ActionBuilder.",
 "commands": [
-"npx skills add peixl/ifq-design-skills@ifq-design-skills -g"
+"npx skills add xmtplabs/xmtp-agent-examples@creating-inline-actions -g"
 ],
-"install": "npx skills add peixl/ifq-design-skills@ifq-design-skills -g",
-"stars": 28,
-"repoUrl": "https://github.com/peixl/ifq-design-skills",
+"install": "npx skills add xmtplabs/xmtp-agent-examples@creating-inline-actions -g",
+"stars": 53,
+"repoUrl": "https://github.com/xmtplabs/xmtp-agent-examples",
 "aliases": [
-"ifq-design-skills",
-"peixl",
-"ifq-design-skills",
-"skill",
-"スキル"
-]
-},
-{
-"id": "skill-peixl-ifq-design-skills-ifq-design-skills",
-"priority": 475,
-"category": "community",
-"type": "skill",
-"want": "ifq-design-skills",
-"feature": "peixl/ifq-design-skills",
-"summary": "Use this skill whenever the user asks for an HTML-first visual design deliverable or design judgment: interactive prototype, slide deck, motion demo, infographic, dashboard, landing page, whitepaper, changelog, business card, social cover, brand system, design critique, multi-variant exploration, or export to MP4, GIF, PPTX, PDF, or SVG. It is optimized to make AI agents do the routing, template selection, verification, and export prep so humans spend less time prompt-engineering. Do not use for production web apps, SEO sites, backend systems, or pure copy edits.",
-"trigger": "",
-"commands": [
-"npx skills add peixl/ifq-design-skills@ifq-design-skills -g"
-],
-"install": "npx skills add peixl/ifq-design-skills@ifq-design-skills -g",
-"stars": 28,
-"repoUrl": "https://github.com/peixl/ifq-design-skills",
-"aliases": [
-"ifq-design-skills",
-"peixl",
-"ifq-design-skills",
-"skill",
-"スキル"
-]
-},
-{
-"id": "skill-ry071702-prog-web-design-playbook-skills-web-design-playbook",
-"priority": 476,
-"category": "community",
-"type": "skill",
-"want": "web-design-playbook",
-"feature": "ry071702-prog/web-design-playbook",
-"summary": "Webサイト/LP/HTMLモックのデザイン実装ワークフロー  新規作成・リデザイン・「おしゃれにして」等のデザイン依頼で使用し、参照レイヤー→方向決め→実装→実機検証→学びの還元 の型を強制する  ユーザーが「このサイトいいな/参考にして」とURLを共有したときの参考サイト蓄積にも使用.",
-"trigger": "Use when building or redesigning websites, landing pages, or HTML mockups, or when the user shares a website they like",
-"commands": [
-"npx skills add ry071702-prog/web-design-playbook -g"
-],
-"install": "npx skills add ry071702-prog/web-design-playbook -g",
-"stars": 0,
-"repoUrl": "https://github.com/ry071702-prog/web-design-playbook",
-"aliases": [
-"web-design-playbook",
-"ry071702-prog",
-"web-design-playbook",
+"creating-inline-actions",
+"xmtplabs",
+"creating-inline-actions",
 "skill",
 "スキル"
 ]
