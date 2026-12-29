@@ -9,8 +9,45 @@
 window.CCF_CHANGELOG_JA = {
   source: "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md",
   note: "各版の要点を日本語でまとめたものです　原文は公式の CHANGELOG を見てください",
-  updated: "2026-12-25",
+  updated: "2026-12-29",
   versions: [
+    {
+      version: "2.1.358",
+      items: 1,
+      breakdown: "改善 1",
+      headline: "Windows の auto mode が、消す対象の書かれていない rm を中身まで見て判定するようになった版",
+      points: [
+        "Windows の Git Bash で、消すものが文面に出てこない rm（cd out && rm -rf * のような形）を auto mode が中身まで見て判定するようになった　これまでは聞き返すか断っていた",
+      ],
+    },
+    {
+      version: "2.1.357",
+      items: 1,
+      breakdown: "改善 1",
+      headline: "不具合の修正と安定性の改善だけの版",
+      points: [
+        "公式の記載は「不具合の修正と安定性の改善」の1行だけで、個別の変更は公開されていない",
+      ],
+    },
+    {
+      version: "2.1.356",
+      items: 1,
+      breakdown: "改善 1",
+      headline: "こちらも記載が1行だけの版",
+      points: [
+        "2.1.357 と同じく、公式に出ているのは「不具合の修正と安定性の改善」の1行だけ",
+      ],
+    },
+    {
+      version: "2.1.355",
+      items: 1,
+      breakdown: "改善 1",
+      headline: "修正だけの版　ここから 2.1.358 まで1項目の版が4つ続く",
+      points: [
+        "公式の記載は「不具合の修正と安定性の改善」の1行だけ",
+        "まとまった変更が入ったのは直前の 2.1.354（160 項目）で、そこから 2.1.355・2.1.356・2.1.357・2.1.358 は4版とも記載が1項目",
+      ],
+    },
     {
       version: "2.1.354",
       items: 160,
