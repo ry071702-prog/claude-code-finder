@@ -9,6 +9,14 @@
   "use strict";
   if (typeof SPONSOR_CONFIG === "undefined") return;
 
+  // main.js / academy.js / updates.js / guide.js と同じ作りに揃える
+  // (入力は data-sponsors.js だけだが、設定の書き間違いで表示が壊れるのも防ぐ)
+  function esc(v) {
+    return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
   const section = document.getElementById("shelf");
   if (!section) return;
 
@@ -31,11 +39,11 @@
   if (!items.length) { section.hidden = true; return; }
 
   grid.innerHTML = items.map((it) => `
-    <a href="${withTag(it.href)}" class="bento-tile" target="_blank" rel="noopener noreferrer sponsored">
-      <span class="bento-ic material-icons-outlined" aria-hidden="true">${it.icon}</span>
+    <a href="${esc(withTag(it.href))}" class="bento-tile" target="_blank" rel="noopener noreferrer sponsored">
+      <span class="bento-ic material-icons-outlined" aria-hidden="true">${esc(it.icon)}</span>
       <div class="bento-body">
-        <h3>${it.title}<span class="bento-arrow" aria-hidden="true">❯</span></h3>
-        <p>${it.desc}</p>
+        <h3>${esc(it.title)}<span class="bento-arrow" aria-hidden="true">❯</span></h3>
+        <p>${esc(it.desc)}</p>
       </div>
       <span class="bento-count">Amazon で見る</span>
     </a>`).join("");
@@ -54,7 +62,7 @@
   slotWrap.innerHTML = `
     <span class="ad-slot-label" aria-hidden="true">広告</span>
     <ins class="adsbygoogle" style="display:block"
-      data-ad-client="${ads.client}" data-ad-slot="${ads.slot}"
+      data-ad-client="${esc(ads.client)}" data-ad-slot="${esc(ads.slot)}"
       data-ad-format="auto" data-full-width-responsive="true"></ins>`;
   section.appendChild(slotWrap);
 

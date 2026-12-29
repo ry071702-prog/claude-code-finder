@@ -38,6 +38,10 @@ jobs:
       - name: Check changelog summaries are Japanese
         run: node tests/test_changelog_ja.mjs
 
+      # 本棚と広告枠の HTML を組むときに値をエスケープしているか
+      - name: Check sponsor HTML is escaped
+        run: node tests/test_sponsors.mjs
+
       - name: Guard (トークン未設定ならスキップ)
         if: env.HAS_TOKEN != 'true'
         run: echo "::notice::CLOUDFLARE_API_TOKEN 未設定のためデプロイをスキップ（ローカル wrangler で継続中）"

@@ -80,6 +80,9 @@ jobs:
       - name: Test extension (同梱データの整合)
         run: node tests/test_extension.mjs
 
+      - name: Test sponsors (本棚・広告枠のエスケープ)
+        run: node tests/test_sponsors.mjs
+
       # 本文が静的 HTML に入っているかを機械的に見る
       # ここで落ちれば commit も deploy もされないので、空の器が本番へ出ない
       - name: Test prerender (本文が HTML に入っているか)

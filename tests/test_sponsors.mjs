@@ -13,8 +13,9 @@ import assert from "node:assert";
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SRC = readFileSync(join(ROOT, "site", "js", "sponsors.js"), "utf8");
 
-// sponsors.js が触る DOM だけを持つ最小の替え玉
-function runSponsors(config, items) {
+// ブラウザと同じく「設定スクリプト → sponsors.js」を同じ文脈で順に流す
+// (const 宣言はサンドボックスのプロパティにならないので、別文脈では見えない)
+function runSponsors(preludeSource) {
   const node = () => ({ innerHTML: "", className: "", hidden: false, children: [],
                         textContent: "", appendChild(c){ this.children.push(c); } });
   const grid = node(), fine = node(), head = node();
@@ -22,8 +23,6 @@ function runSponsors(config, items) {
     querySelector: (sel) => (sel === ".bento-explore" ? grid : sel === ".shelf-fine" ? fine : null),
   });
   const sandbox = {
-    SPONSOR_CONFIG: config,
-    SHELF_ITEMS: items,
     window: {},                      // requestIdleCallback を持たせない → setTimeout 側へ
     document: { getElementById: (id) => (id === "shelf" ? section : null),
                 createElement: () => node(), head },
@@ -31,9 +30,13 @@ function runSponsors(config, items) {
   };
   sandbox.globalThis = sandbox;
   createContext(sandbox);
+  runInContext(preludeSource, sandbox);
   runInContext(SRC, sandbox);
   return { section, grid, fine };
 }
+
+const prelude = (config, items) =>
+  `const SPONSOR_CONFIG = ${JSON.stringify(config)};\nconst SHELF_ITEMS = ${JSON.stringify(items)};`;
 
 const HOSTILE = '"><img src=x onerror=alert(1)>';
 let fails = 0;
@@ -44,38 +47,41 @@ const check = (name, fn) => {
 
 console.log("本棚 (SHELF_ITEMS)");
 {
-  const { grid } = runSponsors({ AMAZON_TAG: "", ADSENSE: {} }, [
+  const { grid } = runSponsors(prelude({ AMAZON_TAG: "", ADSENSE: {} }, [
     { href: "https://example.com/" + HOSTILE, icon: HOSTILE, title: HOSTILE, desc: HOSTILE },
-  ]);
+  ]));
   const html = grid.innerHTML;
-  check("title のタグが文字として逃がされている", () =>
+  check("タグが文字として逃がされている", () =>
     assert.ok(!/<img\s+src=x/i.test(html), "生の <img src=x が HTML に出ている"));
-  check("desc / icon も同じく逃がされている", () =>
+  check("エスケープした跡がある", () =>
     assert.ok(html.includes("&lt;img"), "&lt;img が1つも無い（どこもエスケープされていない）"));
-  check("href の二重引用符が属性を抜け出していない", () =>
-    assert.ok(!/href="[^"]*"[^>]*onerror/i.test(html), "href から属性を抜け出している"));
+  check("1件ぶんの <a> が1つだけ（属性を抜け出して増えていない）", () =>
+    assert.strictEqual((html.match(/<a\s/g) || []).length, 1,
+      `<a> が ${(html.match(/<a\s/g) || []).length} 個ある`));
 }
 
 console.log("広告枠 (ADSENSE)");
 {
-  const { section } = runSponsors({ AMAZON_TAG: "", ADSENSE: { client: HOSTILE, slot: HOSTILE } }, [
+  const { section } = runSponsors(prelude({ AMAZON_TAG: "", ADSENSE: { client: HOSTILE, slot: HOSTILE } }, [
     { href: "https://example.com/", icon: "book", title: "本", desc: "説明" },
-  ]);
+  ]));
   const html = (section.children[0] || {}).innerHTML || "";
   check("data-ad-client の値が属性を抜け出していない", () =>
     assert.ok(!/<img\s+src=x/i.test(html), "生の <img src=x が広告枠の HTML に出ている"));
+  check("ins は1つだけ", () =>
+    assert.strictEqual((html.match(/<ins\s/g) || []).length, 1, "ins の数が 1 でない"));
 }
 
 console.log("ふだんの設定で壊れていないこと");
 {
-  const sb = { window:{}, console };
-  sb.globalThis = sb; createContext(sb);
-  runInContext(readFileSync(join(ROOT, "site", "js", "data-sponsors.js"), "utf8"), sb);
-  const { grid } = runSponsors(sb.SPONSOR_CONFIG, sb.SHELF_ITEMS);
-  check(`本棚が ${sb.SHELF_ITEMS.length} 件ぶん描かれている`, () =>
-    assert.strictEqual((grid.innerHTML.match(/class="bento-tile"/g) || []).length, sb.SHELF_ITEMS.length));
+  const real = readFileSync(join(ROOT, "site", "js", "data-sponsors.js"), "utf8");
+  const { grid } = runSponsors(real);
+  const n = (grid.innerHTML.match(/class="bento-tile"/g) || []).length;
+  check(`本棚が描かれている（${n} 件）`, () => assert.ok(n > 0, "1件も描かれていない"));
   check("アソシエイトのタグが amazon.co.jp のリンクに付いている", () =>
-    assert.ok(grid.innerHTML.includes("tag=" + sb.SPONSOR_CONFIG.AMAZON_TAG), "tag= が付いていない"));
+    assert.ok(/tag=leonardolabo7-22/.test(grid.innerHTML), "tag= が付いていない"));
+  check("ふだんの値がエスケープで壊れていない", () =>
+    assert.ok(!grid.innerHTML.includes("&amp;amp;"), "二重エスケープになっている"));
 }
 
 if (fails) { console.error(`\n★ ${fails} 件 落ちた`); process.exit(1); }
