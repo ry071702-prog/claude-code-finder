@@ -60,6 +60,19 @@ console.log("本棚 (SHELF_ITEMS)");
       `<a> が ${(html.match(/<a\s/g) || []).length} 個ある`));
 }
 
+console.log("title の <br> は意図して入れている（本棚のタイルを2行で組むため）");
+{
+  const { grid } = runSponsors(prelude({ AMAZON_TAG: "", ADSENSE: {} }, [
+    { href: "https://example.com/", icon: "book", title: "前半<br>後半", desc: "説明" },
+    { href: "https://example.com/", icon: "book", title: "悪意<br onload=alert(1)>あり", desc: "説明" },
+  ]));
+  const html = grid.innerHTML;
+  check("素の <br> はタグとして残る", () =>
+    assert.ok(/前半<br>後半/.test(html), "<br> が文字に化けている（&lt;br&gt; になっている）"));
+  check("属性つきの <br ...> はタグとして残らない", () =>
+    assert.ok(!/<br\s+onload/i.test(html), "<br onload=...> が生のタグで出ている"));
+}
+
 console.log("広告枠 (ADSENSE)");
 {
   const { section } = runSponsors(prelude({ AMAZON_TAG: "", ADSENSE: { client: HOSTILE, slot: HOSTILE } }, [
@@ -82,6 +95,11 @@ console.log("ふだんの設定で壊れていないこと");
     assert.ok(/tag=leonardolabo7-22/.test(grid.innerHTML), "tag= が付いていない"));
   check("ふだんの値がエスケープで壊れていない", () =>
     assert.ok(!grid.innerHTML.includes("&amp;amp;"), "二重エスケープになっている"));
+  check("本棚の表題の改行が文字に化けていない（data-sponsors.js の4件）", () => {
+    const br = (grid.innerHTML.match(/<br>/g) || []).length;
+    assert.ok(!grid.innerHTML.includes("&lt;br&gt;"), "&lt;br&gt; が出ている（改行が文字に化けた）");
+    assert.strictEqual(br, 4, `<br> が ${br} 個（4 個のはず）`);
+  });
 }
 
 if (fails) { console.error(`\n★ ${fails} 件 落ちた`); process.exit(1); }

@@ -17,6 +17,13 @@
     });
   }
 
+  // 本棚の表題だけ、タイルを2行で組むために <br> を手で入れている
+  // (data-sponsors.js の 6 件中 4 件)　ほかのタグは通さず <br> だけ戻す
+  // 属性つき (<br onload=...>) は &lt;br onload=...&gt; のままで、この形に当たらない
+  function escTitle(v) {
+    return esc(v).replace(/&lt;br\s*\/?&gt;/gi, "<br>");
+  }
+
   const section = document.getElementById("shelf");
   if (!section) return;
 
@@ -42,7 +49,7 @@
     <a href="${esc(withTag(it.href))}" class="bento-tile" target="_blank" rel="noopener noreferrer sponsored">
       <span class="bento-ic material-icons-outlined" aria-hidden="true">${esc(it.icon)}</span>
       <div class="bento-body">
-        <h3>${esc(it.title)}<span class="bento-arrow" aria-hidden="true">❯</span></h3>
+        <h3>${escTitle(it.title)}<span class="bento-arrow" aria-hidden="true">❯</span></h3>
         <p>${esc(it.desc)}</p>
       </div>
       <span class="bento-count">Amazon で見る</span>
